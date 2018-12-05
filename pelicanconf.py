@@ -4,7 +4,7 @@ from __future__ import unicode_literals
 
 AUTHOR = 'Maxime McLaughlin'
 SITENAME = 'Unexplained Variance'
-SITEURL = 'http://maxmcl.bitbucket.io'
+SITEURL = 'https:://maxmcl.bitbucket.io'
 
 PATH = 'content'
 
