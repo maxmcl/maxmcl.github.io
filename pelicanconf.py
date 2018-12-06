@@ -11,11 +11,12 @@ SITETITLE = AUTHOR
 SITESUBTITLE = 'Data Scientist'
 SITEDESCRIPTION = 'Random thoughts about maths, programming and anything remotely related'
 SITELOGO = 'https://media.licdn.com/dms/image/C5103AQGqU-6jLmCmvg/profile-displayphoto-shrink_200_200/0?e=1549497600&v=beta&t=-lGV9HlbauF8AXLLAx1Dqh7KfKtzeGvMu2uM_ll3JyQ'
-BROWSER_COLOR = '#161669'
+BROWSER_COLOR = '#33333'
 PYGMENTS_STYLE = 'colorful'
 PATH = 'content'
 TIMEZONE = 'EST'
 DEFAULT_LANG = 'en'
+ICONS_PATH = 'images/icons'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -28,9 +29,13 @@ AUTHOR_FEED_RSS = None
 LINKS = () 
 
 # Social widget
-SOCIAL = (('Linkedin', 'https://www.linkedin.com/in/maxime-mclaughlin/'),
-          ('BitBucket', 'https://bitbucket.org/maxmcl/'),
+SOCIAL = (('linkedin', 'https://www.linkedin.com/in/maxime-mclaughlin/'),
+          ('github-alt', 'https://bitbucket.org/maxmcl/'),
          )
+
+MENUITEMS = (('Archives', '/archives.html'),
+             ('Categories', '/categories.html'),
+             ('Tags', '/tags.html'),)
 
 DEFAULT_PAGINATION = 10
 
