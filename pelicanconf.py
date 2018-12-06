@@ -9,7 +9,7 @@ SITENAME = 'Unexplained Variance'
 SITEURL = 'https://maxmcl.bitbucket.io'
 SITETITLE = AUTHOR
 SITESUBTITLE 'Data Scientist'
-SITEDESCRIPTION = 'Random Thoughts and Writings' % AUTHOR
+SITEDESCRIPTION = 'Random thoughts about maths, programming and anything remotely related'
 SITELOGO = 'https://media.licdn.com/dms/image/C5103AQGqU-6jLmCmvg/profile-displayphoto-shrink_200_200/0?e=1549497600&v=beta&t=-lGV9HlbauF8AXLLAx1Dqh7KfKtzeGvMu2uM_ll3JyQ'
 BROWSER_COLOR = '#161669'
 PYGMENTS_STYLE = 'monokai'
