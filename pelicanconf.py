@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
+from os import getenv
+
 
 AUTHOR = 'Maxime McLaughlin'
 SITENAME = 'Unexplained Variance'
@@ -39,4 +41,4 @@ PLUGINS = ['ipynb.markup']
 
 IGNORE_FILES = ['.ipynb_checkpoints']
 
-THEME = '~/pelican-themes/Flex'
+THEME = getenv('HOME') + '/pelican-themes/Flex'
