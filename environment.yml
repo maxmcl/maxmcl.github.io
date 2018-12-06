@@ -7,6 +7,6 @@ dependencies:
         - ipython
         - jupyter
         - markdown
-        - nbconvert>
+        - nbconvert
         - beautifulsoup4
         - ghp-import
