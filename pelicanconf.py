@@ -6,7 +6,13 @@ from os import getenv
 
 AUTHOR = 'Maxime McLaughlin'
 SITENAME = 'Unexplained Variance'
-SITEURL = 'https:://maxmcl.bitbucket.io'
+SITEURL = 'https://maxmcl.bitbucket.io'
+SITETITLE = AUTHOR
+SITESUBTITLE 'Data Scientist'
+SITEDESCRIPTION = 'Random Thoughts and Writings' % AUTHOR
+SITELOGO = 'https://media.licdn.com/dms/image/C5103AQGqU-6jLmCmvg/profile-displayphoto-shrink_200_200/0?e=1549497600&v=beta&t=-lGV9HlbauF8AXLLAx1Dqh7KfKtzeGvMu2uM_ll3JyQ'
+BROWSER_COLOR = '#161669'
+PYGMENTS_STYLE = 'monokai'
 
 PATH = 'content'
 
