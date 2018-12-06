@@ -38,3 +38,5 @@ PLUGIN_PATHS = ['./plugins']
 PLUGINS = ['ipynb.markup']
 
 IGNORE_FILES = ['.ipynb_checkpoints']
+
+THEME = '~/pelican-themes/Flex'
