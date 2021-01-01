@@ -1,12 +1,7 @@
-name: py-blog
+name: blog
 channels:
         - conda-forge
 dependencies:
         - python=3
+        - pip
         - pelican
-        - ipython
-        - jupyter
-        - markdown
-        - nbconvert
-        - beautifulsoup4
-        - ghp-import

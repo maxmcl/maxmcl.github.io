@@ -1,52 +1,64 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
-from __future__ import unicode_literals
-from os import getenv
 
+AUTHOR = "maxmcl"
+SITENAME = "maxmcl.bitbucket.io"
+SITEURL = ""
 
-AUTHOR = 'Maxime McLaughlin'
-SITENAME = 'Unexplained Variance'
-SITEURL = 'https://maxmcl.bitbucket.io'
-SITETITLE = AUTHOR
-SITESUBTITLE = 'Data Scientist'
-SITEDESCRIPTION = 'Random thoughts about maths, programming and anything remotely related'
-SITELOGO = 'https://media.licdn.com/dms/image/C5103AQGqU-6jLmCmvg/profile-displayphoto-shrink_200_200/0?e=1549497600&v=beta&t=-lGV9HlbauF8AXLLAx1Dqh7KfKtzeGvMu2uM_ll3JyQ'
-BROWSER_COLOR = '#33333'
-PYGMENTS_STYLE = 'colorful'
-PATH = 'content'
-TIMEZONE = 'EST'
-DEFAULT_LANG = 'en'
-ICONS_PATH = 'images/icons'
+PATH = "content"
+ARTICLE_PATHS = ["blog"]
+ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags"]
+PAGE_PATHS = [""]
 
-# Feed generation is usually not desired when developing
+STATIC_URL = "{path}"
+
+TIMEZONE = "EST"
+DEFAULT_LANG = "en"
+
+THEME = "m.css/pelican-theme"
+THEME_STATIC_DIR = "static/"
+
+STATIC_PATHS = ["static"]
+EXTRA_PATH_METADATA = {
+    "static/favicon.ico": {"path": "favicon.ico"},
+}
+
+PLUGIN_PATHS = ["m.css/plugins"]
+PLUGINS = ["m.htmlsanity", "m.metadata", "m.components", "m.alias", "m.code",
+           "m.math"]
+
+M_CSS_FILES = [
+    "https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,"
+    "600i%7CSource+Code+Pro:400,400i,600",
+    "/static/m-dark.css",
+]
+M_THEME_COLOR = "#22272e"
+M_FAVICON = ("favicon.ico", "image/x-ico")
+M_SITE_LOGO = "favicon.ico"
+M_LINKS_NAVBAR1 = [
+    ("Contact", "contact/", "contact", []),
+]
+M_SOCIAL_IMAGE = "static/favicon.ico"
+
+FEED_ATOM = None
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-# Blogroll
-LINKS = () 
+PAGE_URL = "{slug}/"
+PAGE_SAVE_AS = "{slug}/index.html"
+ARCHIVES_URL = "examples/"
+ARCHIVES_SAVE_AS = "examples/index.html"
+ARTICLE_URL = "{slug}/"  # category is part of the slug (i.e., examples)
+ARTICLE_SAVE_AS = "{slug}/index.html"
+AUTHOR_URL = "author/{slug}/"
+AUTHOR_SAVE_AS = "author/{slug}/index.html"
+CATEGORY_URL = "category/{slug}/"
+CATEGORY_SAVE_AS = "category/{slug}/index.html"
+TAG_URL = "tag/{slug}/"
+TAG_SAVE_AS = "tag/{slug}/index.html"
 
-# Social widget
-SOCIAL = (('linkedin', 'https://www.linkedin.com/in/maxime-mclaughlin/'),
-          ('github-alt', 'https://bitbucket.org/maxmcl/'),
-         )
-
-MENUITEMS = (('Archives', '/archives.html'),
-             ('Categories', '/categories.html'),
-             ('Tags', '/tags.html'),)
-
-DEFAULT_PAGINATION = 10
-
-# Uncomment following line if you want document-relative URLs when developing
-#RELATIVE_URLS = True
-
-MARKUP = ('md', 'ipynb')
-
-PLUGIN_PATHS = ['./plugins']
-PLUGINS = ['ipynb.markup']
-
-IGNORE_FILES = ['.ipynb_checkpoints']
-
-THEME = getenv('HOME') + '/pelican-themes/Flex'
+SLUGIFY_SOURCE = "basename"
+PATH_METADATA = "(?P<slug>.+).rst"

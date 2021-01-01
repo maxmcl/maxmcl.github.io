@@ -1,7 +1,0 @@
-Title: Neural networks backpropagation from scratch
-Slug: nn-backprop
-Date: 2018-12-04 22:00
-Category: posts
-Tags: neuralnets, python, machinelearning
-author: Maxime McLaughlin
-Summary: Detailed explanation on how to compute the gradient of a simple neural network using backpropagation and how to implement it in Numpy.
