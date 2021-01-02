@@ -7,7 +7,7 @@ SITEURL = ""
 
 PATH = "content"
 ARTICLE_PATHS = ["blog"]
-ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags"]
+ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags", "blog/notebooks"]
 PAGE_PATHS = [""]
 
 STATIC_URL = "{path}"
@@ -24,9 +24,9 @@ EXTRA_PATH_METADATA = {
 }
 
 PLUGIN_PATHS = ["m.css/plugins"]
-PLUGINS = ["m.htmlsanity", "m.metadata", "m.components", "m.alias", "m.code",
-           "m.math"]
+PLUGINS = ["m.htmlsanity", "m.metadata", "m.components", "m.alias", "m.code", "m.math"]
 
+# Other m.css settings
 M_CSS_FILES = [
     "https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,"
     "600i%7CSource+Code+Pro:400,400i,600",
