@@ -7,7 +7,7 @@ SITEURL = ""
 
 PATH = "content"
 ARTICLE_PATHS = ["blog"]
-ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags", "blog/notebooks"]
+ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags"]
 PAGE_PATHS = [""]
 
 STATIC_URL = "{path}"
