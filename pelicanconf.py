@@ -30,12 +30,12 @@ M_CSS_FILES = [
     "/static/m-dark.css",
 ]
 M_THEME_COLOR = "#22272e"
-M_FAVICON = ("favicon.ico", "image/x-ico")
-M_SITE_LOGO = "favicon.ico"
+M_FAVICON = ("static/favicon.ico", "image/x-ico")
+M_SITE_LOGO = "static/favicon.ico"
 M_LINKS_NAVBAR1 = [
     ("Contact", "contact/", "contact", []),
 ]
-M_SOCIAL_IMAGE = "favicon.ico"
+M_SOCIAL_IMAGE = "static/favicon.ico"
 
 FEED_ATOM = None
 FEED_ALL_ATOM = None
