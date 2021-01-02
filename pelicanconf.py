@@ -19,9 +19,6 @@ THEME = "m.css/pelican-theme"
 THEME_STATIC_DIR = "static/"
 
 STATIC_PATHS = ["static"]
-EXTRA_PATH_METADATA = {
-    "static/favicon.ico": {"path": "favicon.ico"},
-}
 
 PLUGIN_PATHS = ["m.css/plugins"]
 PLUGINS = ["m.htmlsanity", "m.metadata", "m.components", "m.alias", "m.code", "m.math"]
@@ -38,7 +35,7 @@ M_SITE_LOGO = "favicon.ico"
 M_LINKS_NAVBAR1 = [
     ("Contact", "contact/", "contact", []),
 ]
-M_SOCIAL_IMAGE = "static/favicon.ico"
+M_SOCIAL_IMAGE = "favicon.ico"
 
 FEED_ATOM = None
 FEED_ALL_ATOM = None

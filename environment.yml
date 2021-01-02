@@ -8,3 +8,4 @@ dependencies:
         - notebook
         - nbconvert
         - pygments
+        - ghp-import
