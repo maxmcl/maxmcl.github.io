@@ -5,17 +5,30 @@ page as a reference for myself. It discusses how modes are related to the
 major scale and how the chords that are within a given mode can be found.&lt;/p&gt;
 &lt;p&gt;I didn't find any ressource that put all of this information together, so I
 decided to make one.&lt;/p&gt;
+&lt;aside class="contents" id="contents"&gt;
+&lt;h3&gt;Contents&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#major-scale-or-the-ionian-mode" id="id1"&gt;Major scale, or the ionian mode&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#triads" id="id2"&gt;Triads&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#phrygian-dominant-scale" id="id3"&gt;Phrygian dominant scale&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#a-phrygian-chords" id="id4"&gt;A phrygian chords&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#c-phrygian-chords" id="id5"&gt;C phrygian chords&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;
+&lt;p&gt;&lt;/p&gt;
 &lt;section id="major-scale-or-the-ionian-mode"&gt;
-&lt;h2&gt;Major scale, or the ionian mode&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id1"&gt;Major scale, or the ionian mode&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;The major scale is the most commonly used scale in the western music. It is
 made of 7 out of the 12 notes in modern music. The notes in the scale can be
 obtained for any key (note) by applying the following pattern from a given
 &lt;em&gt;root note&lt;/em&gt;.&lt;/p&gt;
 &lt;aside class="m-block m-info"&gt;
-&lt;h3&gt;The major scale pattern
-::&lt;/h3&gt;
-&lt;blockquote&gt;
-W - W  - H - W - W  - W  - H&lt;/blockquote&gt;
+&lt;h3&gt;The major scale pattern&lt;/h3&gt;
+&lt;pre&gt;W - W  - H - W - W  - W  - H&lt;/pre&gt;
 &lt;p&gt;Here &lt;em&gt;W&lt;/em&gt; denotes a &lt;em&gt;whole step&lt;/em&gt;, or two &lt;em&gt;intervals/semitones&lt;/em&gt;, whereas &lt;em&gt;H&lt;/em&gt;
 denotes a &lt;em&gt;half step&lt;/em&gt;, or one &lt;em&gt;interval/semitone&lt;/em&gt;. A whole step is two half
 steps.&lt;/p&gt;
@@ -32,7 +45,7 @@ expressed as the following:&lt;/p&gt;
 I also do not know enough about when a note should be &lt;em&gt;flat&lt;/em&gt; (b) or &lt;em&gt;sharp&lt;/em&gt;
 (#), so I will leave every note as # to make it easier to follow.&lt;/p&gt;
 &lt;section id="triads"&gt;
-&lt;h3&gt;Triads&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id2"&gt;Triads&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Chords are often called &lt;em&gt;triads&lt;/em&gt; because they are made up from &lt;em&gt;three&lt;/em&gt; notes
 from the scale. Note that some chords (like &lt;em&gt;sevent chords&lt;/em&gt;) might contain
 more than 3 notes.&lt;/p&gt;
@@ -83,7 +96,7 @@ fifth).&lt;/dd&gt;
 &lt;/section&gt;
 &lt;/section&gt;
 &lt;section id="phrygian-dominant-scale"&gt;
-&lt;h2&gt;Phrygian dominant scale&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id3"&gt;Phrygian dominant scale&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Let's repeat the same example but for the phrygian scale (in fact this works
 for any scale).&lt;/p&gt;
 &lt;aside class="m-block m-info"&gt;
@@ -97,7 +110,7 @@ Intervals:   0 - 1  - 4    - 5 - 7 - 8 - 10 - 12
 Key of A:    A - A# - C#   - D - E - F - G - A&lt;/pre&gt;
 &lt;/aside&gt;
 &lt;section id="a-phrygian-chords"&gt;
-&lt;h3&gt;A phrygian chords&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id4"&gt;A phrygian chords&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Again, looking at chords 1, 3 and 7 for the key of A in phrygian mode:&lt;/p&gt;
 &lt;pre&gt;-   Chord 1 (root = A):  0  - 4 - 7,  or A  - C# - E
 -   Chord 3 (root = C#): 4  - 7 - 11, or C# - E  - G
@@ -110,7 +123,7 @@ Key of A:    A - A# - C#   - D - E - F - G - A&lt;/pre&gt;
     hence chord 7 is A# minor&lt;/pre&gt;
 &lt;/section&gt;
 &lt;section id="c-phrygian-chords"&gt;
-&lt;h3&gt;C phrygian chords&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id5"&gt;C phrygian chords&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Here is another example in the key of C, this time also including 7th chords.&lt;/p&gt;
 &lt;pre&gt;Pattern:         H  - (HW) - H - W - H  - W  - H
 Intervals:   0 - 1  - 4    - 5 - 7 - 8  - 10 - 12
@@ -128,15 +141,23 @@ Key of C:    C - C# - E    - F - G - G# - A# - C&lt;/pre&gt;
 </content><category term="blog"></category><category term="music theory"></category></entry><entry><title>Integrated gradients — A Numpy implementation</title><link href="https://maxmcl.bitbucket.io/blog/integrated-gradients/" rel="alternate"></link><published>2020-03-10T00:00:00-05:00</published><updated>2020-03-10T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2020-03-10:/blog/integrated-gradients/</id><summary type="html">&lt;p&gt;A Numpy implementation of the integrated gradients algorithm&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Implementing the algorithm and trying to get an intuition of why/how it
 works.&lt;/p&gt;
-&lt;section id="contents"&gt;
-&lt;h2&gt;&lt;a href="#contents"&gt;Contents&lt;/a&gt;&lt;/h2&gt;
+&lt;aside class="contents" id="contents"&gt;
+&lt;h3&gt;Contents&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;a href="#references"&gt;References&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="#toy-example"&gt;Toy example&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="#integrated-gradients"&gt;Integrated gradients&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="#implementation"&gt;Implementation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#references" id="id1"&gt;References&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#toy-example" id="id2"&gt;Toy example&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#integrated-gradients" id="id3"&gt;Integrated gradients&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#breaking-down-the-equation" id="id4"&gt;Breaking down the equation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#a-bit-of-intuition" id="id5"&gt;A bit of intuition&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/section&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#implementation" id="id6"&gt;Implementation&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#testing-analyzing-our-toy-example" id="id7"&gt;Testing &amp;amp; analyzing our toy example&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;
+&lt;p&gt;&lt;/p&gt;
 &lt;section id="references"&gt;
 &lt;h2&gt;&lt;a href="#references"&gt;References&lt;/a&gt;&lt;/h2&gt;
 &lt;ul&gt;
@@ -754,7 +775,7 @@ x_i
 &lt;/svg&gt;&lt;/div&gt;
 &lt;p&gt;Lets look at this equation piece by piece.&lt;/p&gt;
 &lt;section id="breaking-down-the-equation"&gt;
-&lt;h3&gt;Breaking down the equation&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id4"&gt;Breaking down the equation&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Without knowing much about path methods, we can recognize that IG is a
 form of &lt;a href="http://tutorial.math.lamar.edu/Classes/CalcIII/LineIntegralsVectorFields.aspx"&gt;line
 integral&lt;/a&gt;.
@@ -1247,7 +1268,7 @@ identify that&lt;/p&gt;
 implementation works.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="a-bit-of-intuition"&gt;
-&lt;h3&gt;A bit of intuition&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id5"&gt;A bit of intuition&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Drawing the parallel with line integrals allows us to better understand
 what the integrated gradients method is doing.&lt;/p&gt;
 &lt;p&gt;In a nutshell, it tries to measure which part of &lt;svg class="m-math" style="width: 7.072em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 67.895044 11.955168"&gt;
@@ -1576,7 +1597,7 @@ output of $text{int}() in mathbb{R}^n$.&lt;/p&gt;
     &lt;span class="c1"&gt;# I will return the gradients and the steps to display other stuff&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;ig&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;grads&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;steps&lt;/span&gt;&lt;/pre&gt;
 &lt;section id="testing-analyzing-our-toy-example"&gt;
-&lt;h3&gt;Testing &amp;amp; analyzing our toy example&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id7"&gt;Testing &amp;amp; analyzing our toy example&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;The algorithm correctly uncovers that &lt;svg class="m-math" style="width: 1.134em; height: 0.723em; vertical-align: -0.187em;" viewBox="0 -5.147373 10.88627 6.940636"&gt;
 &lt;title&gt;
 x_1
@@ -2036,8 +2057,64 @@ backpropagation is used to compute gradients!&lt;/li&gt;
 &lt;li&gt;It should be noted that this implementation is &lt;strong&gt;purely for academic
 purposes&lt;/strong&gt;, do not use Numpy to create neural nets.&lt;/li&gt;
 &lt;/ul&gt;
+&lt;aside class="contents" id="contents"&gt;
+&lt;h3&gt;Contents&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#problem-setting-and-forward-pass" id="id2"&gt;Problem setting and forward pass&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#computing-the-gradient-using-backpropagation" id="id3"&gt;Computing the gradient using backpropagation&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#computing-the-derivative-of-the-loss-w-r-t-the-prediction-svg-class-m-math-style-width-0-692em-height-1-107em-vertical-align-0-243em-viewbox-0-8-302191-6-645155-10-626798-title-hat-y-title-defs-path-id-eq55-g0-121-d-m3-144209-1-338979c2-82142-1-793275-2-355168-2-199751-1-769365-2-199751c1-625903-2-199751-1-052055-2-175841-872727-1-625903c-908593-1-637858-968369-1-637858-992279-1-637858c1-350934-1-637858-1-590037-1-327024-1-590037-1-052055s1-362889-681445-1-183562-681445c-992279-681445-573848-824907-573848-1-41071c-573848-2-020423-1-08792-2-438854-1-769365-2-438854c2-964882-2-438854-4-172354-1-338979-4-507098-011955l5-678705-4-65056c5-69066-4-710336-5-71457-4-782067-5-71457-4-853798c5-71457-5-033126-5-571108-5-152677-5-391781-5-152677c5-284184-5-152677-5-033126-5-104857-4-937484-4-746202l4-052802-1-231382c3-993026-1-016189-3-993026-992279-3-897385-860772c3-658281-526027-3-263761-119552-2-689913-119552c2-020423-119552-1-960648-777086-1-960648-1-099875c1-960648-1-78132-2-283437-2-701868-2-606227-3-56264c2-737733-3-90934-2-809465-4-076712-2-809465-4-315816c2-809465-4-817933-2-450809-5-272229-1-865006-5-272229c-765131-5-272229-32279-3-53873-32279-3-443088c-32279-3-395268-37061-3-335492-454296-3-335492c-561893-3-335492-573848-3-383313-621669-3-550685c-908593-4-554919-1-362889-5-033126-1-829141-5-033126c1-936737-5-033126-2-139975-5-033126-2-139975-4-638605c2-139975-4-327771-2-008468-3-981071-1-829141-3-526775c1-243337-1-960648-1-243337-1-566127-1-243337-1-279203c1-243337-143462-2-056289-119552-2-654047-119552c3-000747-119552-3-431133-011955-3-849564-430386l3-861519-418431c3-682192-286924-3-56264-753176-3-144209-1-338979z-path-id-eq55-g1-94-d-m2-929016-8-296887l1-362889-6-670984l1-554172-6-491656l2-917061-7-723039l4-291905-6-491656l4-483188-6-670984l2-929016-8-296887z-defs-g-id-eq55-page1-use-x-792165-y-0-xlink-href-eq55-g1-94-use-x-0-y-0-xlink-href-eq55-g0-121-g-svg" id="id4"&gt;1. Computing the derivative of the loss w.r.t the prediction &lt;svg class="m-math" style="width: 0.692em; height: 1.107em; vertical-align: -0.243em;" viewBox="0 -8.302191 6.645155 10.626798"&gt;
+&lt;title&gt;
+\hat{y}
+&lt;/title&gt;
+&lt;defs&gt;
+&lt;path id='eq55-g0-121' d='M3.144209 1.338979C2.82142 1.793275 2.355168 2.199751 1.769365 2.199751C1.625903 2.199751 1.052055 2.175841 .872727 1.625903C.908593 1.637858 .968369 1.637858 .992279 1.637858C1.350934 1.637858 1.590037 1.327024 1.590037 1.052055S1.362889 .681445 1.183562 .681445C.992279 .681445 .573848 .824907 .573848 1.41071C.573848 2.020423 1.08792 2.438854 1.769365 2.438854C2.964882 2.438854 4.172354 1.338979 4.507098 .011955L5.678705-4.65056C5.69066-4.710336 5.71457-4.782067 5.71457-4.853798C5.71457-5.033126 5.571108-5.152677 5.391781-5.152677C5.284184-5.152677 5.033126-5.104857 4.937484-4.746202L4.052802-1.231382C3.993026-1.016189 3.993026-.992279 3.897385-.860772C3.658281-.526027 3.263761-.119552 2.689913-.119552C2.020423-.119552 1.960648-.777086 1.960648-1.099875C1.960648-1.78132 2.283437-2.701868 2.606227-3.56264C2.737733-3.90934 2.809465-4.076712 2.809465-4.315816C2.809465-4.817933 2.450809-5.272229 1.865006-5.272229C.765131-5.272229 .32279-3.53873 .32279-3.443088C.32279-3.395268 .37061-3.335492 .454296-3.335492C.561893-3.335492 .573848-3.383313 .621669-3.550685C.908593-4.554919 1.362889-5.033126 1.829141-5.033126C1.936737-5.033126 2.139975-5.033126 2.139975-4.638605C2.139975-4.327771 2.008468-3.981071 1.829141-3.526775C1.243337-1.960648 1.243337-1.566127 1.243337-1.279203C1.243337-.143462 2.056289 .119552 2.654047 .119552C3.000747 .119552 3.431133 .011955 3.849564-.430386L3.861519-.418431C3.682192 .286924 3.56264 .753176 3.144209 1.338979Z'/&gt;
+&lt;path id='eq55-g1-94' d='M2.929016-8.296887L1.362889-6.670984L1.554172-6.491656L2.917061-7.723039L4.291905-6.491656L4.483188-6.670984L2.929016-8.296887Z'/&gt;
+&lt;/defs&gt;
+&lt;g id='eq55-page1'&gt;
+&lt;use x='.792165' y='0' xlink:href='#eq55-g1-94'/&gt;
+&lt;use x='0' y='0' xlink:href='#eq55-g0-121'/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#computing-the-jacobian-of-the-softmax-activation-w-r-t-to-a-pre-activation-svg-class-m-math-style-width-0-622em-height-0-536em-vertical-align-0-000em-viewbox-0-5-147373-5-970618-5-147373-title-z-title-defs-path-id-eq72-g0-122-d-m1-518306-968369c2-032379-1-554172-2-450809-1-924782-3-048568-2-462765c3-765878-3-084433-4-076712-3-383313-4-244085-3-56264c5-080946-4-387547-5-499377-5-080946-5-499377-5-176588s5-403736-5-272229-5-379826-5-272229c5-296139-5-272229-5-272229-5-224408-5-212453-5-140722c4-913574-4-62665-4-62665-4-375592-4-315816-4-375592c4-064757-4-375592-3-93325-4-483188-3-706102-4-770112c3-455044-5-068991-3-251806-5-272229-2-905106-5-272229c2-032379-5-272229-1-506351-4-184309-1-506351-3-93325c1-506351-3-897385-1-518306-3-825654-1-625903-3-825654c1-721544-3-825654-1-733499-3-873474-1-769365-3-957161c1-972603-4-435367-2-546451-4-519054-2-773599-4-519054c3-024658-4-519054-3-263761-4-435367-3-514819-4-327771c3-969116-4-136488-4-160399-4-136488-4-27995-4-136488c4-363636-4-136488-4-411457-4-136488-4-471233-4-148443c4-076712-3-682192-3-431133-3-108344-2-893151-2-618182l1-685679-1-506351c-956413-765131-514072-059776-514072-02391c-514072-095641-573848-119552-645579-119552s-729265-107597-812951-035866c1-004234-334745-1-3868-777086-1-829141-777086c2-080199-777086-2-199751-6934-2-438854-394521c2-666002-131507-2-86924-119552-3-251806-119552c4-423412-119552-5-092902-1-398755-5-092902-1-673724c5-092902-1-721544-5-080946-1-793275-4-961395-1-793275c4-865753-1-793275-4-853798-1-745455-4-817933-1-625903c4-554919-920548-3-849564-633624-3-383313-633624c3-132254-633624-2-893151-71731-2-642092-824907c2-163885-1-016189-2-032379-1-016189-1-876961-1-016189c1-75741-1-016189-1-625903-1-016189-1-518306-968369z-defs-g-id-eq72-page1-use-x-0-y-0-xlink-href-eq72-g0-122-g-svg" id="id5"&gt;2. Computing the Jacobian of the softmax activation w.r.t. to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
+&lt;title&gt;
+z
+&lt;/title&gt;
+&lt;defs&gt;
+&lt;path id='eq72-g0-122' d='M1.518306-.968369C2.032379-1.554172 2.450809-1.924782 3.048568-2.462765C3.765878-3.084433 4.076712-3.383313 4.244085-3.56264C5.080946-4.387547 5.499377-5.080946 5.499377-5.176588S5.403736-5.272229 5.379826-5.272229C5.296139-5.272229 5.272229-5.224408 5.212453-5.140722C4.913574-4.62665 4.62665-4.375592 4.315816-4.375592C4.064757-4.375592 3.93325-4.483188 3.706102-4.770112C3.455044-5.068991 3.251806-5.272229 2.905106-5.272229C2.032379-5.272229 1.506351-4.184309 1.506351-3.93325C1.506351-3.897385 1.518306-3.825654 1.625903-3.825654C1.721544-3.825654 1.733499-3.873474 1.769365-3.957161C1.972603-4.435367 2.546451-4.519054 2.773599-4.519054C3.024658-4.519054 3.263761-4.435367 3.514819-4.327771C3.969116-4.136488 4.160399-4.136488 4.27995-4.136488C4.363636-4.136488 4.411457-4.136488 4.471233-4.148443C4.076712-3.682192 3.431133-3.108344 2.893151-2.618182L1.685679-1.506351C.956413-.765131 .514072-.059776 .514072 .02391C.514072 .095641 .573848 .119552 .645579 .119552S.729265 .107597 .812951-.035866C1.004234-.334745 1.3868-.777086 1.829141-.777086C2.080199-.777086 2.199751-.6934 2.438854-.394521C2.666002-.131507 2.86924 .119552 3.251806 .119552C4.423412 .119552 5.092902-1.398755 5.092902-1.673724C5.092902-1.721544 5.080946-1.793275 4.961395-1.793275C4.865753-1.793275 4.853798-1.745455 4.817933-1.625903C4.554919-.920548 3.849564-.633624 3.383313-.633624C3.132254-.633624 2.893151-.71731 2.642092-.824907C2.163885-1.016189 2.032379-1.016189 1.876961-1.016189C1.75741-1.016189 1.625903-1.016189 1.518306-.968369Z'/&gt;
+&lt;/defs&gt;
+&lt;g id='eq72-page1'&gt;
+&lt;use x='0' y='0' xlink:href='#eq72-g0-122'/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#b-compute-the-gradient-of-the-loss-w-r-t-to-a-pre-activation-svg-class-m-math-style-width-0-622em-height-0-536em-vertical-align-0-000em-viewbox-0-5-147373-5-970618-5-147373-title-z-title-defs-path-id-eq93-g0-122-d-m1-518306-968369c2-032379-1-554172-2-450809-1-924782-3-048568-2-462765c3-765878-3-084433-4-076712-3-383313-4-244085-3-56264c5-080946-4-387547-5-499377-5-080946-5-499377-5-176588s5-403736-5-272229-5-379826-5-272229c5-296139-5-272229-5-272229-5-224408-5-212453-5-140722c4-913574-4-62665-4-62665-4-375592-4-315816-4-375592c4-064757-4-375592-3-93325-4-483188-3-706102-4-770112c3-455044-5-068991-3-251806-5-272229-2-905106-5-272229c2-032379-5-272229-1-506351-4-184309-1-506351-3-93325c1-506351-3-897385-1-518306-3-825654-1-625903-3-825654c1-721544-3-825654-1-733499-3-873474-1-769365-3-957161c1-972603-4-435367-2-546451-4-519054-2-773599-4-519054c3-024658-4-519054-3-263761-4-435367-3-514819-4-327771c3-969116-4-136488-4-160399-4-136488-4-27995-4-136488c4-363636-4-136488-4-411457-4-136488-4-471233-4-148443c4-076712-3-682192-3-431133-3-108344-2-893151-2-618182l1-685679-1-506351c-956413-765131-514072-059776-514072-02391c-514072-095641-573848-119552-645579-119552s-729265-107597-812951-035866c1-004234-334745-1-3868-777086-1-829141-777086c2-080199-777086-2-199751-6934-2-438854-394521c2-666002-131507-2-86924-119552-3-251806-119552c4-423412-119552-5-092902-1-398755-5-092902-1-673724c5-092902-1-721544-5-080946-1-793275-4-961395-1-793275c4-865753-1-793275-4-853798-1-745455-4-817933-1-625903c4-554919-920548-3-849564-633624-3-383313-633624c3-132254-633624-2-893151-71731-2-642092-824907c2-163885-1-016189-2-032379-1-016189-1-876961-1-016189c1-75741-1-016189-1-625903-1-016189-1-518306-968369z-defs-g-id-eq93-page1-use-x-0-y-0-xlink-href-eq93-g0-122-g-svg" id="id6"&gt;2B. Compute the gradient of the loss w.r.t to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
+&lt;title&gt;
+z
+&lt;/title&gt;
+&lt;defs&gt;
+&lt;path id='eq93-g0-122' d='M1.518306-.968369C2.032379-1.554172 2.450809-1.924782 3.048568-2.462765C3.765878-3.084433 4.076712-3.383313 4.244085-3.56264C5.080946-4.387547 5.499377-5.080946 5.499377-5.176588S5.403736-5.272229 5.379826-5.272229C5.296139-5.272229 5.272229-5.224408 5.212453-5.140722C4.913574-4.62665 4.62665-4.375592 4.315816-4.375592C4.064757-4.375592 3.93325-4.483188 3.706102-4.770112C3.455044-5.068991 3.251806-5.272229 2.905106-5.272229C2.032379-5.272229 1.506351-4.184309 1.506351-3.93325C1.506351-3.897385 1.518306-3.825654 1.625903-3.825654C1.721544-3.825654 1.733499-3.873474 1.769365-3.957161C1.972603-4.435367 2.546451-4.519054 2.773599-4.519054C3.024658-4.519054 3.263761-4.435367 3.514819-4.327771C3.969116-4.136488 4.160399-4.136488 4.27995-4.136488C4.363636-4.136488 4.411457-4.136488 4.471233-4.148443C4.076712-3.682192 3.431133-3.108344 2.893151-2.618182L1.685679-1.506351C.956413-.765131 .514072-.059776 .514072 .02391C.514072 .095641 .573848 .119552 .645579 .119552S.729265 .107597 .812951-.035866C1.004234-.334745 1.3868-.777086 1.829141-.777086C2.080199-.777086 2.199751-.6934 2.438854-.394521C2.666002-.131507 2.86924 .119552 3.251806 .119552C4.423412 .119552 5.092902-1.398755 5.092902-1.673724C5.092902-1.721544 5.080946-1.793275 4.961395-1.793275C4.865753-1.793275 4.853798-1.745455 4.817933-1.625903C4.554919-.920548 3.849564-.633624 3.383313-.633624C3.132254-.633624 2.893151-.71731 2.642092-.824907C2.163885-1.016189 2.032379-1.016189 1.876961-1.016189C1.75741-1.016189 1.625903-1.016189 1.518306-.968369Z'/&gt;
+&lt;/defs&gt;
+&lt;g id='eq93-page1'&gt;
+&lt;use x='0' y='0' xlink:href='#eq93-g0-122'/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#jacobian-of-a-pre-activation-with-respect-to-weights-and-biases" id="id7"&gt;3. Jacobian of a pre-activation with respect to weights and biases&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#jacobian-of-the-relu-activation-w-r-t-the-pre-activation" id="id8"&gt;4. Jacobian of the ReLu activation w.r.t the pre-activation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#gradient-of-the-penalty-function-optional" id="id9"&gt;5. Gradient of the penalty function (optional)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#tying-it-all-together" id="id10"&gt;Tying it all together&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#implementation" id="id11"&gt;Implementation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#testing-on-fake-data" id="id12"&gt;Testing on fake data&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#speeding-up-computations-with-linear-algebra" id="id13"&gt;Speeding up computations with linear algebra&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href="#id1" id="id14"&gt;Implementation&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#notes-on-debugging" id="id15"&gt;Notes on debugging&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;
+&lt;p&gt;&lt;/p&gt;
 &lt;section id="problem-setting-and-forward-pass"&gt;
-&lt;h2&gt;Problem setting and forward pass&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id2"&gt;Problem setting and forward pass&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Let’s assume we are building a simple feed-forward fully-connected
 neural network classifier for the following multi-class classification
 problem:&lt;/p&gt;
@@ -2978,7 +3055,7 @@ f(W^{(1)}, b^{(1)}, W^{(2)}, b^{(2)}\, |\, x)
 for our specific case.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="computing-the-gradient-using-backpropagation"&gt;
-&lt;h2&gt;Computing the gradient using backpropagation&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id3"&gt;Computing the gradient using backpropagation&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;It is much easier to compute the derivatives using scalars than the
 matrix-vector notation, so I’ll start by showing a general result for a
 single variable and then write the expression of the gradient/Jacobian
@@ -3642,7 +3719,7 @@ an input doesn’t depend on a parameter, its derivative with respect to
 that same parameter will be 0 and we thus don’t need to take it into
 account.&lt;/p&gt;
 &lt;section id="computing-the-derivative-of-the-loss-w-r-t-the-prediction-svg-class-m-math-style-width-0-692em-height-1-107em-vertical-align-0-243em-viewbox-0-8-302191-6-645155-10-626798-title-hat-y-title-defs-path-id-eq55-g0-121-d-m3-144209-1-338979c2-82142-1-793275-2-355168-2-199751-1-769365-2-199751c1-625903-2-199751-1-052055-2-175841-872727-1-625903c-908593-1-637858-968369-1-637858-992279-1-637858c1-350934-1-637858-1-590037-1-327024-1-590037-1-052055s1-362889-681445-1-183562-681445c-992279-681445-573848-824907-573848-1-41071c-573848-2-020423-1-08792-2-438854-1-769365-2-438854c2-964882-2-438854-4-172354-1-338979-4-507098-011955l5-678705-4-65056c5-69066-4-710336-5-71457-4-782067-5-71457-4-853798c5-71457-5-033126-5-571108-5-152677-5-391781-5-152677c5-284184-5-152677-5-033126-5-104857-4-937484-4-746202l4-052802-1-231382c3-993026-1-016189-3-993026-992279-3-897385-860772c3-658281-526027-3-263761-119552-2-689913-119552c2-020423-119552-1-960648-777086-1-960648-1-099875c1-960648-1-78132-2-283437-2-701868-2-606227-3-56264c2-737733-3-90934-2-809465-4-076712-2-809465-4-315816c2-809465-4-817933-2-450809-5-272229-1-865006-5-272229c-765131-5-272229-32279-3-53873-32279-3-443088c-32279-3-395268-37061-3-335492-454296-3-335492c-561893-3-335492-573848-3-383313-621669-3-550685c-908593-4-554919-1-362889-5-033126-1-829141-5-033126c1-936737-5-033126-2-139975-5-033126-2-139975-4-638605c2-139975-4-327771-2-008468-3-981071-1-829141-3-526775c1-243337-1-960648-1-243337-1-566127-1-243337-1-279203c1-243337-143462-2-056289-119552-2-654047-119552c3-000747-119552-3-431133-011955-3-849564-430386l3-861519-418431c3-682192-286924-3-56264-753176-3-144209-1-338979z-path-id-eq55-g1-94-d-m2-929016-8-296887l1-362889-6-670984l1-554172-6-491656l2-917061-7-723039l4-291905-6-491656l4-483188-6-670984l2-929016-8-296887z-defs-g-id-eq55-page1-use-x-792165-y-0-xlink-href-eq55-g1-94-use-x-0-y-0-xlink-href-eq55-g0-121-g-svg"&gt;
-&lt;h3&gt;1. Computing the derivative of the loss w.r.t the prediction &lt;svg class="m-math" style="width: 0.692em; height: 1.107em; vertical-align: -0.243em;" viewBox="0 -8.302191 6.645155 10.626798"&gt;
+&lt;h3&gt;&lt;a href="#id4"&gt;1. Computing the derivative of the loss w.r.t the prediction &lt;svg class="m-math" style="width: 0.692em; height: 1.107em; vertical-align: -0.243em;" viewBox="0 -8.302191 6.645155 10.626798"&gt;
 &lt;title&gt;
 \hat{y}
 &lt;/title&gt;
@@ -3654,7 +3731,7 @@ account.&lt;/p&gt;
 &lt;use x='.792165' y='0' xlink:href='#eq55-g1-94'/&gt;
 &lt;use x='0' y='0' xlink:href='#eq55-g0-121'/&gt;
 &lt;/g&gt;
-&lt;/svg&gt;&lt;/h3&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Since the loss depends on &lt;svg class="m-math" style="width: 0.692em; height: 1.107em; vertical-align: -0.243em;" viewBox="0 -8.302191 6.645155 10.626798"&gt;
 &lt;title&gt;
 \hat{y}
@@ -3987,7 +4064,7 @@ that the gradient &lt;svg class="m-math" style="width: 5.170em; height: 1.367em;
 &lt;p&gt;where the division is applied element-wise.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="computing-the-jacobian-of-the-softmax-activation-w-r-t-to-a-pre-activation-svg-class-m-math-style-width-0-622em-height-0-536em-vertical-align-0-000em-viewbox-0-5-147373-5-970618-5-147373-title-z-title-defs-path-id-eq72-g0-122-d-m1-518306-968369c2-032379-1-554172-2-450809-1-924782-3-048568-2-462765c3-765878-3-084433-4-076712-3-383313-4-244085-3-56264c5-080946-4-387547-5-499377-5-080946-5-499377-5-176588s5-403736-5-272229-5-379826-5-272229c5-296139-5-272229-5-272229-5-224408-5-212453-5-140722c4-913574-4-62665-4-62665-4-375592-4-315816-4-375592c4-064757-4-375592-3-93325-4-483188-3-706102-4-770112c3-455044-5-068991-3-251806-5-272229-2-905106-5-272229c2-032379-5-272229-1-506351-4-184309-1-506351-3-93325c1-506351-3-897385-1-518306-3-825654-1-625903-3-825654c1-721544-3-825654-1-733499-3-873474-1-769365-3-957161c1-972603-4-435367-2-546451-4-519054-2-773599-4-519054c3-024658-4-519054-3-263761-4-435367-3-514819-4-327771c3-969116-4-136488-4-160399-4-136488-4-27995-4-136488c4-363636-4-136488-4-411457-4-136488-4-471233-4-148443c4-076712-3-682192-3-431133-3-108344-2-893151-2-618182l1-685679-1-506351c-956413-765131-514072-059776-514072-02391c-514072-095641-573848-119552-645579-119552s-729265-107597-812951-035866c1-004234-334745-1-3868-777086-1-829141-777086c2-080199-777086-2-199751-6934-2-438854-394521c2-666002-131507-2-86924-119552-3-251806-119552c4-423412-119552-5-092902-1-398755-5-092902-1-673724c5-092902-1-721544-5-080946-1-793275-4-961395-1-793275c4-865753-1-793275-4-853798-1-745455-4-817933-1-625903c4-554919-920548-3-849564-633624-3-383313-633624c3-132254-633624-2-893151-71731-2-642092-824907c2-163885-1-016189-2-032379-1-016189-1-876961-1-016189c1-75741-1-016189-1-625903-1-016189-1-518306-968369z-defs-g-id-eq72-page1-use-x-0-y-0-xlink-href-eq72-g0-122-g-svg"&gt;
-&lt;h3&gt;2. Computing the Jacobian of the softmax activation w.r.t. to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
+&lt;h3&gt;&lt;a href="#id5"&gt;2. Computing the Jacobian of the softmax activation w.r.t. to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
 &lt;title&gt;
 z
 &lt;/title&gt;
@@ -3997,7 +4074,7 @@ z
 &lt;g id='eq72-page1'&gt;
 &lt;use x='0' y='0' xlink:href='#eq72-g0-122'/&gt;
 &lt;/g&gt;
-&lt;/svg&gt;&lt;/h3&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Since the generic softmax &lt;svg class="m-math" style="width: 7.938em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 76.204251 11.955168"&gt;
 &lt;title&gt;
 h(z) : \mathbb{R}^q \to \mathbb{R}^q
@@ -4669,7 +4746,7 @@ J_z(h) = \begin{bmatrix}
 &lt;/svg&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;section id="b-compute-the-gradient-of-the-loss-w-r-t-to-a-pre-activation-svg-class-m-math-style-width-0-622em-height-0-536em-vertical-align-0-000em-viewbox-0-5-147373-5-970618-5-147373-title-z-title-defs-path-id-eq93-g0-122-d-m1-518306-968369c2-032379-1-554172-2-450809-1-924782-3-048568-2-462765c3-765878-3-084433-4-076712-3-383313-4-244085-3-56264c5-080946-4-387547-5-499377-5-080946-5-499377-5-176588s5-403736-5-272229-5-379826-5-272229c5-296139-5-272229-5-272229-5-224408-5-212453-5-140722c4-913574-4-62665-4-62665-4-375592-4-315816-4-375592c4-064757-4-375592-3-93325-4-483188-3-706102-4-770112c3-455044-5-068991-3-251806-5-272229-2-905106-5-272229c2-032379-5-272229-1-506351-4-184309-1-506351-3-93325c1-506351-3-897385-1-518306-3-825654-1-625903-3-825654c1-721544-3-825654-1-733499-3-873474-1-769365-3-957161c1-972603-4-435367-2-546451-4-519054-2-773599-4-519054c3-024658-4-519054-3-263761-4-435367-3-514819-4-327771c3-969116-4-136488-4-160399-4-136488-4-27995-4-136488c4-363636-4-136488-4-411457-4-136488-4-471233-4-148443c4-076712-3-682192-3-431133-3-108344-2-893151-2-618182l1-685679-1-506351c-956413-765131-514072-059776-514072-02391c-514072-095641-573848-119552-645579-119552s-729265-107597-812951-035866c1-004234-334745-1-3868-777086-1-829141-777086c2-080199-777086-2-199751-6934-2-438854-394521c2-666002-131507-2-86924-119552-3-251806-119552c4-423412-119552-5-092902-1-398755-5-092902-1-673724c5-092902-1-721544-5-080946-1-793275-4-961395-1-793275c4-865753-1-793275-4-853798-1-745455-4-817933-1-625903c4-554919-920548-3-849564-633624-3-383313-633624c3-132254-633624-2-893151-71731-2-642092-824907c2-163885-1-016189-2-032379-1-016189-1-876961-1-016189c1-75741-1-016189-1-625903-1-016189-1-518306-968369z-defs-g-id-eq93-page1-use-x-0-y-0-xlink-href-eq93-g0-122-g-svg"&gt;
-&lt;h3&gt;2B. Compute the gradient of the loss w.r.t to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
+&lt;h3&gt;&lt;a href="#id6"&gt;2B. Compute the gradient of the loss w.r.t to a pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
 &lt;title&gt;
 z
 &lt;/title&gt;
@@ -4679,7 +4756,7 @@ z
 &lt;g id='eq93-page1'&gt;
 &lt;use x='0' y='0' xlink:href='#eq93-g0-122'/&gt;
 &lt;/g&gt;
-&lt;/svg&gt;&lt;/h3&gt;
+&lt;/svg&gt;&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Using the two definitions derived above, there is actually a clean and
 concise expression for the gradient of the loss with respect to the
 pre-activation &lt;svg class="m-math" style="width: 0.622em; height: 0.536em; vertical-align: -0.000em;" viewBox="0 -5.147373 5.970618 5.147373"&gt;
@@ -5009,7 +5086,7 @@ it. It also shows how we can benefit from backprop even when deriving
 analytical gradients!&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="jacobian-of-a-pre-activation-with-respect-to-weights-and-biases"&gt;
-&lt;h3&gt;3. Jacobian of a pre-activation with respect to weights and biases&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id7"&gt;3. Jacobian of a pre-activation with respect to weights and biases&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Once again suppose a generic pre-activation
 &lt;svg class="m-math" style="width: 8.468em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 81.297088 11.955168"&gt;
 &lt;title&gt;
@@ -5849,7 +5926,7 @@ J_h(z) = W^\intercal
 &lt;p&gt;the weights of the current pre-activation.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="jacobian-of-the-relu-activation-w-r-t-the-pre-activation"&gt;
-&lt;h3&gt;4. Jacobian of the ReLu activation w.r.t the pre-activation&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id8"&gt;4. Jacobian of the ReLu activation w.r.t the pre-activation&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Suppose a generic activation
 &lt;svg class="m-math" style="width: 10.932em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 104.948055 11.955168"&gt;
 &lt;title&gt;
@@ -6264,7 +6341,7 @@ z
 &lt;/svg&gt;.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="gradient-of-the-penalty-function-optional"&gt;
-&lt;h3&gt;5. Gradient of the penalty function (optional)&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id9"&gt;5. Gradient of the penalty function (optional)&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;This step is mandatory, but it should be noted that adding a penalty
 function is quite simple given that the penalty term &lt;svg class="m-math" style="width: 3.224em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 30.95309 11.955168"&gt;
 &lt;title&gt;
@@ -6468,7 +6545,7 @@ nets, they are typicall shaped as matrices given that it is intuitive to
 think of them as “maps” or “connections” between two successive layers.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="tying-it-all-together"&gt;
-&lt;h3&gt;Tying it all together&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id10"&gt;Tying it all together&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;We now have everything we need in order to compute the gradient of the
 loss with respect to all the parameters of the network, namely
 &lt;svg class="m-math" style="width: 7.737em; height: 1.317em; vertical-align: -0.243em;" viewBox="0 -10.316021 74.278436 12.640628"&gt;
@@ -7381,7 +7458,7 @@ b^{(1)}
 &lt;/section&gt;
 &lt;/section&gt;
 &lt;section id="implementation"&gt;
-&lt;h2&gt;Implementation&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id11"&gt;Implementation&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;We now have everything it takes to implement a neural network. However,
 this implementation that evaluates a single example at a time is far
 from efficient as you will see. Skip to the next section for a fully
@@ -7602,7 +7679,7 @@ intuitive.&lt;/p&gt;
         &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;dW2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;db2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;dW1&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;db1&lt;/span&gt;&lt;/pre&gt;
 &lt;/section&gt;
 &lt;section id="testing-on-fake-data"&gt;
-&lt;h2&gt;Testing on fake data&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id12"&gt;Testing on fake data&lt;/a&gt;&lt;/h2&gt;
 &lt;pre class="m-code"&gt;&lt;span class="n"&gt;X&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;random&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;rand&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1e4&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;&lt;/pre&gt;
 &lt;p&gt;It’s usually better to rescale the data before feeding it to neural
 nets.&lt;/p&gt;
@@ -7709,7 +7786,7 @@ the same seed in both implementations.&lt;/p&gt;
 Wall time: 2min 53s&lt;/pre&gt;
 &lt;/section&gt;
 &lt;section id="speeding-up-computations-with-linear-algebra"&gt;
-&lt;h2&gt;Speeding up computations with linear algebra&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id13"&gt;Speeding up computations with linear algebra&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;As I mentioned previously, neural nets can be implemented much more
 efficiently by leveraging linear algebra. Here’s how.&lt;/p&gt;
 &lt;p&gt;Our previous implementation has to process each example individually.
@@ -9072,7 +9149,7 @@ examples:&lt;/p&gt;
 &lt;p&gt;… and we’re done! We now have everything we need to upgrade our
 implementation to a fully vectorized one!&lt;/p&gt;
 &lt;section id="id1"&gt;
-&lt;h3&gt;Implementation&lt;/h3&gt;
+&lt;h3&gt;&lt;a href="#id14"&gt;Implementation&lt;/a&gt;&lt;/h3&gt;
 &lt;pre class="m-code"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;FullyConnected&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;NeuralNetBase&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 
     &lt;span class="c1"&gt;# As noted previously, we have to specify the axis to make sure the computations are carried out correctly&lt;/span&gt;
@@ -9148,7 +9225,7 @@ Wall time: 1.11 s&lt;/pre&gt;
 &lt;/section&gt;
 &lt;/section&gt;
 &lt;section id="notes-on-debugging"&gt;
-&lt;h2&gt;Notes on debugging&lt;/h2&gt;
+&lt;h2&gt;&lt;a href="#id15"&gt;Notes on debugging&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Given our very simple API and the fact that both our implementation
 share the same general structure, it is quite easy to do a couple test
 to make sure our implementations are consistent.&lt;/p&gt;

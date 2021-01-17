@@ -32,6 +32,7 @@
       <div id="m-navbar-collapse" class="m-col-t-12 m-show-m m-col-m-none m-right-m">
         <div class="m-row">
           <ol class="m-col-t-12 m-col-m-none">
+            <li><a href="https://maxmcl.bitbucket.io/category/blog/">Blog</a></li>
             <li><a href="https://maxmcl.bitbucket.io/contact/">Contact</a></li>
           </ol>
         </div>
@@ -65,15 +66,23 @@
 <!-- content -->
 <p>Implementing the algorithm and trying to get an intuition of why/how it
 works.</p>
-<section id="contents">
-<h2><a href="#contents">Contents</a></h2>
+<aside class="contents" id="contents">
+<h3>Contents</h3>
 <ul>
-<li><a href="#references">References</a></li>
-<li><a href="#toy-example">Toy example</a></li>
-<li><a href="#integrated-gradients">Integrated gradients</a></li>
-<li><a href="#implementation">Implementation</a></li>
+<li><a href="#references" id="id1">References</a></li>
+<li><a href="#toy-example" id="id2">Toy example</a></li>
+<li><a href="#integrated-gradients" id="id3">Integrated gradients</a><ul>
+<li><a href="#breaking-down-the-equation" id="id4">Breaking down the equation</a></li>
+<li><a href="#a-bit-of-intuition" id="id5">A bit of intuition</a></li>
 </ul>
-</section>
+</li>
+<li><a href="#implementation" id="id6">Implementation</a><ul>
+<li><a href="#testing-analyzing-our-toy-example" id="id7">Testing &amp; analyzing our toy example</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+<p></p>
 <section id="references">
 <h2><a href="#references">References</a></h2>
 <ul>
@@ -691,7 +700,7 @@ x_i
 </svg></div>
 <p>Lets look at this equation piece by piece.</p>
 <section id="breaking-down-the-equation">
-<h3>Breaking down the equation</h3>
+<h3><a href="#id4">Breaking down the equation</a></h3>
 <p>Without knowing much about path methods, we can recognize that IG is a
 form of <a href="http://tutorial.math.lamar.edu/Classes/CalcIII/LineIntegralsVectorFields.aspx">line
 integral</a>.
@@ -1184,7 +1193,7 @@ identify that</p>
 implementation works.</p>
 </section>
 <section id="a-bit-of-intuition">
-<h3>A bit of intuition</h3>
+<h3><a href="#id5">A bit of intuition</a></h3>
 <p>Drawing the parallel with line integrals allows us to better understand
 what the integrated gradients method is doing.</p>
 <p>In a nutshell, it tries to measure which part of <svg class="m-math" style="width: 7.072em; height: 1.245em; vertical-align: -0.312em;" viewBox="0 -8.966376 67.895044 11.955168">
@@ -1513,7 +1522,7 @@ output of $text{int}() in mathbb{R}^n$.</p>
     <span class="c1"># I will return the gradients and the steps to display other stuff</span>
     <span class="k">return</span> <span class="n">ig</span><span class="p">,</span> <span class="n">grads</span><span class="p">,</span> <span class="n">steps</span></pre>
 <section id="testing-analyzing-our-toy-example">
-<h3>Testing &amp; analyzing our toy example</h3>
+<h3><a href="#id7">Testing &amp; analyzing our toy example</a></h3>
 <p>The algorithm correctly uncovers that <svg class="m-math" style="width: 1.134em; height: 0.723em; vertical-align: -0.187em;" viewBox="0 -5.147373 10.88627 6.940636">
 <title>
 x_1
