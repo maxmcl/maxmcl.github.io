@@ -9,13 +9,9 @@ Integrated gradients — A Numpy implementation
 Implementing the algorithm and trying to get an intuition of why/how it
 works.
 
-`Contents`_
------------
+.. contents::
 
--   `References`_
--   `Toy example`_
--   `Integrated gradients`_
--   `Implementation`_
+\
 
 `References`_
 -------------

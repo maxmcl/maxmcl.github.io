@@ -14,6 +14,10 @@ major scale and how the chords that are within a given mode can be found.
 I didn't find any ressource that put all of this information together, so I
 decided to make one.
 
+.. contents::
+
+\
+
 Major scale, or the ionian mode
 ===============================
 The major scale is the most commonly used scale in the western music. It is
@@ -22,6 +26,7 @@ obtained for any key (note) by applying the following pattern from a given
 *root note*.
 
 .. block-info:: The major scale pattern
+
     ::
 
         W - W  - H - W - W  - W  - H

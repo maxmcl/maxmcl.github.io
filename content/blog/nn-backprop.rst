@@ -18,6 +18,10 @@ Feed-forward neural network — Implemented from scratch
 -  It should be noted that this implementation is **purely for academic
    purposes**, do not use Numpy to create neural nets.
 
+.. contents::
+
+\
+
 Problem setting and forward pass
 --------------------------------
 

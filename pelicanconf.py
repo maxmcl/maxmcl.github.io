@@ -33,6 +33,7 @@ M_THEME_COLOR = "#22272e"
 M_FAVICON = ("static/favicon.ico", "image/x-ico")
 M_SITE_LOGO = "static/favicon.ico"
 M_LINKS_NAVBAR1 = [
+    ("Blog", "/category/blog/", "blog", []),
     ("Contact", "contact/", "contact", []),
 ]
 M_SOCIAL_IMAGE = "static/favicon.ico"
