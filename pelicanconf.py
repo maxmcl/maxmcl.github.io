@@ -7,7 +7,7 @@ SITEURL = ""
 
 PATH = "content"
 ARTICLE_PATHS = ["blog"]
-ARTICLE_EXCLUDES = ["blog/authors", "blog/categories", "blog/tags"]
+ARTICLE_EXCLUDES = ["blog/tags"]
 PAGE_PATHS = [""]
 
 STATIC_URL = "{path}"
@@ -33,10 +33,11 @@ M_THEME_COLOR = "#22272e"
 M_FAVICON = ("static/favicon.ico", "image/x-ico")
 M_SITE_LOGO = "static/favicon.ico"
 M_LINKS_NAVBAR1 = [
-    ("Blog", "/category/blog/", "blog", []),
+    ("Blog", "/", "blog", []),
     ("Contact", "contact/", "contact", []),
 ]
 M_SOCIAL_IMAGE = "static/favicon.ico"
+M_COLLAPSE_FIRST_ARTICLE = True
 
 FEED_ATOM = None
 FEED_ALL_ATOM = None
@@ -47,16 +48,15 @@ AUTHOR_FEED_RSS = None
 
 PAGE_URL = "{slug}/"
 PAGE_SAVE_AS = "{slug}/index.html"
-ARCHIVES_URL = "examples/"
-ARCHIVES_SAVE_AS = "examples/index.html"
 ARTICLE_URL = "{slug}/"  # category is part of the slug (i.e., examples)
 ARTICLE_SAVE_AS = "{slug}/index.html"
 AUTHOR_URL = "author/{slug}/"
 AUTHOR_SAVE_AS = "author/{slug}/index.html"
-CATEGORY_URL = "category/{slug}/"
-CATEGORY_SAVE_AS = "category/{slug}/index.html"
 TAG_URL = "tag/{slug}/"
 TAG_SAVE_AS = "tag/{slug}/index.html"
+CATEGORY_URL = ""
+CATEGORY_SAVE_AS = ""
+M_FINE_PRINT = ""
 
 SLUGIFY_SOURCE = "basename"
 PATH_METADATA = "(?P<slug>.+).rst"
