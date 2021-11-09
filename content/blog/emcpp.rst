@@ -1,0 +1,179 @@
+Lessons from Effective Modern C++ 14
+====================================
+:date: 2021-11-08
+:cover: {static}/static/1200.jpg
+:summary: My personal notes from the book
+:tags: C++, software development
+:hide_summary: True
+
+My personal notes from `Scott Meyer's awesome book <https://www.oreilly.com/library/view/effective-modern-c/9781491908419/>`__.
+
+.. contents::
+
+\
+
+`Memory refresher`_
+-------------------
+
+- Stack: memory reclaimed automatically at the end of the scope
+- Heap: memory has to be manually reclaimed: it can outlive the end of scope
+- Pointer: pointer itself is stack-allocated, but pointed-to-content is heap allocated
+
+
+`Item 21`_
+----------
+
+Using `make_shared/unique<T>` is preferred because in
+
+.. code:: cpp
+
+  someFunc(std::unique_ptr<SomeType>(new SomeType), anotherFunc());
+
+the compiler is not required to generate code in the "left-to-right" order, i.e. it can do:
+
+1. `new SomeType`
+2. `anotherFunc()`
+3. `unique_ptr<SomeType>(...)`
+
+in which case an exception in `anotherFunc` could cause `SomeType*` to leak.
+
+- Using `make_shared` allows the compiler to allocate a single memory chunk to \
+  hold both the pointed-to object and the control block \
+  (as opposed to 2 allocations if using ctor + new).
+- Can't use brace initializer directly with the `make_` functions because `initializer_list` can't be *perfect forwarded*
+
+`Item 22`_
+----------
+
+**Pimpl** idiom: pointer-to-implementation.
+
+Replace data members of a class with a `unique_ptr` to an implementation class and
+access those members through the pointer. Impl type must be forward-declared
+in the class (*incomplete type*).
+
+Reduces build times, because the details of the implementation are hidden from
+the user, e.g. `#include` statements.
+
+NOTE: To compile, the destructor and constructors should be
+defined in the source file as well, otherwise the compiler will complain about
+destroying an object with an incomplete type (from the `unique_ptr`'s dtor).
+
+`Item 23`_
+----------
+
+Reminder: parameters are always lvalues
+
+.. code:: cpp
+
+  void f(SomeT t&&);
+            // ^--- lvalue !
+
+- `std::move` doesn't move
+- `std::forward` doesn't forward
+- at runtime, they do nothing at all
+- they are merely **function templates** that perform casts:
+    - `std::move` **always** casts to an rvalue
+    - `std::forward` only casts to an rvalue **if** the argument was initialized
+      with an rvalue
+
+Sample implementation:
+
+.. code:: cpp
+
+  template<typename T>
+  decltype(auto)
+  move(T&& param) {
+      using ReturnType = std::remove_reference_t<T>&&;
+      return static_cast<ReturnType>(param);
+  }
+
+- `remove_reference_t<T>` is equivalent to `remove_reference<T>::type` and 
+  removes any reference so that it becomes a "plain" type. 
+  In other words, the return type will always be a rvalue
+- `T&&` is a *universal reference*
+- **rvalues** are candidates for moving: applying `std::move` to an object tells
+  the compiler that it's elligible to be moved from
+
+**WARNING**: can't move from a `const` object (because it usually would modify it)!
+This will silently copy! Those sneaky bugs can be prevented:
+
+.. code:: cpp
+
+  struct C {
+    ...
+    C &operator=(const C &&c) = delete;
+    C(const C &&c) = delete;
+  }
+
+
+`Item 24`_
+----------
+
+.. code:: cpp
+
+  auto&& x = func();
+
+  template<typename T>
+  void someFunc(T&&);
+
+Those are both *universal references*: either lvalue **or** rvalue ref (also 
+called *forwarding references* because they should always have `std::forward`
+applied to them).
+
+- Occurs when *type deduction* is used with rvalue ref
+- They have the value of what they're initialized from (lvalue => lvalue,
+  rvalue => rvalue). This initialization happens at the call site.
+- Type deduction **MUST OCCUR**:
+  - constness will prevent it: `const T&&` is not a universal ref
+  - having a templated method doesn't guarantee it, e.g.:
+
+.. code:: cpp
+
+  template<typename T>
+  class V {
+    void push_back(T&&);
+    template<typename ...Args>;
+    void emplace_back(Args... args);
+  }
+
+    `push_back`'s signature depends on `V` being instantiated, so its parameters'
+    type will be known, e.g.
+
+.. code:: cpp
+
+  V<int>().push_back(1);
+
+    `push_back`'s signature would be `int&&` => no type deduction. However,
+    `emplace_back` has a universal reference, because the param type is not bound
+    to the object
+
+This is just an abstraction of how it works, in reality it relies on
+`reference collapsing`.
+
+`Item 25`_
+----------
+
+- Never move universal references: they might be lvalues, which would incur a copy
+- when returning a rvalue param, use move: otherwise, a copy would occur
+- **DON'T MOVE LOCAL OBJECTS:** this is already done by the *return value optimization*
+  (RVO), also dubbed *copy elision*. **Function parameters do not apply**
+
+`Item 26`_
+----------
+
+- Combining universal references with function overloading is almost always a
+  bad idea. They instantiate to create exact matches for almost any arguments,
+  i.e. they might be preferred to the overloads.
+  Another ex, a perfect forwarding ctor taking a universal ref might be called
+  before compiler generated ctors (leading to compilation errors)
+- when a template instantiation and a non-template function are equally good
+  matches, the non-template is always preferred (cpp rule)
+- member function templates **never suppress** generation of special member
+  functions (ctors, dtors, assignment ops) [ref item 17](TODO)
+
+`Item 27`_
+----------
+
+How to make a universal reference function parameter not be an exact match for
+any signature: provide extra parameters that are not universal references
+(**tag dispatch**).
