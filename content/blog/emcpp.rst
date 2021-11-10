@@ -171,116 +171,116 @@ This is just an abstraction of how it works, in reality it relies on
 - member function templates **never suppress** generation of special member
   functions (ctors, dtors, assignment ops) [ref item 17](TODO)
 
+
 `Item 27`_
 ----------
 
-How to make a universal reference function parameter not be an exact match for
-any signature: 
-- make separate `impl` functions that provide extra parameters (tags) that are not 
-  universal references (**tag dispatch**).
+**Problem:** how to make a universal reference function parameter not be an exact match for
+any signature:
 
 .. code:: cpp
 
-    #include <iostream>
+  #include <iostream>
 
-    void f(int) { std::cout << "int" << std::endl; };
+  void f(int) { std::cout << "int" << std::endl; };
 
-    template <typename T> void f(T &&) { std::cout << "T&&" << std::endl; }
+  template <typename T> void f(T &&) { std::cout << "T&&" << std::endl; }
 
-    int main() {
-      f(1l); // outputs "T&&" -- expected long to be converted to int, but no
-    }
+  int main() {
+    f(1l); // outputs "T&&" -- expected long to be converted to int, but no
+  }
 
-Fixed:
+1. Make separate `impl` functions that provide extra parameters (tags) that are
+   not universal references (**tag dispatch**).
 
 .. code:: cpp
 
-    #include <iostream>
+  #include <iostream>
 
-    void f_impl(int, std::true_type) { std::cout << "int" << std::endl; };
+  void f_impl(int, std::true_type) { std::cout << "int" << std::endl; };
 
-    template <typename T> void f_impl(T &&, std::false_type) {
-      std::cout << "T&&" << std::endl;
-    }
+  template <typename T> void f_impl(T &&, std::false_type) {
+    std::cout << "T&&" << std::endl;
+  }
 
-    template <typename T> void f(T &&t) {
-      std::cout << "f delegates to ";
-      f_impl(t, std::is_integral<std::remove_reference_t<T>>());
-    }
+  template <typename T> void f(T &&t) {
+    std::cout << "f delegates to ";
+    f_impl(t, std::is_integral<std::remove_reference_t<T>>());
+  }
 
-    int main() {
-      f(1l); // outputs "f delegates to int"
-      f(1.0); // outputs "f delegates to T&&"
-    }
+  int main() {
+    f(1l); // outputs "f delegates to int"
+    f(1.0); // outputs "f delegates to T&&"
+  }
        
-In other cases, `std::enable_if` can be used to `disable` template instances,
+2. In other cases, `std::enable_if` can be used to `disable` template instances,
 i.e. the compiler would behave like they are not there.
 
 .. code:: cpp
 
-    #include <iostream>
+  #include <iostream>
 
-    void f(int) { std::cout << "int" << std::endl; };
+  void f(int) { std::cout << "int" << std::endl; };
 
-    template <typename T, typename = typename std::enable_if_t<
-                              !std::is_integral<std::remove_reference_t<T>>::value>>
-    void f(T &&) {
-      std::cout << "T&&" << std::endl;
-    }
+  template <typename T, typename = typename std::enable_if_t<
+                            !std::is_integral<std::remove_reference_t<T>>::value>>
+  void f(T &&) {
+    std::cout << "T&&" << std::endl;
+  }
 
-    int main() {
-      f(1l);    // outputs "int"
-      f(1.0);   // outputs "T&&"
-      f("abc"); // outputs "T&&"
-      size_t x{0};
-      f(x); // outputs "int" -- make sure this isnt interpreted as size_t&
-    }
+  int main() {
+    f(1l);    // outputs "int"
+    f(1.0);   // outputs "T&&"
+    f("abc"); // outputs "T&&"
+    size_t x{0};
+    f(x); // outputs "int" -- make sure this isnt interpreted as size_t&
+  }
 
-Fortunately this is made easier by C++ 20 `concepts`:
+3. Fortunately this is made easier by C++ 20 `concepts`:
 
 To compile with clang 13 -- make sure `libc++-13` is installed as well:
 .. code:: bash
     
-    clang++-13 -std=c++20 -stdlib=libc++ file.cpp
+  clang++-13 -std=c++20 -stdlib=libc++ file.cpp
 
 .. code:: cpp
 
-    #include <concepts>
-    #include <iostream>
+  #include <concepts>
+  #include <iostream>
 
-    void f(std::integral auto) { std::cout << "int" << std::endl; };
+  void f(std::integral auto) { std::cout << "int" << std::endl; };
 
-    void f(auto) { std::cout << "T&&" << std::endl; }
+  void f(auto) { std::cout << "T&&" << std::endl; }
 
-    int main() {
-      f(1l);    // outputs "int"
-      f(1.0);   // outputs "T&&"
-      f("abc"); // outputs "T&&"
-      size_t x{0};
-      f(x); // outputs "int"
-    }
+  int main() {
+    f(1l);    // outputs "int"
+    f(1.0);   // outputs "T&&"
+    f("abc"); // outputs "T&&"
+    size_t x{0};
+    f(x); // outputs "int"
+  }
 
 or the slightly more verbose and confusing
 
 .. code:: cpp
 
-    #include <concepts>
-    #include <iostream>
+  #include <concepts>
+  #include <iostream>
 
-    void f(int) { std::cout << "int" << std::endl; };
+  void f(int) { std::cout << "int" << std::endl; };
 
-    template <typename T>
-    requires (!std::integral<std::remove_reference_t<T>>) void f(T &&) {
-      std::cout << "T&&" << std::endl;
-    }
+  template <typename T>
+  requires (!std::integral<std::remove_reference_t<T>>) void f(T &&) {
+    std::cout << "T&&" << std::endl;
+  }
 
-    int main() {
-      f(1l);    // outputs "int"
-      f(1.0);   // outputs "T&&"
-      f("abc"); // outputs "T&&"
-      size_t x{0};
-      f(x); // outputs "int"
-    }
+  int main() {
+    f(1l);    // outputs "int"
+    f(1.0);   // outputs "T&&"
+    f("abc"); // outputs "T&&"
+    size_t x{0};
+    f(x); // outputs "int"
+  }
 
 `Item 28`_
 ----------
