@@ -284,4 +284,113 @@ or the slightly more verbose and confusing
 
 `Item 28`_
 ----------
-Reference collapsing
+
+C++ forbids **references to references**. Under certain conditions, the compiler
+might produce some and will resolve them with **reference collapsing**:
+
+  - if either reference is an lvalue, the result is an lvalue. Otherwise (both
+    rvalues), the result is an rvalue.
+
+.. code:: cpp
+
+  template<typename T>
+  void f(T&& t);
+
+  int x{0};
+  f(x); // (int)&& -> int&
+  f(&x); // (int&)&& -> int&
+  f(1); // (int&&)&& -> int&&
+
+`Item 29`_
+----------
+
+If you don't know the types used, assume that move semantics are **not**
+cheap, present and used (e.g. when designing generic libraries).
+
+- Types that are stack allocated will require a full copy to move, whereas most
+  containers normally just require to copy a pointer because they are heap allocated
+  (`std::array` vs `std::string` or `std::vector` for example)
+
+- If `std::move` is not `noexcept` the compiler has to rely on a copy
+
+`Item 30`_
+----------
+
+Perfect forwarding recap: forward types with their characteristics: lvalue, rvalue,
+const, volatile. The result of the "perfect forwarding function" must match the
+result of the function it forwards to.
+
+Perfect forwarding edge cases:
+- compiler can't deduce types, e.g.
+    - brace initializer passed to function template
+    - passed overloaded or templated function (fix: specify which function to use)
+- compiler could deduce wrong type
+
+
+`Item 31`_
+----------
+
+Avoid default `lambda` captures modes:
+- if a parameter capture by reference has a shorter lifetime than the lambda,
+  the reference in the lambda can dangle. Using named reference captures makes
+  it more obvious that references can dangle
+- pointers captured by value would be copied, but nothing prevents external code
+  from dropping that pointer, causing copies to dangle
+- **captures apply only to non-static local variables** (in the scope where the
+  lambda is created): problems with lambdas in member functions because of
+  the `this` pointer. Capturing (everything) by value would implictly copy `this`
+- static objects can't be captured but can be accessed inside lambdas, this can
+  give the false impression of lambdas being insulated from changes in those statics
+
+`Item 32`_
+----------
+
+C++ 14 has a new capture mechanism: `init captures`. It can do everything the
+other capture modes do and more (namely `move captures`). You can define the name
+of the capture and initialize it to some expression, e.g.
+```cpp
+auto it = [something = std::make_unique<SomeClass>(some_arg)](){ // do stuff ... }
+```
+
+`Item 33`_
+----------
+
+To perfect forward `auto` type arguments (e.g. in a `auto`'d lambda), use
+```cpp
+auto mylamb = [](auto&&... params) { // 1
+  return do_work(std::forward<decltype(params)>(params)...);  // 2
+};
+```
+
+1. universal ref'd `auto` type to allow perfect forwarding later
+2. `decltype(params)` to get an lvalue if `params` is lvalue and rvalue if rvalue
+    (forward works a expected even though generally a non-ref type is specified
+    instead of rvalue)
+
+`Item 34`_
+----------
+
+Prefer lambdas over `std::bind`:
+
+- Binds evaluate their arguments at "bind time" (the arguments become objects within
+the scope of the bind).
+- Binds work through function pointers whereas lambdas use regular function calls,
+which means code is more likely to be inlined by the compiler.
+- When functions are overloaded, binds would fail to compile since the compiler
+wouldn't know which function to use. It must be manually specified whereas it can
+be deduced by the usage for lambdas.
+- The way arguments passed to a bind are stored (value or ref) is also less clear.
+
+`Item 35`_
+----------
+C++11 introduced concurrency into the language and stdlib.
+
+Prefer task-based over thread-based: use `std::async` instead of managing `std::thread`s
+
+`std::async` returns a `future`, which will contain the result of the concurrent task.
+It also contains the exception (access both through `get()`)
+
+3 meanings of `thread` in concurrent C++:
+1. *Hardware threads*: what performs the computation on the CPU
+2. *Software threads*: threads managed by the OS
+3. *`std::thread`s*: C++ objects that are handles on software (OS) threads
