@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reviewing Rust's sepcial types | maxmcl.bitbucket.io</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,600i%7CSource+Code+Pro:400,400i,600" />
+  <link rel="stylesheet" href="https://maxmcl.bitbucket.io/static/m-dark.compiled.css" />
+  <link rel="icon" href="https://maxmcl.bitbucket.io/static/favicon.ico" type="image/x-ico" />
+  <link rel="canonical" href="https://maxmcl.bitbucket.io/blog/rust-special-types/" />
+  <link href="https://maxmcl.bitbucket.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="maxmcl.bitbucket.io" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22272e" />
+  <meta property="og:site_name" content="maxmcl.bitbucket.io" />
+  <meta property="og:title" content="Reviewing Rust's sepcial types" />
+  <meta name="twitter:title" content="Reviewing Rust's sepcial types" />
+  <meta property="og:url" content="https://maxmcl.bitbucket.io/blog/rust-special-types/" />
+  <meta property="og:description" content="Rust has quite a few funky types" />
+  <meta name="twitter:description" content="Rust has quite a few funky types" />
+  <meta property="og:image" content="https://maxmcl.bitbucket.io/static/1200.jpg" />
+  <meta name="twitter:image" content="https://maxmcl.bitbucket.io/static/1200.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="article" />
+</head>
+<body>
+<header><nav id="navigation" class="m-navbar-cover">
+  <div class="m-container">
+    <div class="m-row">
+      <a href="https://maxmcl.bitbucket.io/" id="m-navbar-brand" class="m-col-t-9 m-col-m-none m-left-m"><img src="https://maxmcl.bitbucket.io/static/favicon.ico" alt="" />maxmcl.bitbucket.io</a>
+      <a id="m-navbar-show" href="#navigation" title="Show navigation" class="m-col-t-3 m-hide-m m-text-right"></a>
+      <a id="m-navbar-hide" href="#" title="Hide navigation" class="m-col-t-3 m-hide-m m-text-right"></a>
+      <div id="m-navbar-collapse" class="m-col-t-12 m-show-m m-col-m-none m-right-m">
+        <div class="m-row">
+          <ol class="m-col-t-12 m-col-m-none">
+            <li><a href="https://maxmcl.bitbucket.io/">Blog</a></li>
+            <li><a href="https://maxmcl.bitbucket.io/contact/">Contact</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav></header>
+<main>
+  <article id="m-jumbo">
+    <header>
+      <div id="m-jumbo-image" style="background-image: url('https://maxmcl.bitbucket.io/static/1200.jpg');">
+        <div id="m-jumbo-cover">
+          <div class="m-container">
+            <div class="m-row">
+              <div class="m-col-t-6 m-col-s-5 m-push-s-1 m-text-left">Tue 15 February 2022</div>
+              <div class="m-col-t-6 m-col-s-5 m-push-s-1 m-text-right"><a href="https://maxmcl.bitbucket.io/author/maxmcl/">maxmcl</a></div>
+            </div>
+            <div class="m-row">
+              <div class="m-col-t-12 m-col-s-10 m-push-s-1 m-col-m-8 m-push-m-2">
+                <h1><a href="https://maxmcl.bitbucket.io/blog/rust-special-types/" rel="bookmark" title="Permalink to Reviewing Rust's sepcial types">Reviewing Rust's sepcial types</a></h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="m-container m-container-inflatable">
+      <div class="m-row">
+        <div class="m-col-m-10 m-push-m-1 m-nopady">
+<!-- content -->
+<aside class="contents" id="contents">
+<h3>Contents</h3>
+<ul>
+<li><a href="#box" id="id1">Box</a></li>
+<li><a href="#pin" id="id2">Pin</a></li>
+<li><a href="#cell" id="id3">Cell</a></li>
+<li><a href="#refcell" id="id4">RefCell</a></li>
+<li><a href="#rc" id="id5">Rc</a></li>
+<li><a href="#arc" id="id6">Arc</a></li>
+<li><a href="#unsafecell" id="id7">UnsafeCell</a></li>
+<li><a href="#phantomdata" id="id8">PhantomData</a></li>
+</ul>
+</aside>
+<p></p>
+<section id="box">
+<h2><a href="#box">Box</a></h2>
+</section>
+<section id="pin">
+<h2><a href="#pin">Pin</a></h2>
+</section>
+<section id="cell">
+<h2><a href="#cell">Cell</a></h2>
+</section>
+<section id="refcell">
+<h2><a href="#refcell">RefCell</a></h2>
+</section>
+<section id="rc">
+<h2><a href="#rc">Rc</a></h2>
+</section>
+<section id="arc">
+<h2><a href="#arc">Arc</a></h2>
+<p><cite>Rc</cite>'s thread safe brother.</p>
+</section>
+<section id="unsafecell">
+<h2><a href="#unsafecell">UnsafeCell</a></h2>
+</section>
+<section id="phantomdata">
+<h2><a href="#phantomdata">PhantomData</a></h2>
+</section>
+<!-- /content -->
+        </div>
+      </div>
+    </div>
+    <footer class="m-container">
+      <div class="m-row">
+        <div class="m-col-m-10 m-push-m-1 m-nopadb">
+          <p>Tags: <a href="https://maxmcl.bitbucket.io/tag/rust/">Rust</a>, <a href="https://maxmcl.bitbucket.io/tag/software-development/">software development</a>.</p>
+        </div>
+      </div>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

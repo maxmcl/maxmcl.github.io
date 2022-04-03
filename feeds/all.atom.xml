@@ -1,5 +1,411 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>maxmcl.bitbucket.io</title><link href="https://maxmcl.bitbucket.io/" rel="alternate"></link><link href="https://maxmcl.bitbucket.io/feeds/all.atom.xml" rel="self"></link><id>https://maxmcl.bitbucket.io/</id><updated>2020-12-31T00:00:00-05:00</updated><entry><title>Notes on scales, modes and chords</title><link href="https://maxmcl.bitbucket.io/blog/scales-and-modes/" rel="alternate"></link><published>2020-12-31T00:00:00-05:00</published><updated>2020-12-31T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2020-12-31:/blog/scales-and-modes/</id><summary type="html">&lt;p&gt;Things I learned about music scales and their modes&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>maxmcl.bitbucket.io</title><link href="https://maxmcl.bitbucket.io/" rel="alternate"></link><link href="https://maxmcl.bitbucket.io/feeds/all.atom.xml" rel="self"></link><id>https://maxmcl.bitbucket.io/</id><updated>2022-02-15T00:00:00-05:00</updated><entry><title>Reviewing Rust's sepcial types</title><link href="https://maxmcl.bitbucket.io/blog/rust-special-types/" rel="alternate"></link><published>2022-02-15T00:00:00-05:00</published><updated>2022-02-15T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2022-02-15:/blog/rust-special-types/</id><summary type="html">&lt;p&gt;Rust has quite a few funky types&lt;/p&gt;
+</summary><content type="html">&lt;aside class="contents" id="contents"&gt;
+&lt;h3&gt;Contents&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#box" id="id1"&gt;Box&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#pin" id="id2"&gt;Pin&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#cell" id="id3"&gt;Cell&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#refcell" id="id4"&gt;RefCell&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#rc" id="id5"&gt;Rc&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#arc" id="id6"&gt;Arc&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#unsafecell" id="id7"&gt;UnsafeCell&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#phantomdata" id="id8"&gt;PhantomData&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;section id="box"&gt;
+&lt;h2&gt;&lt;a href="#box"&gt;Box&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="pin"&gt;
+&lt;h2&gt;&lt;a href="#pin"&gt;Pin&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="cell"&gt;
+&lt;h2&gt;&lt;a href="#cell"&gt;Cell&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="refcell"&gt;
+&lt;h2&gt;&lt;a href="#refcell"&gt;RefCell&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="rc"&gt;
+&lt;h2&gt;&lt;a href="#rc"&gt;Rc&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="arc"&gt;
+&lt;h2&gt;&lt;a href="#arc"&gt;Arc&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;cite&gt;Rc&lt;/cite&gt;'s thread safe brother.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="unsafecell"&gt;
+&lt;h2&gt;&lt;a href="#unsafecell"&gt;UnsafeCell&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section id="phantomdata"&gt;
+&lt;h2&gt;&lt;a href="#phantomdata"&gt;PhantomData&lt;/a&gt;&lt;/h2&gt;
+&lt;/section&gt;
+</content><category term="blog"></category><category term="Rust"></category><category term="software development"></category></entry><entry><title>Lessons from Effective Modern C++ 14</title><link href="https://maxmcl.bitbucket.io/blog/emcpp/" rel="alternate"></link><published>2021-11-08T00:00:00-05:00</published><updated>2021-11-08T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2021-11-08:/blog/emcpp/</id><summary type="html">&lt;p&gt;My personal notes from the book&lt;/p&gt;
+</summary><content type="html">&lt;p&gt;My personal notes from &lt;a href="https://www.oreilly.com/library/view/effective-modern-c/9781491908419/"&gt;Scott Meyer's awesome book&lt;/a&gt;.&lt;/p&gt;
+&lt;aside class="contents" id="contents"&gt;
+&lt;h3&gt;Contents&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#memory-refresher" id="id1"&gt;Memory refresher&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-21" id="id2"&gt;Item 21&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-22" id="id3"&gt;Item 22&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-23" id="id4"&gt;Item 23&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-24" id="id5"&gt;Item 24&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-25" id="id6"&gt;Item 25&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-26" id="id7"&gt;Item 26&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-27" id="id8"&gt;Item 27&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-28" id="id9"&gt;Item 28&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-29" id="id10"&gt;Item 29&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-30" id="id11"&gt;Item 30&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-31" id="id12"&gt;Item 31&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-32" id="id13"&gt;Item 32&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-33" id="id14"&gt;Item 33&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-34" id="id15"&gt;Item 34&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-35" id="id16"&gt;Item 35&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;section id="memory-refresher"&gt;
+&lt;h2&gt;&lt;a href="#memory-refresher"&gt;Memory refresher&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Stack: memory reclaimed automatically at the end of the scope&lt;/li&gt;
+&lt;li&gt;Heap: memory has to be manually reclaimed: it can outlive the end of scope&lt;/li&gt;
+&lt;li&gt;Pointer: pointer itself is stack-allocated, but pointed-to-content is heap allocated&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-21"&gt;
+&lt;h2&gt;&lt;a href="#item-21"&gt;Item 21&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Using &lt;cite&gt;make_shared/unique&amp;lt;T&amp;gt;&lt;/cite&gt; is preferred because in&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="n"&gt;some_func&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;unique_ptr&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;SomeType&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;new&lt;/span&gt; &lt;span class="n"&gt;SomeType&lt;/span&gt;&lt;span class="p"&gt;),&lt;/span&gt; &lt;span class="n"&gt;another_func&lt;/span&gt;&lt;span class="p"&gt;());&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;the compiler is not required to generate code in the &amp;quot;left-to-right&amp;quot; order, i.e. it can do:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;cite&gt;new SomeType&lt;/cite&gt;&lt;/li&gt;
+&lt;li&gt;&lt;cite&gt;another_func()&lt;/cite&gt;&lt;/li&gt;
+&lt;li&gt;&lt;cite&gt;unique_ptr&amp;lt;SomeType&amp;gt;(...)&lt;/cite&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;in which case an exception in &lt;cite&gt;another_func&lt;/cite&gt; could cause &lt;cite&gt;SomeType*&lt;/cite&gt; to leak.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Using &lt;cite&gt;make_shared&lt;/cite&gt; allows the compiler to allocate a single memory chunk to hold both the pointed-to object and the control block (as opposed to 2 allocations if using ctor + new).&lt;/li&gt;
+&lt;li&gt;Can't use brace initializer directly with the &lt;cite&gt;make_&lt;/cite&gt; functions because &lt;cite&gt;initializer_list&lt;/cite&gt; can't be &lt;em&gt;perfect forwarded&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-22"&gt;
+&lt;h2&gt;&lt;a href="#item-22"&gt;Item 22&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Pimpl&lt;/strong&gt; idiom: pointer-to-implementation.&lt;/p&gt;
+&lt;p&gt;Replace data members of a class with a &lt;cite&gt;unique_ptr&lt;/cite&gt; to an implementation class and
+access those members through the pointer. Impl type must be forward-declared
+in the class (&lt;em&gt;incomplete type&lt;/em&gt;).&lt;/p&gt;
+&lt;p&gt;Reduces build times, because the details of the implementation are hidden from
+the user, e.g. &lt;cite&gt;#include&lt;/cite&gt; statements.&lt;/p&gt;
+&lt;p&gt;NOTE: To compile, the destructor and constructors should be
+defined in the source file as well, otherwise the compiler will complain about
+destroying an object with an incomplete type (from the &lt;cite&gt;unique_ptr&lt;/cite&gt;'s dtor).&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="item-23"&gt;
+&lt;h2&gt;&lt;a href="#item-23"&gt;Item 23&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Reminder: parameters are always lvalues&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;SomeT&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+          &lt;span class="c1"&gt;// ^--- lvalue !&lt;/span&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;cite&gt;std::move&lt;/cite&gt; doesn't move&lt;/li&gt;
+&lt;li&gt;&lt;cite&gt;std::forward&lt;/cite&gt; doesn't forward&lt;/li&gt;
+&lt;li&gt;at runtime, they do nothing at all&lt;/li&gt;
+&lt;li&gt;&lt;dl&gt;
+&lt;dt&gt;they are merely &lt;strong&gt;function templates&lt;/strong&gt; that perform casts:&lt;/dt&gt;
+&lt;dd&gt;&lt;ul&gt;
+&lt;li&gt;&lt;cite&gt;std::move&lt;/cite&gt; &lt;strong&gt;always&lt;/strong&gt; casts to an rvalue&lt;/li&gt;
+&lt;li&gt;&lt;cite&gt;std::forward&lt;/cite&gt; only casts to an rvalue &lt;strong&gt;if&lt;/strong&gt; the argument was initialized
+with an rvalue&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Sample implementation:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="k"&gt;decltype&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;auto&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="n"&gt;move&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="n"&gt;param&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="k"&gt;using&lt;/span&gt; &lt;span class="n"&gt;ReturnType&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;remove_reference_t&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="k"&gt;static_cast&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;ReturnType&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;param&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;cite&gt;remove_reference_t&amp;lt;T&amp;gt;&lt;/cite&gt; is equivalent to &lt;cite&gt;remove_reference&amp;lt;T&amp;gt;::type&lt;/cite&gt; and
+removes any reference so that it becomes a &amp;quot;plain&amp;quot; type.
+In other words, the return type will always be a rvalue&lt;/li&gt;
+&lt;li&gt;&lt;cite&gt;T&amp;amp;&amp;amp;&lt;/cite&gt; is a &lt;em&gt;universal reference&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;rvalues&lt;/strong&gt; are candidates for moving: applying &lt;cite&gt;std::move&lt;/cite&gt; to an object tells
+the compiler that it's elligible to be moved from&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;WARNING&lt;/strong&gt;: can't move from a &lt;cite&gt;const&lt;/cite&gt; object (because it usually would modify it)!
+This will silently copy! Those sneaky bugs can be prevented:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;struct&lt;/span&gt; &lt;span class="nc"&gt;C&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="p"&gt;...&lt;/span&gt;
+  &lt;span class="n"&gt;C&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&lt;/span&gt;&lt;span class="k"&gt;operator&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;const&lt;/span&gt; &lt;span class="n"&gt;C&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;delete&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;C&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;const&lt;/span&gt; &lt;span class="n"&gt;C&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;delete&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="item-24"&gt;
+&lt;h2&gt;&lt;a href="#item-24"&gt;Item 24&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;auto&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;func&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;some_func&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;Those are both &lt;em&gt;universal references&lt;/em&gt;: either lvalue &lt;strong&gt;or&lt;/strong&gt; rvalue ref (also
+called &lt;em&gt;forwarding references&lt;/em&gt; because they should always have &lt;cite&gt;std::forward&lt;/cite&gt;
+applied to them).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Occurs when &lt;em&gt;type deduction&lt;/em&gt; is used with rvalue ref&lt;/li&gt;
+&lt;li&gt;They have the value of what they're initialized from (lvalue =&amp;gt; lvalue,
+rvalue =&amp;gt; rvalue). This initialization happens at the call site.&lt;/li&gt;
+&lt;li&gt;Type deduction &lt;strong&gt;MUST OCCUR&lt;/strong&gt;:
+- constness will prevent it: &lt;cite&gt;const T&amp;amp;&amp;amp;&lt;/cite&gt; is not a universal ref
+- having a templated method doesn't guarantee it, e.g.:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;V&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;push_back&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+  &lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="p"&gt;...&lt;/span&gt;&lt;span class="n"&gt;Args&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;emplace_back&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;Args&lt;/span&gt;&lt;span class="p"&gt;...&lt;/span&gt; &lt;span class="n"&gt;args&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+
+  &lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="n"&gt;push_back&lt;/span&gt;&lt;span class="err"&gt;`&amp;#39;&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt; &lt;span class="n"&gt;signature&lt;/span&gt; &lt;span class="n"&gt;depends&lt;/span&gt; &lt;span class="n"&gt;on&lt;/span&gt; &lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="n"&gt;V&lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt; &lt;span class="n"&gt;being&lt;/span&gt; &lt;span class="n"&gt;instantiated&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;so&lt;/span&gt; &lt;span class="n"&gt;its&lt;/span&gt; &lt;span class="n"&gt;parameters&lt;/span&gt;&lt;span class="err"&gt;&amp;#39;&lt;/span&gt;
+  &lt;span class="n"&gt;type&lt;/span&gt; &lt;span class="n"&gt;will&lt;/span&gt; &lt;span class="n"&gt;be&lt;/span&gt; &lt;span class="n"&gt;known&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;e&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;g&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;/pre&gt;
+&lt;pre class="m-code"&gt;&lt;span class="n"&gt;V&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;().&lt;/span&gt;&lt;span class="n"&gt;push_back&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+
+  &lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="n"&gt;push_back&lt;/span&gt;&lt;span class="err"&gt;`&amp;#39;&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt; &lt;span class="n"&gt;signature&lt;/span&gt; &lt;span class="n"&gt;would&lt;/span&gt; &lt;span class="n"&gt;be&lt;/span&gt; &lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt; &lt;span class="o"&gt;=&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;no&lt;/span&gt; &lt;span class="n"&gt;type&lt;/span&gt; &lt;span class="n"&gt;deduction&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt; &lt;span class="n"&gt;However&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+  &lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="n"&gt;emplace_back&lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt; &lt;span class="n"&gt;has&lt;/span&gt; &lt;span class="n"&gt;a&lt;/span&gt; &lt;span class="n"&gt;universal&lt;/span&gt; &lt;span class="n"&gt;reference&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;because&lt;/span&gt; &lt;span class="n"&gt;the&lt;/span&gt; &lt;span class="n"&gt;param&lt;/span&gt; &lt;span class="n"&gt;type&lt;/span&gt; &lt;span class="n"&gt;is&lt;/span&gt; &lt;span class="n"&gt;not&lt;/span&gt; &lt;span class="n"&gt;bound&lt;/span&gt;
+  &lt;span class="n"&gt;to&lt;/span&gt; &lt;span class="n"&gt;the&lt;/span&gt; &lt;span class="n"&gt;object&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;This is just an abstraction of how it works, in reality it relies on
+&lt;cite&gt;reference collapsing&lt;/cite&gt;.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="item-25"&gt;
+&lt;h2&gt;&lt;a href="#item-25"&gt;Item 25&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Never move universal references: they might be lvalues, which would incur a copy&lt;/li&gt;
+&lt;li&gt;when returning a rvalue param, use move: otherwise, a copy would occur&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DON'T MOVE LOCAL OBJECTS:&lt;/strong&gt; this is already done by the &lt;em&gt;return value optimization&lt;/em&gt;
+(RVO), also dubbed &lt;em&gt;copy elision&lt;/em&gt;. &lt;strong&gt;Function parameters do not apply&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-26"&gt;
+&lt;h2&gt;&lt;a href="#item-26"&gt;Item 26&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Combining universal references with function overloading is almost always a
+bad idea. They instantiate to create exact matches for almost any arguments,
+i.e. they might be preferred to the overloads.
+Another ex, a perfect forwarding ctor taking a universal ref might be called
+before compiler generated ctors (leading to compilation errors)&lt;/li&gt;
+&lt;li&gt;when a template instantiation and a non-template function are equally good
+matches, the non-template is always preferred (cpp rule)&lt;/li&gt;
+&lt;li&gt;member function templates &lt;strong&gt;never suppress&lt;/strong&gt; generation of special member
+functions (ctors, dtors, assignment ops) [ref item 17](TODO)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-27"&gt;
+&lt;h2&gt;&lt;a href="#item-27"&gt;Item 27&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Problem:&lt;/strong&gt; how to make a universal reference function parameter not be an exact match for
+any signature:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;int&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;};&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1l&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot; -- expected long to be converted to int, but no&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;ol&gt;
+&lt;li&gt;Make separate &lt;cite&gt;impl&lt;/cite&gt; functions that provide extra parameters (tags) that are
+not universal references (&lt;strong&gt;tag dispatch&lt;/strong&gt;).&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f_impl&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;true_type&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;int&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;};&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f_impl&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;false_type&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;f delegates to &amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;f_impl&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;is_integral&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;remove_reference_t&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;());&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1l&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;f delegates to int&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1.0&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;f delegates to T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;2. In other cases, &lt;cite&gt;std::enable_if&lt;/cite&gt; can be used to &lt;cite&gt;disable&lt;/cite&gt; template instances,
+i.e. the compiler would behave like they are not there.&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;int&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;};&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;enable_if_t&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;
+                          &lt;span class="o"&gt;!&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;is_integral&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;remove_reference_t&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;::&lt;/span&gt;&lt;span class="n"&gt;value&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1l&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;    &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1.0&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;   &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;abc&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="kt"&gt;size_t&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot; -- make sure this isnt interpreted as size_t&amp;amp;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;ol start="3"&gt;
+&lt;li&gt;Fortunately this is made easier by C++ 20 &lt;cite&gt;concepts&lt;/cite&gt;:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;To compile with clang 13 -- make sure &lt;cite&gt;libc++-13&lt;/cite&gt; is installed as well:
+.. code:: bash&lt;/p&gt;
+&lt;blockquote&gt;
+clang++-13 -std=c++20 -stdlib=libc++ file.cpp&lt;/blockquote&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;concepts&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;integral&lt;/span&gt; &lt;span class="k"&gt;auto&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;int&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;};&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;auto&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1l&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;    &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1.0&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;   &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;abc&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="kt"&gt;size_t&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;or the slightly more verbose and confusing&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;concepts&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;int&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;};&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="k"&gt;requires&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;!&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;integral&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;remove_reference_t&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1l&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;    &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1.0&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;   &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;abc&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;T&amp;amp;&amp;amp;&amp;quot;&lt;/span&gt;
+  &lt;span class="kt"&gt;size_t&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+  &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// outputs &amp;quot;int&amp;quot;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="item-28"&gt;
+&lt;h2&gt;&lt;a href="#item-28"&gt;Item 28&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;C++ forbids &lt;strong&gt;references to references&lt;/strong&gt;. Under certain conditions, the compiler
+might produce some and will resolve them with &lt;strong&gt;reference collapsing&lt;/strong&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;if either reference is an lvalue, the result is an lvalue. Otherwise (both
+rvalues), the result is an rvalue.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// (int)&amp;amp;&amp;amp; -&amp;gt; int&amp;amp;&lt;/span&gt;
+&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// (int&amp;amp;)&amp;amp;&amp;amp; -&amp;gt; int&amp;amp;&lt;/span&gt;
+&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt; &lt;span class="c1"&gt;// (int&amp;amp;&amp;amp;)&amp;amp;&amp;amp; -&amp;gt; int&amp;amp;&amp;amp;&lt;/span&gt;&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="item-29"&gt;
+&lt;h2&gt;&lt;a href="#item-29"&gt;Item 29&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;If you don't know the types used, assume that move semantics are &lt;strong&gt;not&lt;/strong&gt;
+cheap, present and used (e.g. when designing generic libraries).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Types that are stack allocated will require a full copy to move, whereas most
+containers normally just require to copy a pointer because they are heap allocated
+(&lt;cite&gt;std::array&lt;/cite&gt; vs &lt;cite&gt;std::string&lt;/cite&gt; or &lt;cite&gt;std::vector&lt;/cite&gt; for example)&lt;/li&gt;
+&lt;li&gt;If &lt;cite&gt;std::move&lt;/cite&gt; is not &lt;cite&gt;noexcept&lt;/cite&gt; the compiler has to rely on a copy&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-30"&gt;
+&lt;h2&gt;&lt;a href="#item-30"&gt;Item 30&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Perfect forwarding recap: forward types with their characteristics: lvalue, rvalue,
+const, volatile. The result of the &amp;quot;perfect forwarding function&amp;quot; must match the
+result of the function it forwards to.&lt;/p&gt;
+&lt;p&gt;Perfect forwarding edge cases:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p&gt;compiler can't deduce types, e.g.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;brace initializer passed to function template&lt;/li&gt;
+&lt;li&gt;passed overloaded or templated function (fix: specify which function to use)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;compiler could deduce wrong type&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-31"&gt;
+&lt;h2&gt;&lt;a href="#item-31"&gt;Item 31&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Avoid default &lt;cite&gt;lambda&lt;/cite&gt; captures modes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;if a parameter capture by reference has a shorter lifetime than the lambda,
+the reference in the lambda can dangle. Using named reference captures makes
+it more obvious that references can dangle&lt;/li&gt;
+&lt;li&gt;pointers captured by value would be copied, but nothing prevents external code
+from dropping that pointer, causing copies to dangle&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;captures apply only to non-static local variables&lt;/strong&gt; (in the scope where the
+lambda is created): problems with lambdas in member functions because of
+the &lt;cite&gt;this&lt;/cite&gt; pointer. Capturing (everything) by value would implictly copy &lt;cite&gt;this&lt;/cite&gt;&lt;/li&gt;
+&lt;li&gt;static objects can't be captured but can be accessed inside lambdas, this can
+give the false impression of lambdas being insulated from changes in those statics&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-32"&gt;
+&lt;h2&gt;&lt;a href="#item-32"&gt;Item 32&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;C++ 14 has a new capture mechanism: &lt;cite&gt;init captures&lt;/cite&gt;. It can do everything the
+other capture modes do and more (namely &lt;cite&gt;move captures&lt;/cite&gt;). You can define the name
+of the capture and initialize it to some expression, e.g.&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;it&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;something&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;make_unique&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;SomeClass&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;some_arg&lt;/span&gt;&lt;span class="p"&gt;)](){&lt;/span&gt;
+  &lt;span class="c1"&gt;// do stuff&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="item-33"&gt;
+&lt;h2&gt;&lt;a href="#item-33"&gt;Item 33&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To perfect forward &lt;cite&gt;auto&lt;/cite&gt; type arguments (e.g. in a &lt;cite&gt;auto&lt;/cite&gt;'d lambda), use&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;mylamb&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[](&lt;/span&gt;&lt;span class="k"&gt;auto&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="p"&gt;...&lt;/span&gt; &lt;span class="n"&gt;params&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="c1"&gt;// 1&lt;/span&gt;
+
+  &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="nf"&gt;do_work&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;forward&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;decltype&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;params&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;params&lt;/span&gt;&lt;span class="p"&gt;)...);&lt;/span&gt;  &lt;span class="c1"&gt;// 2&lt;/span&gt;
+&lt;span class="p"&gt;};&lt;/span&gt;&lt;/pre&gt;
+&lt;ol&gt;
+&lt;li&gt;universal ref'd &lt;cite&gt;auto&lt;/cite&gt; type to allow perfect forwarding later&lt;/li&gt;
+&lt;li&gt;&lt;dl&gt;
+&lt;dt&gt;&lt;cite&gt;decltype(params)&lt;/cite&gt; to get an lvalue if &lt;cite&gt;params&lt;/cite&gt; is lvalue and rvalue if rvalue&lt;/dt&gt;
+&lt;dd&gt;(forward works a expected even though generally a non-ref type is specified
+instead of rvalue)&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+&lt;section id="item-34"&gt;
+&lt;h2&gt;&lt;a href="#item-34"&gt;Item 34&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Prefer lambdas over &lt;cite&gt;std::bind&lt;/cite&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Binds evaluate their arguments at &amp;quot;bind time&amp;quot; (the arguments become objects within the scope of the bind).&lt;/li&gt;
+&lt;li&gt;Binds work through function pointers whereas lambdas use regular function calls, which means code is more likely to be inlined by the compiler.&lt;/li&gt;
+&lt;li&gt;When functions are overloaded, binds would fail to compile since the compiler wouldn't know which function to use. It must be manually specified whereas it can be deduced by the usage for lambdas.&lt;/li&gt;
+&lt;li&gt;The way arguments passed to a bind are stored (value or ref) is also less clear.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id="item-35"&gt;
+&lt;h2&gt;&lt;a href="#item-35"&gt;Item 35&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;C++11 introduced concurrency into the language and stdlib.&lt;/p&gt;
+&lt;p&gt;Prefer task-based over thread-based: use &lt;cite&gt;std::async&lt;/cite&gt; instead of managing &lt;cite&gt;std::thread&lt;/cite&gt;&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;std::async&lt;/cite&gt; returns a &lt;cite&gt;future&lt;/cite&gt;, which will contain the result of the concurrent task.
+It also contains the exception (access both through &lt;cite&gt;get&lt;/cite&gt;)&lt;/p&gt;
+&lt;p&gt;3 meanings of &lt;cite&gt;thread&lt;/cite&gt; in concurrent C++:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;em&gt;Hardware threads&lt;/em&gt;: what performs the computation on the CPU&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;Software threads&lt;/em&gt;: threads managed by the OS&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;`std::thread`s&lt;/em&gt;: C++ objects that are handles on software (OS) threads&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content><category term="blog"></category><category term="C++"></category><category term="software development"></category></entry><entry><title>Notes on scales, modes and chords</title><link href="https://maxmcl.bitbucket.io/blog/scales-and-modes/" rel="alternate"></link><published>2020-12-31T00:00:00-05:00</published><updated>2020-12-31T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2020-12-31:/blog/scales-and-modes/</id><summary type="html">&lt;p&gt;Things I learned about music scales and their modes&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;I recently started learning more about music theory and decided to create this
 page as a reference for myself. It discusses how modes are related to the
 major scale and how the chords that are within a given mode can be found.&lt;/p&gt;
