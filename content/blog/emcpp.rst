@@ -321,9 +321,12 @@ const, volatile. The result of the "perfect forwarding function" must match the
 result of the function it forwards to.
 
 Perfect forwarding edge cases:
+
 - compiler can't deduce types, e.g.
-    - brace initializer passed to function template
-    - passed overloaded or templated function (fix: specify which function to use)
+
+   - brace initializer passed to function template
+   - passed overloaded or templated function (fix: specify which function to use)
+
 - compiler could deduce wrong type
 
 
@@ -331,6 +334,7 @@ Perfect forwarding edge cases:
 ----------
 
 Avoid default `lambda` captures modes:
+
 - if a parameter capture by reference has a shorter lifetime than the lambda,
   the reference in the lambda can dangle. Using named reference captures makes
   it more obvious that references can dangle
@@ -348,19 +352,24 @@ Avoid default `lambda` captures modes:
 C++ 14 has a new capture mechanism: `init captures`. It can do everything the
 other capture modes do and more (namely `move captures`). You can define the name
 of the capture and initialize it to some expression, e.g.
-```cpp
-auto it = [something = std::make_unique<SomeClass>(some_arg)](){ // do stuff ... }
-```
+
+.. code:: cpp
+
+  auto it = [something = std::make_unique<SomeClass>(some_arg)](){
+    // do stuff
+  }
 
 `Item 33`_
 ----------
 
 To perfect forward `auto` type arguments (e.g. in a `auto`'d lambda), use
-```cpp
-auto mylamb = [](auto&&... params) { // 1
-  return do_work(std::forward<decltype(params)>(params)...);  // 2
-};
-```
+
+.. code:: cpp
+
+  auto mylamb = [](auto&&... params) { // 1
+
+    return do_work(std::forward<decltype(params)>(params)...);  // 2
+  };
 
 1. universal ref'd `auto` type to allow perfect forwarding later
 2. `decltype(params)` to get an lvalue if `params` is lvalue and rvalue if rvalue
@@ -372,25 +381,31 @@ auto mylamb = [](auto&&... params) { // 1
 
 Prefer lambdas over `std::bind`:
 
-- Binds evaluate their arguments at "bind time" (the arguments become objects within
-the scope of the bind).
-- Binds work through function pointers whereas lambdas use regular function calls,
-which means code is more likely to be inlined by the compiler.
-- When functions are overloaded, binds would fail to compile since the compiler
-wouldn't know which function to use. It must be manually specified whereas it can
-be deduced by the usage for lambdas.
+- Binds evaluate their arguments at "bind time" (the arguments become objects within the scope of the bind).
+- Binds work through function pointers whereas lambdas use regular function calls, which means code is more likely to be inlined by the compiler.
+- When functions are overloaded, binds would fail to compile since the compiler wouldn't know which function to use. It must be manually specified whereas it can be deduced by the usage for lambdas.
 - The way arguments passed to a bind are stored (value or ref) is also less clear.
 
-`Item 35`_
-----------
+`Item 35, 36, 37`_
+------------------
 C++11 introduced concurrency into the language and stdlib.
 
-Prefer task-based over thread-based: use `std::async` instead of managing `std::thread`s
+Prefer task-based over thread-based: use `std::async` instead of managing `std::thread`
 
 `std::async` returns a `future`, which will contain the result of the concurrent task.
-It also contains the exception (access both through `get()`)
+It also contains the exception (access both through `get`)
 
 3 meanings of `thread` in concurrent C++:
+
 1. *Hardware threads*: what performs the computation on the CPU
 2. *Software threads*: threads managed by the OS
 3. *`std::thread`s*: C++ objects that are handles on software (OS) threads
+
+Using async lets the thread management be done by the stdlib.
+
+Mixes poorly with `thread_local` because no guarantee where the task will run
+(depends on the policy used with `async` and where `wait/get` are called.
+
+Declare threads last in a class: they may start running right after initialization,
+so we must make sure all data members are initialized before they run in case
+they need to access the state.
