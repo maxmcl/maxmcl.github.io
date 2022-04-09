@@ -67,6 +67,7 @@
 <h3>Contents</h3>
 <ul>
 <li><a href="#johannesburg" id="id1">Johannesburg</a></li>
+<li><a href="#reykjavik" id="id2">Reykjavik</a></li>
 </ul>
 </aside>
 <p></p>
@@ -145,6 +146,97 @@ that unlocks the lock right at that offset to complete the challenge:</p>
 <pre>Our operatives are entering the building.
 Go back to the world map to see what new warehouses they find.
 The CPU completed in 6311 cycles.</pre>
+</section>
+<section id="reykjavik">
+<h2><a href="#reykjavik">Reykjavik</a></h2>
+<p>At a glance, this challenge is pretty different from the previous ones.
+Namely, most of the gathering the user input and validating it logic seems to
+happen in a memory location which doesn't belong to a function, essentially
+hiding it from us.</p>
+<pre class="m-code">4438 &lt;main&gt;
+4438:  3e40 2045      mov     #0x4520, r14
+443c:  0f4e           mov     r14, r15
+443e:  3e40 f800      mov     #0xf8, r14
+4442:  3f40 0024      mov     #0x2400, r15
+4446:  b012 8644      call    #0x4486 &lt;enc&gt;
+444a:  b012 0024      call    #0x2400
+444e:  0f43           clr     r15</pre>
+<p>Setting a breakpoint on the <cite>call #0x2400</cite> instruction, we can see that the
+&quot;hidden&quot; instructions there:</p>
+<pre class="m-code">&gt; r 2400
+   2400:   0b12 0412 0441 2452  .....A$R
+   2408:   3150 e0ff 3b40 2045  1P..;@ E
+   2410:   073c 1b53 8f11 0f12  .&lt;.S....
+   2418:   0312 b012 6424 2152  ....d$!R</pre>
+<p>Hitting <cite>continue</cite>, we can resume right after having provided an input. Looking
+at the stack pointer, we can see where our input is stored in memory (I passed
+<cite>abcdefghi</cite>):</p>
+<pre class="m-code">&gt; r sp
+   43da:   6162 6364 6566 6768  abcdefgh
+   43e2:   6900 0000 0000 0000  i.......
+   43ea:   0000 0000 0000 0000  ........
+   43f2:   0000 0000 0000 0000  ........</pre>
+<p>Inspecting the registers, we can notice that <cite>r4</cite> is at <cite>0x43fe</cite>, which is
+suspiciously close to the input buffer and might be vulnerable to an overflow.
+However we do not know if that's the case since those instructions are hidden
+in the aforementioned memory location starting at <cite>0x2400</cite>.</p>
+<p>Stepping some more, we can observe the instruction pointer to see what happens
+with our input:</p>
+<pre class="m-code">b490 428f dcff
+cmp #0x8f42, -0x24(r4)</pre>
+<p><cite>r4-0x24</cite> is rigth at the beginning of our input buffer:</p>
+<pre class="m-code">&gt; r r4-24
+   43da:   6162 6364 6566 6768  abcdefgh
+   43e2:   6900 0000 0000 0000  i.......
+   43ea:   0000 0000 0000 0000  ........
+   43f2:   0000 0000 0000 0000  ........</pre>
+<p>We got our first nugget of information and obviously we would fail the <cite>cmp</cite>
+this time. Let's see what happens.</p>
+<pre class="m-code">0520
+jnz $+0xc</pre>
+<p>Here <cite>$</cite> means the current instruction pointer, so we'd jump to <cite>0x245a</cite>, still
+in the hidden intructions. Next instruction increments the stack pointer by 20</p>
+<pre class="m-code">&gt; r sp+20
+   43fa:   0000 0000 4e44 3140  ....ND1@
+   4402:   0044 1542 5c01 75f3  .D.B\.u.
+   440a:   35d0 085a 3f40 7c00  5..Z?@|.
+   4412:   0f93 0724 8245 5c01  ...$.E\.</pre>
+<p>This instruction is also pretty close to our input buffer for that stack frame,
+which starts at <cite>0x43da</cite>. Finally the program terminates after we execute a few
+more steps.</p>
+<p>So far we've learned two things:
+1. we can access a whole different branch by passing the <cite>cmp</cite> instruction
+2. we might be able to overflow the buffer to reach <cite>0x43fa</cite></p>
+<p>However we still don't know how to win the challenge.</p>
+<p>Let's first rerun the program to test hypothesis #2. Reusing the same <cite>pattern</cite>
+as before</p>
+<pre class="m-code"><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}{</span><span class="s1">&#39;Z&#39;</span><span class="o">*</span><span class="mi">3</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span><span class="p">])</span></pre>
+<p>which will fail the <cite>cmp</cite> instruction as well. Reading the memory from the
+stack pointer:</p>
+<pre class="m-code">&gt; r sp 50
+   43d0:   0100 4424 0200 da43  ..D$...C
+   43d8:   1f00 615a 5a5a 625a  ..aZZZbZ
+   43e0:   5a5a 635a 5a5a 645a  ZZcZZZdZ
+   43e8:   5a5a 655a 5a5a 665a  ZZeZZZfZ
+   43f0:   5a5a 675a 5a5a 685a  ZZgZZZhZ
+   43f8:   5a00 0000 0000 4e44  Z.....ND
+   4400:   3140 0044 1542 5c01  1@.D.B\.
+   4408:   75f3 35d0 085a 3f40  u.5..Z?@
+   4410:   7c00 0f93 0724 8245  |....$.E
+   4418:   5c01 2f83 9f4f 3845  \./..O8E
+   4420:   0024 f923 3f40 0001  .$.#?@.</pre>
+<p>We see that our buffer ends short of <cite>0x43fa</cite>. We can also infer the length of
+the input buffer, which is 2 bytes after <cite>h</cite>, so 30. Lets resend our input
+but with <cite>0x8f42</cite> (minding the endianness) at the beginning instead,
+where <cite>x</cite> is our previous payload</p>
+<pre class="m-code"><span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">((</span><span class="nb">bytearray</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s2">&quot;428f&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="s1">&#39;428f615a5a5a625a5a5a635a5a5a645a5a5a655a5a5a665a5a5a675a5a5a685a5a5a695a5a5a6a5a5a5a6b5a5a5a6c5a5a5a6d5a5a5a6e5a5a5a6f5a5a5a705a5a5a715a5a5a725a5a5a735a5a5a745a5a5a755a5a5a765a5a5a775a5a5a785a5a5a795a5a5a7a5a5a5a&#39;</span></pre>
+<p>We now access the other hidden branch... and it just unlocks it</p>
+<pre>Our operatives are entering the building.
+Go back to the world map to see what new warehouses they find.
+The CPU completed in 22714 cycles.</pre>
+<p>Again, it seems like not being bogged down in the details (e.g. the <cite>enc</cite> function)
+pays off.</p>
 </section>
 <!-- /content -->
         </div>
