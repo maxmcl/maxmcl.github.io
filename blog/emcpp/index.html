@@ -81,7 +81,7 @@
 <li><a href="#item-32" id="id13">Item 32</a></li>
 <li><a href="#item-33" id="id14">Item 33</a></li>
 <li><a href="#item-34" id="id15">Item 34</a></li>
-<li><a href="#item-35" id="id16">Item 35</a></li>
+<li><a href="#item-35-36-37" id="id16">Item 35, 36, 37</a></li>
 </ul>
 </aside>
 <p></p>
@@ -414,8 +414,8 @@ instead of rvalue)</dd>
 <li>The way arguments passed to a bind are stored (value or ref) is also less clear.</li>
 </ul>
 </section>
-<section id="item-35">
-<h2><a href="#item-35">Item 35</a></h2>
+<section id="item-35-36-37">
+<h2><a href="#item-35-36-37">Item 35, 36, 37</a></h2>
 <p>C++11 introduced concurrency into the language and stdlib.</p>
 <p>Prefer task-based over thread-based: use <cite>std::async</cite> instead of managing <cite>std::thread</cite></p>
 <p><cite>std::async</cite> returns a <cite>future</cite>, which will contain the result of the concurrent task.
@@ -426,6 +426,12 @@ It also contains the exception (access both through <cite>get</cite>)</p>
 <li><em>Software threads</em>: threads managed by the OS</li>
 <li><em>`std::thread`s</em>: C++ objects that are handles on software (OS) threads</li>
 </ol>
+<p>Using async lets the thread management be done by the stdlib.</p>
+<p>Mixes poorly with <cite>thread_local</cite> because no guarantee where the task will run
+(depends on the policy used with <cite>async</cite> and where <cite>wait/get</cite> are called.</p>
+<p>Declare threads last in a class: they may start running right after initialization,
+so we must make sure all data members are initialized before they run in case
+they need to access the state.</p>
 </section>
 <!-- /content -->
         </div>
