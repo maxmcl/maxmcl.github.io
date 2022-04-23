@@ -318,6 +318,17 @@ Go back to the world map to see what new warehouses they find.
 The CPU completed in 6924 cycles.&lt;/pre&gt;
 &lt;p&gt;I honestly doubt this was the intended way to solve the challenge, but it seems
 to work just fine.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; I was right; a much simpler solution is to just use some arithmetic
+operations to compute &lt;cite&gt;0x7f&lt;/cite&gt; and store it on a register such that no null bytes
+are involved.&lt;/p&gt;
+&lt;p&gt;For instance, &lt;cite&gt;0x0101&lt;/cite&gt; is the smallest number we can represent in hex without
+null bytes (also part of my previous solution). We can add &lt;cite&gt;0xf7&lt;/cite&gt; to it which
+gives &lt;cite&gt;0x0180&lt;/cite&gt;. Now we can't use the &lt;cite&gt;add&lt;/cite&gt; instruction since we'd need to pass
+&lt;cite&gt;0xf7&lt;/cite&gt;, but we can use &lt;cite&gt;sub&lt;/cite&gt;:&lt;/p&gt;
+&lt;pre class="m-code"&gt;mov #0x0180, r15
+sub #0x0101, r15
+push r15&lt;/pre&gt;
+&lt;p&gt;This is a much more elegant solution!&lt;/p&gt;
 &lt;/section&gt;
 </content><category term="blog"></category><category term="CTF"></category><category term="assembly"></category><category term="low level"></category></entry><entry><title>Lessons from Effective Modern C++ 14</title><link href="https://maxmcl.bitbucket.io/blog/emcpp/" rel="alternate"></link><published>2021-11-08T00:00:00-05:00</published><updated>2021-11-08T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2021-11-08:/blog/emcpp/</id><summary type="html">&lt;p&gt;My personal notes from the book&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;My personal notes from &lt;a href="https://www.oreilly.com/library/view/effective-modern-c/9781491908419/"&gt;Scott Meyer's awesome book&lt;/a&gt;.&lt;/p&gt;
@@ -339,7 +350,10 @@ to work just fine.&lt;/p&gt;
 &lt;li&gt;&lt;a href="#item-32" id="id13"&gt;Item 32&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="#item-33" id="id14"&gt;Item 33&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="#item-34" id="id15"&gt;Item 34&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="#item-35-36-37" id="id16"&gt;Item 35, 36, 37&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-35-36-37-and-38" id="id16"&gt;Item 35, 36, 37 and 38&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-39" id="id17"&gt;Item 39&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-40" id="id18"&gt;Item 40&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-41" id="id19"&gt;Item 41&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/aside&gt;
 &lt;p&gt;&lt;/p&gt;
@@ -672,8 +686,8 @@ instead of rvalue)&lt;/dd&gt;
 &lt;li&gt;The way arguments passed to a bind are stored (value or ref) is also less clear.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/section&gt;
-&lt;section id="item-35-36-37"&gt;
-&lt;h2&gt;&lt;a href="#item-35-36-37"&gt;Item 35, 36, 37&lt;/a&gt;&lt;/h2&gt;
+&lt;section id="item-35-36-37-and-38"&gt;
+&lt;h2&gt;&lt;a href="#item-35-36-37-and-38"&gt;Item 35, 36, 37 and 38&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;C++11 introduced concurrency into the language and stdlib.&lt;/p&gt;
 &lt;p&gt;Prefer task-based over thread-based: use &lt;cite&gt;std::async&lt;/cite&gt; instead of managing &lt;cite&gt;std::thread&lt;/cite&gt;&lt;/p&gt;
 &lt;p&gt;&lt;cite&gt;std::async&lt;/cite&gt; returns a &lt;cite&gt;future&lt;/cite&gt;, which will contain the result of the concurrent task.
@@ -690,6 +704,104 @@ It also contains the exception (access both through &lt;cite&gt;get&lt;/cite&gt;
 &lt;p&gt;Declare threads last in a class: they may start running right after initialization,
 so we must make sure all data members are initialized before they run in case
 they need to access the state.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="item-39"&gt;
+&lt;h2&gt;&lt;a href="#item-39"&gt;Item 39&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;cite&gt;std::promise&amp;lt;void&amp;gt;&lt;/cite&gt; can be used as a one-shot channel:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;future&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;thread&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;promise&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="kt"&gt;void&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;future&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;get_future&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="kr"&gt;thread&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;([&lt;/span&gt;&lt;span class="n"&gt;barrier&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;move&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;)]()&lt;/span&gt; &lt;span class="k"&gt;mutable&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="k"&gt;using&lt;/span&gt; &lt;span class="k"&gt;namespace&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;chrono_literals&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;this_thread&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;sleep_for&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Setting barrier&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;set_value&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="p"&gt;});&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Waiting for thread&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;future&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;wait&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Done&amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;join&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;Outputs:&lt;/p&gt;
+&lt;pre&gt;Waiting for thread
+Setting barrier
+Done&lt;/pre&gt;
+&lt;p&gt;as soon as the barrier is set, the program terminates. &lt;cite&gt;std::promise&lt;/cite&gt; provides a layer of abstraction on top of &lt;cite&gt;condvar&lt;/cite&gt; and &lt;cite&gt;mutex&lt;/cite&gt;. Using a &lt;cite&gt;shared_future&lt;/cite&gt; instead, we can easily implement a &lt;cite&gt;notify all&lt;/cite&gt; kind of logic:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;future&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;thread&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;promise&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="kt"&gt;void&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;future&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;get_future&lt;/span&gt;&lt;span class="p"&gt;().&lt;/span&gt;&lt;span class="n"&gt;share&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="kr"&gt;thread&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;([&lt;/span&gt;&lt;span class="n"&gt;barrier&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;move&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;)]()&lt;/span&gt; &lt;span class="k"&gt;mutable&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="k"&gt;using&lt;/span&gt; &lt;span class="k"&gt;namespace&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;chrono_literals&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;this_thread&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;sleep_for&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Setting barrier&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;barrier&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;set_value&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="p"&gt;});&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="kr"&gt;thread&lt;/span&gt; &lt;span class="n"&gt;also_waits&lt;/span&gt;&lt;span class="p"&gt;([&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&lt;/span&gt;&lt;span class="n"&gt;future&lt;/span&gt;&lt;span class="p"&gt;]()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Waiting for thread&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;future&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;wait&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+    &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Done&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="p"&gt;});&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Waiting for thread&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;future&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;wait&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot;Done&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+  &lt;span class="n"&gt;also_waits&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;join&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;join&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;which outputs:&lt;/p&gt;
+&lt;pre&gt;Waiting for thread
+Waiting for thread
+Setting barrier
+Done
+Done&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="item-40"&gt;
+&lt;h2&gt;&lt;a href="#item-40"&gt;Item 40&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;cite&gt;std::atomic&amp;lt;T&amp;gt;&lt;/cite&gt; act like &lt;cite&gt;T&lt;/cite&gt; is protected by a &lt;cite&gt;mutex&lt;/cite&gt;, only tey rely on
+special hardware instructions that are more efficient.&lt;/p&gt;
+&lt;p&gt;Atomic operations are perceived as though they happen at once by other threads,
+even if they are read-modify-write operations.&lt;/p&gt;
+&lt;p&gt;Simultaneous readers and writers of a value =&amp;gt; &lt;cite&gt;data race&lt;/cite&gt;.&lt;/p&gt;
+&lt;p&gt;Usage of &lt;cite&gt;atomics&lt;/cite&gt; prevents the compiler from reordering statements such that
+the sequence of operations on &lt;cite&gt;atomic&lt;/cite&gt; variables must be maintained (in
+&lt;cite&gt;sequential consistency&lt;/cite&gt; mode).&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;Volatile memory&lt;/cite&gt;: special memory that can be read from/written to by external
+things, the compiler must not optimize away read or writes to that memory (e.g.
+shared memory for IPC or memory mapped I/O).&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;Copy&lt;/cite&gt; and &lt;cite&gt;move&lt;/cite&gt; constructors and assignment operators aren't defined on atomics,
+must use the &lt;cite&gt;load&lt;/cite&gt; and &lt;cite&gt;store&lt;/cite&gt; functions.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="item-41"&gt;
+&lt;h2&gt;&lt;a href="#item-41"&gt;Item 41&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Use &lt;cite&gt;pass by value&lt;/cite&gt; for parameters that are cheap to be moved or copied.&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;string&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;g&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;string&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+
+&lt;span class="k"&gt;template&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="k"&gt;typename&lt;/span&gt; &lt;span class="nc"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="n"&gt;h&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;T&lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;in the case of &lt;cite&gt;f&lt;/cite&gt;, it can only receive an &lt;cite&gt;rvalue&lt;/cite&gt;. In the case of &lt;cite&gt;g&lt;/cite&gt;, a copy
+must be made no matter what is provided. If an &lt;cite&gt;rvalue&lt;/cite&gt; is provided, the &lt;cite&gt;move&lt;/cite&gt;
+constructor would be invoked.&lt;/p&gt;
+&lt;p&gt;This can result in extra calls that can be avoided, e.g by using &lt;cite&gt;f&lt;/cite&gt; or &lt;cite&gt;h&lt;/cite&gt; --
+the universal reference way. However the cost of calling a &lt;cite&gt;move&lt;/cite&gt; constructor
+or assignment operator might be minimal, so &lt;cite&gt;f&lt;/cite&gt; can be a good option (e.g. when.
+it's a pointer). For other cases, &lt;cite&gt;move&lt;/cite&gt; construction/assignment can be as
+expensive as a copy operation (e.g. an &lt;cite&gt;std::array&lt;/cite&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;Pass by value&lt;/cite&gt; suffers of the &lt;cite&gt;slicing problem&lt;/cite&gt;, e.g.&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="k"&gt;struct&lt;/span&gt; &lt;span class="nc"&gt;A&lt;/span&gt; &lt;span class="p"&gt;{};&lt;/span&gt;
+&lt;span class="k"&gt;struct&lt;/span&gt; &lt;span class="nc"&gt;B&lt;/span&gt; &lt;span class="o"&gt;:&lt;/span&gt; &lt;span class="n"&gt;A&lt;/span&gt; &lt;span class="p"&gt;{};&lt;/span&gt;
+&lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;A&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;if an instance of &lt;cite&gt;B&lt;/cite&gt; was passed to &lt;cite&gt;f&lt;/cite&gt;, it would see an &lt;cite&gt;A&lt;/cite&gt; object, thus &amp;quot;slicing&amp;quot;
+the properties and methods defined in &lt;cite&gt;B&lt;/cite&gt;.&lt;/p&gt;
 &lt;/section&gt;
 </content><category term="blog"></category><category term="C++"></category><category term="software development"></category></entry><entry><title>Notes on scales, modes and chords</title><link href="https://maxmcl.bitbucket.io/blog/scales-and-modes/" rel="alternate"></link><published>2020-12-31T00:00:00-05:00</published><updated>2020-12-31T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2020-12-31:/blog/scales-and-modes/</id><summary type="html">&lt;p&gt;Things I learned about music scales and their modes&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;I recently started learning more about music theory and decided to create this

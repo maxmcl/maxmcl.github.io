@@ -380,6 +380,17 @@ Go back to the world map to see what new warehouses they find.
 The CPU completed in 6924 cycles.</pre>
 <p>I honestly doubt this was the intended way to solve the challenge, but it seems
 to work just fine.</p>
+<p><strong>NOTE:</strong> I was right; a much simpler solution is to just use some arithmetic
+operations to compute <cite>0x7f</cite> and store it on a register such that no null bytes
+are involved.</p>
+<p>For instance, <cite>0x0101</cite> is the smallest number we can represent in hex without
+null bytes (also part of my previous solution). We can add <cite>0xf7</cite> to it which
+gives <cite>0x0180</cite>. Now we can't use the <cite>add</cite> instruction since we'd need to pass
+<cite>0xf7</cite>, but we can use <cite>sub</cite>:</p>
+<pre class="m-code">mov #0x0180, r15
+sub #0x0101, r15
+push r15</pre>
+<p>This is a much more elegant solution!</p>
 </section>
 <!-- /content -->
         </div>
