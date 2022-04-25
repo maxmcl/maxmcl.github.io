@@ -354,6 +354,7 @@ push r15&lt;/pre&gt;
 &lt;li&gt;&lt;a href="#item-39" id="id17"&gt;Item 39&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="#item-40" id="id18"&gt;Item 40&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="#item-41" id="id19"&gt;Item 41&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#item-42" id="id20"&gt;Item 42&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/aside&gt;
 &lt;p&gt;&lt;/p&gt;
@@ -802,6 +803,11 @@ expensive as a copy operation (e.g. an &lt;cite&gt;std::array&lt;/cite&gt;).&lt;
 &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;A&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;/pre&gt;
 &lt;p&gt;if an instance of &lt;cite&gt;B&lt;/cite&gt; was passed to &lt;cite&gt;f&lt;/cite&gt;, it would see an &lt;cite&gt;A&lt;/cite&gt; object, thus &amp;quot;slicing&amp;quot;
 the properties and methods defined in &lt;cite&gt;B&lt;/cite&gt;.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="item-42"&gt;
+&lt;h2&gt;&lt;a href="#item-42"&gt;Item 42&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Use &lt;cite&gt;emplace&lt;/cite&gt; when inserting objects when possible: this can avoid the creation
+and destruction of a temporary object.&lt;/p&gt;
 &lt;/section&gt;
 </content><category term="blog"></category><category term="C++"></category><category term="software development"></category></entry><entry><title>Notes on scales, modes and chords</title><link href="https://maxmcl.bitbucket.io/blog/scales-and-modes/" rel="alternate"></link><published>2020-12-31T00:00:00-05:00</published><updated>2020-12-31T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2020-12-31:/blog/scales-and-modes/</id><summary type="html">&lt;p&gt;Things I learned about music scales and their modes&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;I recently started learning more about music theory and decided to create this

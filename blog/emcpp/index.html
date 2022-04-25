@@ -85,6 +85,7 @@
 <li><a href="#item-39" id="id17">Item 39</a></li>
 <li><a href="#item-40" id="id18">Item 40</a></li>
 <li><a href="#item-41" id="id19">Item 41</a></li>
+<li><a href="#item-42" id="id20">Item 42</a></li>
 </ul>
 </aside>
 <p></p>
@@ -533,6 +534,11 @@ expensive as a copy operation (e.g. an <cite>std::array</cite>).</p>
 <span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="n">A</span><span class="p">);</span></pre>
 <p>if an instance of <cite>B</cite> was passed to <cite>f</cite>, it would see an <cite>A</cite> object, thus &quot;slicing&quot;
 the properties and methods defined in <cite>B</cite>.</p>
+</section>
+<section id="item-42">
+<h2><a href="#item-42">Item 42</a></h2>
+<p>Use <cite>emplace</cite> when inserting objects when possible: this can avoid the creation
+and destruction of a temporary object.</p>
 </section>
 <!-- /content -->
         </div>
