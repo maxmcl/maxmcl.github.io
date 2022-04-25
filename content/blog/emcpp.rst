@@ -386,8 +386,8 @@ Prefer lambdas over `std::bind`:
 - When functions are overloaded, binds would fail to compile since the compiler wouldn't know which function to use. It must be manually specified whereas it can be deduced by the usage for lambdas.
 - The way arguments passed to a bind are stored (value or ref) is also less clear.
 
-`Item 35, 36, 37`_
-------------------
+`Item 35, 36, 37 and 38`_
+-------------------------
 C++11 introduced concurrency into the language and stdlib.
 
 Prefer task-based over thread-based: use `std::async` instead of managing `std::thread`
@@ -409,3 +409,140 @@ Mixes poorly with `thread_local` because no guarantee where the task will run
 Declare threads last in a class: they may start running right after initialization,
 so we must make sure all data members are initialized before they run in case
 they need to access the state.
+
+`Item 39`_
+----------
+
+`std::promise<void>` can be used as a one-shot channel:
+
+.. code:: cpp
+
+  #include <future>
+  #include <iostream>
+  #include <thread>
+
+  int main() {
+    std::promise<void> barrier;
+    auto future = barrier.get_future();
+    std::thread t([barrier = std::move(barrier)]() mutable {
+      using namespace std::chrono_literals;
+      std::this_thread::sleep_for(1s);
+      std::cout << "Setting barrier\n";
+      barrier.set_value();
+    });
+    std::cout << "Waiting for thread\n";
+    future.wait();
+    std::cout << "Done" << std::endl;
+    t.join();
+  }
+
+Outputs:
+
+::
+
+  Waiting for thread
+  Setting barrier
+  Done
+
+as soon as the barrier is set, the program terminates. `std::promise` provides a layer of abstraction on top of `condvar` and `mutex`. Using a `shared_future` instead, we can easily implement a `notify all` kind of logic:
+
+.. code:: cpp
+
+  #include <future>
+  #include <iostream>
+  #include <thread>
+
+  int main() {
+    std::promise<void> barrier;
+    auto future = barrier.get_future().share();
+    std::thread t([barrier = std::move(barrier)]() mutable {
+      using namespace std::chrono_literals;
+      std::this_thread::sleep_for(1s);
+      std::cout << "Setting barrier\n";
+      barrier.set_value();
+    });
+    std::thread also_waits([&future]() {
+      std::cout << "Waiting for thread\n";
+      future.wait();
+      std::cout << "Done\n";
+    });
+    std::cout << "Waiting for thread\n";
+    future.wait();
+    std::cout << "Done\n";
+    also_waits.join();
+    t.join();
+    std::cout << std::endl;
+  }
+
+which outputs:
+
+::
+  
+  Waiting for thread
+  Waiting for thread
+  Setting barrier
+  Done
+  Done
+
+
+`Item 40`_
+----------
+
+`std::atomic<T>` act like `T` is protected by a `mutex`, only tey rely on 
+special hardware instructions that are more efficient.
+
+Atomic operations are perceived as though they happen at once by other threads,
+even if they are read-modify-write operations.
+
+Simultaneous readers and writers of a value => `data race`.
+
+Usage of `atomics` prevents the compiler from reordering statements such that
+the sequence of operations on `atomic` variables must be maintained (in
+`sequential consistency` mode).
+
+`Volatile memory`: special memory that can be read from/written to by external
+things, the compiler must not optimize away read or writes to that memory (e.g.
+shared memory for IPC or memory mapped I/O).
+
+`Copy` and `move` constructors and assignment operators aren't defined on atomics,
+must use the `load` and `store` functions.
+
+`Item 41`_
+----------
+Use `pass by value` for parameters that are cheap to be moved or copied.
+
+.. code:: cpp
+
+   void f(std::string&& x);
+
+   void g(std::string x);
+
+   template<typename T>
+   void h(T&& x);
+
+in the case of `f`, it can only receive an `rvalue`. In the case of `g`, a copy
+must be made no matter what is provided. If an `rvalue` is provided, the `move`
+constructor would be invoked.
+
+This can result in extra calls that can be avoided, e.g by using `f` or `h` --
+the universal reference way. However the cost of calling a `move` constructor
+or assignment operator might be minimal, so `f` can be a good option (e.g. when.
+it's a pointer). For other cases, `move` construction/assignment can be as
+expensive as a copy operation (e.g. an `std::array`).
+
+`Pass by value` suffers of the `slicing problem`, e.g.
+
+.. code:: cpp
+
+   struct A {};
+   struct B : A {};
+   void f(A);
+
+if an instance of `B` was passed to `f`, it would see an `A` object, thus "slicing"
+the properties and methods defined in `B`.
+
+`Item 42`_
+----------
+
+Use `emplace` when inserting objects when possible: this can avoid the creation
+and destruction of a temporary object.
