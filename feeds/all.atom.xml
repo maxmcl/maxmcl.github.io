@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>maxmcl.bitbucket.io</title><link href="https://maxmcl.bitbucket.io/" rel="alternate"></link><link href="https://maxmcl.bitbucket.io/feeds/all.atom.xml" rel="self"></link><id>https://maxmcl.bitbucket.io/</id><updated>2022-05-01T00:00:00-05:00</updated><entry><title>gdb adventure: Grokking std::string's memory layout</title><link href="https://maxmcl.bitbucket.io/blog/grok-strings/" rel="alternate"></link><published>2022-05-01T00:00:00-05:00</published><updated>2022-05-01T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2022-05-01:/blog/grok-strings/</id><summary type="html">&lt;p&gt;A &lt;cite&gt;std::string&lt;/cite&gt; case study with &lt;cite&gt;gdb&lt;/cite&gt;&lt;/p&gt;
-</summary><content type="html">&lt;p&gt;Playing with &lt;cite&gt;gdb&lt;/cite&gt; and grokking C++ &lt;cite&gt;std::string&lt;/cite&gt;'s memory layout&lt;/p&gt;
+</summary><content type="html">&lt;p&gt;Playing with &lt;cite&gt;gdb&lt;/cite&gt; and grokking C++ &lt;cite&gt;std::string&lt;/cite&gt;'s memory layout. All experiments
+are compiled with &lt;cite&gt;gcc 9.4.0&lt;/cite&gt;, which is the default version on Ubuntu 20.04.&lt;/p&gt;
 &lt;aside class="contents" id="contents"&gt;
 &lt;h3&gt;Contents&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="#a-detour-on-strings" id="id1"&gt;A detour on strings&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="#first-inspection-in-gdb" id="id2"&gt;First inspection in gdb&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#examining-std-string" id="id3"&gt;Examining `std::string`&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/aside&gt;
 &lt;p&gt;&lt;/p&gt;
@@ -98,9 +100,169 @@ We can change the last line of our &lt;cite&gt;main&lt;/cite&gt; to:&lt;/p&gt;
 &lt;section id="first-inspection-in-gdb"&gt;
 &lt;h2&gt;&lt;a href="#first-inspection-in-gdb"&gt;First inspection in gdb&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Let's recompile our program with debug symbols and look at the memory layout of
-one of our objects in &lt;cite&gt;gdb&lt;/cite&gt;. For this, I will also remove the sanitizers and
+one of our objects in &lt;cite&gt;gdb&lt;/cite&gt; . For this, I will also remove the sanitizers and
 put the lowest level of compiler optimizations.&lt;/p&gt;
 &lt;pre class="m-code"&gt;g++ -g -O0 string.cpp&lt;/pre&gt;
+&lt;p&gt;We can break on line 49 (before the &lt;cite&gt;move&lt;/cite&gt; call) such that &lt;cite&gt;s&lt;/cite&gt; and &lt;cite&gt;ss&lt;/cite&gt; contain
+values and print them both:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) p s
+$1 = {length = 5, buffer = 0x55555556aeb0 &amp;quot;abcde&amp;quot;}
+(gdb) p ss
+$2 = {length = 10, buffer = 0x55555556aed0 &amp;quot;Very long &amp;quot;}&lt;/pre&gt;
+&lt;p&gt;&lt;cite&gt;gdb&lt;/cite&gt; is actually pretty helpful here and prints all the member properties, as
+well as which character sequence their &lt;cite&gt;buffer&lt;/cite&gt; s are pointing to.&lt;/p&gt;
+&lt;p&gt;Lets take it a step further and print their addresses in the memory:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) p &amp;amp;s
+$3 = (String *) 0x7fffffffdc80
+(gdb) p &amp;amp;ss
+$4 = (String *) 0x7fffffffdc90&lt;/pre&gt;
+&lt;p&gt;right away we can recognize the large gap in the address space between the &lt;cite&gt;buffer&lt;/cite&gt;
+pointer values and the &lt;cite&gt;String&lt;/cite&gt; objects. As it turns out, that is because the
+pointer point to &lt;cite&gt;heap&lt;/cite&gt; addresses, whereas the objects are allocated on the &lt;cite&gt;stack&lt;/cite&gt;:&lt;/p&gt;
+&lt;pre class="m-code"&gt; (gdb) info proc mappings
+ process 187087
+ Mapped address spaces:
+
+           Start Addr           End Addr       Size     Offset objfile
+       ...
+       0x555555559000     0x55555557a000    0x21000        0x0 [heap]
+       ...
+       0x7ffffffde000     0x7ffffffff000    0x21000        0x0 [stack]
+       ...
+   0xffffffffff600000 0xffffffffff601000     0x1000        0x0 [vsyscall]
+
+(a lot of lines omitted). To wrap up our inspection, lets examinate the stack
+on the 2 addresses of the `String` objects, recalling they are both 16 bytes
+long:
+
+.. code:: gdb
+
+ (gdb) x/16bx 0x7fffffffdc80
+ 0x7fffffffdc80:       0x05    0x00    0x00    0x00    0x00    0x00    0x00    0x00
+ 0x7fffffffdc88:       0xb0    0xae    0x56    0x55    0x55    0x55    0x00    0x00
+
+ (gdb) x/16bx 0x7fffffffdc90
+ 0x7fffffffdc90:       0x0a    0x00    0x00    0x00    0x00    0x00    0x00    0x00
+ 0x7fffffffdc98:       0xd0    0xae    0x56    0x55    0x55    0x55    0x00    0x00&lt;/pre&gt;
+&lt;p&gt;we can quickly spot that the first line contains the length (&lt;cite&gt;0x0a&lt;/cite&gt; is 10) and
+the second the heap address we've seen before. Using &lt;cite&gt;2gx&lt;/cite&gt; makes it easier to see:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/2gx 0x7fffffffdc80
+0x7fffffffdc80:       0x0000000000000005      0x000055555556aeb0
+
+(gdb) x/2gx 0x7fffffffdc90
+0x7fffffffdc90:       0x000000000000000a      0x000055555556aed0&lt;/pre&gt;
+&lt;p&gt;&lt;cite&gt;g&lt;/cite&gt; prints 16 bytes at once instead of a single one for &lt;cite&gt;b&lt;/cite&gt;. Finally, we can
+make sure our content is properly stored on the heap by reading the &lt;cite&gt;length&lt;/cite&gt; from
+the respective buffer addresses... or letting &lt;cite&gt;gdb&lt;/cite&gt; treat them as &lt;cite&gt;C-string&lt;/cite&gt; s
+since they all null-terminated anyways:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/s 0x000055555556aeb0
+0x55555556aeb0:       &amp;quot;abcde&amp;quot;
+
+(gdb) x/s 0x000055555556aed0
+0x55555556aed0:       &amp;quot;Very long &amp;quot;&lt;/pre&gt;
+&lt;p&gt;Everything is as expected, lets now see if this can translate to &lt;cite&gt;std::string&lt;/cite&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="examining-std-string"&gt;
+&lt;h2&gt;&lt;a href="#examining-std-string"&gt;Examining `std::string`&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;We can now safely trash away all the previous code, we won't need it. We could
+obviously just look at the C++ standard lib source code, but where's the fun in
+that? Maybe we'll save it for the end.&lt;/p&gt;
+&lt;p&gt;Lets begin by making a simple program that prints the size of various strings:&lt;/p&gt;
+&lt;pre class="m-code"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;string&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+
+&lt;span class="kt"&gt;int&lt;/span&gt; &lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+  &lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;string&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;ABCD&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+  &lt;span class="k"&gt;auto&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;string&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;48&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="sc"&gt;&amp;#39;A&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+  &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;cout&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="k"&gt;sizeof&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot; &amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="k"&gt;sizeof&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;string&lt;/span&gt;&lt;span class="p"&gt;{})&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="s"&gt;&amp;quot; &amp;quot;&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="k"&gt;sizeof&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+            &lt;span class="o"&gt;&amp;lt;&amp;lt;&lt;/span&gt; &lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="n"&gt;endl&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;&lt;/pre&gt;
+&lt;p&gt;We can again compile it in debug mode and without optimizations to get the
+following output:&lt;/p&gt;
+&lt;pre&gt;32 32 32&lt;/pre&gt;
+&lt;p&gt;Uh. So all 3 strings were allocated &lt;cite&gt;more&lt;/cite&gt; memory than our implementation, but
+their size also didn't vary with the length of the character sequence.&lt;/p&gt;
+&lt;p&gt;Lets move to &lt;cite&gt;gdb&lt;/cite&gt; and inspect &lt;cite&gt;x&lt;/cite&gt; and &lt;cite&gt;y&lt;/cite&gt; like we did before:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) p x
+$1 = &amp;quot;ABCD&amp;quot;
+
+(gdb) p y
+$2 = &amp;#39;A&amp;#39; &amp;lt;repeats 48 times&amp;gt;
+
+(gdb) p &amp;amp;x
+$3 = (std::__cxx11::basic_string&amp;lt;char, std::char_traits&amp;lt;char&amp;gt;, std::allocator&amp;lt;char&amp;gt; &amp;gt; *) 0x7fffffffdc80
+
+(gdb) p &amp;amp;y
+$4 = (std::__cxx11::basic_string&amp;lt;char, std::char_traits&amp;lt;char&amp;gt;, std::allocator&amp;lt;char&amp;gt; &amp;gt; *) 0x7fffffffdca0&lt;/pre&gt;
+&lt;p&gt;Now instead of seeing the helpful output we had, we can only see the string's value.
+I presume this has to do with the &lt;cite&gt;libstdc++&lt;/cite&gt; our program is linking against
+not being a debug build.&lt;/p&gt;
+&lt;pre class="m-code"&gt;ldd a.out
+    linux-vdso.so.1 &lt;span class="o"&gt;(&lt;/span&gt;0x00007ffdb09e2000&lt;span class="o"&gt;)&lt;/span&gt;
+    libstdc++.so.6 &lt;span class="o"&gt;=&lt;/span&gt;&amp;gt; /lib/x86_64-linux-gnu/libstdc++.so.6 &lt;span class="o"&gt;(&lt;/span&gt;0x00007fa8d06b5000&lt;span class="o"&gt;)&lt;/span&gt;
+    libgcc_s.so.1 &lt;span class="o"&gt;=&lt;/span&gt;&amp;gt; /lib/x86_64-linux-gnu/libgcc_s.so.1 &lt;span class="o"&gt;(&lt;/span&gt;0x00007fa8d069a000&lt;span class="o"&gt;)&lt;/span&gt;
+    libc.so.6 &lt;span class="o"&gt;=&lt;/span&gt;&amp;gt; /lib/x86_64-linux-gnu/libc.so.6 &lt;span class="o"&gt;(&lt;/span&gt;0x00007fa8d04a8000&lt;span class="o"&gt;)&lt;/span&gt;
+    libm.so.6 &lt;span class="o"&gt;=&lt;/span&gt;&amp;gt; /lib/x86_64-linux-gnu/libm.so.6 &lt;span class="o"&gt;(&lt;/span&gt;0x00007fa8d0359000&lt;span class="o"&gt;)&lt;/span&gt;
+    /lib64/ld-linux-x86-64.so.2 &lt;span class="o"&gt;(&lt;/span&gt;0x00007fa8d08b2000&lt;span class="o"&gt;)&lt;/span&gt;
+
+file /lib/x86_64-linux-gnu/libstdc++.so.6
+/lib/x86_64-linux-gnu/libstdc++.so.6: symbolic link to libstdc++.so.6.0.28
+
+file /lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+/lib/x86_64-linux-gnu/libstdc++.so.6.0.28: ELF &lt;span class="m"&gt;64&lt;/span&gt;-bit LSB shared object, x86-64, version &lt;span class="m"&gt;1&lt;/span&gt; &lt;span class="o"&gt;(&lt;/span&gt;GNU/Linux&lt;span class="o"&gt;)&lt;/span&gt;, dynamically linked, BuildID&lt;span class="o"&gt;[&lt;/span&gt;sha1&lt;span class="o"&gt;]=&lt;/span&gt;c90e6603c7cdf84713cd445700a575d3ea446d9b, stripped&lt;/pre&gt;
+&lt;p&gt;after following the symbolic link to the actual shared lib we can see that it is
+in fact stripped. Oh well. So back to our addresses, we can examine the stack
+as we did before, this time reading 32 bytes or &lt;cite&gt;4g&lt;/cite&gt; s:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/32bx 0x7fffffffdc80
+0x7fffffffdc80:       0x90    0xdc    0xff    0xff    0xff    0x7f    0x00    0x00
+0x7fffffffdc88:       0x04    0x00    0x00    0x00    0x00    0x00    0x00    0x00
+0x7fffffffdc90:       0x41    0x42    0x43    0x44    0x00    0x7f    0x00    0x00
+0x7fffffffdc98:       0x82    0x54    0x55    0x55    0x55    0x55    0x00    0x00
+
+(gdb) x/32bx 0x7fffffffdca0
+0x7fffffffdca0:       0xb0    0xae    0x56    0x55    0x55    0x55    0x00    0x00
+0x7fffffffdca8:       0x30    0x00    0x00    0x00    0x00    0x00    0x00    0x00
+0x7fffffffdcb0:       0x30    0x00    0x00    0x00    0x00    0x00    0x00    0x00
+0x7fffffffdcb8:       0x90    0x54    0x55    0x55    0x55    0x55    0x00    0x00&lt;/pre&gt;
+&lt;p&gt;Something interesting happens. At offset &lt;cite&gt;0x7fffffffdc90&lt;/cite&gt;, we can see something
+familiar: &lt;cite&gt;0x41 0x42 0x43 0x44&lt;/cite&gt;, which is one of our input sequences, &lt;cite&gt;ABCD&lt;/cite&gt;.&lt;/p&gt;
+&lt;p&gt;Printing &lt;cite&gt;&amp;amp;x&lt;/cite&gt; as &lt;cite&gt;4gx&lt;/cite&gt;&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/4gx 0x7fffffffdc80
+0x7fffffffdc80:       0x00007fffffffdc90      0x0000000000000004
+0x7fffffffdc90:       0x00007f0044434241      0x0000555555555482&lt;/pre&gt;
+&lt;p&gt;we can spot another interesting thing. The first 8 bytes contain the address
+where we spotted &lt;cite&gt;ABCD&lt;/cite&gt;, which is allocated in the 32 bytes reserved for the string
+and the second appears to contain the length.&lt;/p&gt;
+&lt;p&gt;So the &lt;cite&gt;stdlib&lt;/cite&gt;'s implementation is quite similar to ours as it turns out, but
+they appear to have some kind of extra stack-allocated buffer where they store
+the data. Odd. The rest looks like nothing recognizable, so it's probably unused
+memory.&lt;/p&gt;
+&lt;p&gt;Lets now go back to &lt;cite&gt;&amp;amp;y&lt;/cite&gt; and do the same thing:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/4gx 0x7fffffffdca0
+0x7fffffffdca0:       0x000055555556aeb0      0x0000000000000030
+0x7fffffffdcb0:       0x0000000000000030      0x0000555555555490&lt;/pre&gt;
+&lt;p&gt;this time, we can spot right away that the address is heap allocated, and 48
+&lt;cite&gt;A&lt;/cite&gt; s are nowhere to be found in the stack-allocated buffer. We can also see
+that the length of 48 &lt;cite&gt;0x30&lt;/cite&gt; was written in the stack allocated buffer as well
+as in the second 8 bytes chunk. Not sure why!&lt;/p&gt;
+&lt;p&gt;For everything to make sense, we should be able to retrieve our character
+sequences by reading from the internal pointers addresses like we did for our
+implementation:&lt;/p&gt;
+&lt;pre class="m-code"&gt;(gdb) x/s 0x00007fffffffdc90
+0x7fffffffdc90:       &amp;quot;ABCD&amp;quot;
+
+(gdb) x/s 0x000055555556aeb0
+0x55555556aeb0:       &amp;#39;A&amp;#39; &amp;lt;repeats 48 times&amp;gt;&lt;/pre&gt;
+&lt;p&gt;in the case of &lt;cite&gt;&amp;amp;x&lt;/cite&gt;, it simply confirms what we were able to observe directly
+and, in the case of &lt;cite&gt;&amp;amp;y&lt;/cite&gt;, it confirms what we assumed.&lt;/p&gt;
+&lt;p&gt;It turns out this discrepancy is because of &lt;cite&gt;SSO&lt;/cite&gt;, or &lt;cite&gt;small strings optimization&lt;/cite&gt;
+(and not &lt;cite&gt;single sign on&lt;/cite&gt;). [IBM](&lt;a class="m-link-wrap" href="https://www.ibm.com/support/pages/small-string-optimized-sso-string-class"&gt;https://www.ibm.com/support/pages/small-string-optimized-sso-string-class&lt;/a&gt;) have a small (although not directly related)
+explanation for a more generic memory optimization technique called &lt;cite&gt;small buffer
+optimization&lt;/cite&gt;, which is essentially the same but for generic buffers:&lt;/p&gt;
+&lt;pre&gt;The Small Buffer Optimization (SBO) is a well-known optimization technique that can reduce the number of dynamic memory allocations that occur at program execution time. Stack memory allocations are faster than heap memory allocations. The idea behind SBO is that if an object that would normally be created on the heap is small enough to fit inside of a small buffer allocated for the object, the application will use the buffer for storage instead of requesting memory to be allocated dynamically from the heap. This reduces the runtime overhead typically associated with dynamic memory allocation and can thereby improve runtime performance.&lt;/pre&gt;
+&lt;p&gt;In a nutshell, allocating on the stack is much faster and most applications tend
+to frequently allocate small objects. This makes the overhead even larger so it's
+preferable to reserve stack memory to allocate them there.&lt;/p&gt;
 &lt;/section&gt;
 </content><category term="blog"></category><category term="C++"></category><category term="low level"></category><category term="gdb"></category></entry><entry><title>Writeups of some Microcorruption CTF challenges</title><link href="https://maxmcl.bitbucket.io/blog/microcorruption/" rel="alternate"></link><published>2022-04-08T00:00:00-05:00</published><updated>2022-04-08T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2022-04-08:/blog/microcorruption/</id><summary type="html">&lt;p&gt;Writeups of the challenges&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Writeups of some of the &lt;a href="https://microcorruption.com/"&gt;Microcorruption CTF challenges&lt;/a&gt;.&lt;/p&gt;
