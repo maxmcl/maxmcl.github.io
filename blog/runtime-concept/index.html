@@ -73,9 +73,11 @@
 <li><a href="#aside-2" id="id5">Aside 2</a></li>
 <li><a href="#multiple-types-templating-approach" id="id6">Multiple types: templating approach</a></li>
 <li><a href="#adding-an-inbox" id="id7">Adding an inbox</a></li>
-<li><a href="#a-working-solution" id="id8">A working solution</a></li>
-<li><a href="#more-problems" id="id9">More problems</a></li>
-<li><a href="#a-perfect-solution-runtime-concepts" id="id10">A perfect solution: runtime concepts</a></li>
+<li><a href="#the-leaky-interface" id="id8">The leaky interface</a></li>
+<li><a href="#aside-3-adapter-classes" id="id9">Aside 3: adapter classes</a></li>
+<li><a href="#a-better-solution-runtime-concepts" id="id10">A better solution: runtime concepts</a></li>
+<li><a href="#aside-4-hiding-the-details" id="id11">Aside 4: hiding the details</a></li>
+<li><a href="#extra-bits-c-20-concepts" id="id12">Extra bits: C++20 concepts</a></li>
 </ul>
 </aside>
 <p></p>
@@ -147,11 +149,13 @@ Dummy</pre>
 </section>
 <section id="aside-1">
 <h2><a href="#aside-1">Aside 1</a></h2>
-<p>Can we implement a pass-by-value version by getting making the base class not virtual?</p>
+<p>Can we implement a pass-by-value version by getting making the base class not virtual? No, an actual base class object would be constructed from the subclasses and then it would be impossible to call the subclasses methods. It only works through <cite>references</cite> or <cite>pointers</cite> to the base class.</p>
 </section>
 <section id="aside-2">
 <h2><a href="#aside-2">Aside 2</a></h2>
-<p>So why does passing a reference (or pointer) to the base class work?</p>
+<p>So why does passing a reference (or pointer) to the base class work? It's because of a mechanism known as <cite>dynamic binding</cite>, which allows any derived type to be used through a ref or pointer to the base class. This implies that the actual type passed to the method is not known at compile time, for example <cite>process</cite> expects a <cite>Printable&amp;</cite> at compile time but receives a <cite>Message</cite> or a <cite>Dummy</cite> at runtime.</p>
+<p>However, there must be a type defined at compile time such that the compiler can do it's business. This is where the base class comes in and ensures a standardized API for all runtime objects it might receive.</p>
+<p><cite>dynamic_cast</cite> is an interesting method that allows a base class object to be casted into a derived type by performing a runtime check, i.e. if the actual object which pretends to be a <cite>BaseClass&amp;</cite> is the type asked by the user. Furthermore, we could avoid safety checks completely by using a <cite>static_cast</cite> to force it into a derived type, but this could obviously cause a variety of errors.</p>
 </section>
 <section id="multiple-types-templating-approach">
 <h2><a href="#multiple-types-templating-approach">Multiple types: templating approach</a></h2>
@@ -186,48 +190,108 @@ Dummy</pre>
 </section>
 <section id="adding-an-inbox">
 <h2><a href="#adding-an-inbox">Adding an inbox</a></h2>
-</section>
-<section id="a-working-solution">
-<h2><a href="#a-working-solution">A working solution</a></h2>
-</section>
-<section id="more-problems">
-<h2><a href="#more-problems">More problems</a></h2>
-<p>TODO: use operator&lt;&lt;</p>
-</section>
-<section id="a-perfect-solution-runtime-concepts">
-<h2><a href="#a-perfect-solution-runtime-concepts">A perfect solution: runtime concepts</a></h2>
-<p>TODO: use operator&lt;&lt;</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;memory&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;queue&gt;</span><span class="cp"></span>
-
-<span class="k">struct</span> <span class="nc">Message</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">value</span><span class="p">;</span>
-<span class="p">};</span>
-
-<span class="kt">void</span> <span class="nf">print</span><span class="p">(</span><span class="k">const</span> <span class="n">Message</span> <span class="o">&amp;</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Message: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">message</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="k">struct</span> <span class="nc">Dummy</span> <span class="p">{};</span>
-<span class="kt">void</span> <span class="nf">print</span><span class="p">(</span><span class="k">const</span> <span class="n">Dummy</span> <span class="o">&amp;</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Dummy!&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">}</span>
-
-<span class="k">struct</span> <span class="nc">Printable</span> <span class="p">{</span>
-  <span class="k">virtual</span> <span class="o">~</span><span class="n">Printable</span><span class="p">()</span> <span class="o">=</span> <span class="k">default</span><span class="p">;</span>
-  <span class="k">virtual</span> <span class="kt">void</span> <span class="n">print</span><span class="p">()</span> <span class="k">const</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">};</span>
-
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="k">struct</span> <span class="nc">PrintableImpl</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
-  <span class="n">T</span> <span class="n">object</span><span class="p">;</span>
-  <span class="n">PrintableImpl</span><span class="p">(</span><span class="n">T</span> <span class="n">t</span><span class="p">)</span> <span class="o">:</span> <span class="n">object</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">t</span><span class="p">)){};</span>
-  <span class="kt">void</span> <span class="nf">print</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span> <span class="p">{</span> <span class="o">::</span><span class="n">print</span><span class="p">(</span><span class="n">object</span><span class="p">);</span> <span class="p">}</span>
-<span class="p">};</span>
-
-<span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
+<p>This is where the previous templating approach falls apart, to store heterogenous types within a collection, we either need inheritance, in which case the same trick as for function calls work, or something like <cite>std::variant</cite>. However variants are signficantly more cumbersome in that they require to use some visitor function or for us to know which type we want to get out of the variant.</p>
+<p>In some cases this is perfectly fine, but here it won't do. Let's revert to our inheritance-based code and see what it would look like with an inbox:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
   <span class="k">using</span> <span class="n">PrintablePtr</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Printable</span><span class="o">&gt;</span><span class="p">;</span>
   <span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">PrintablePtr</span><span class="o">&gt;</span> <span class="n">inbox</span><span class="p">;</span>
-  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">put</span><span class="p">(</span><span class="n">T</span> <span class="n">t</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">inbox</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PrintableImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">t</span><span class="p">)));</span>
+  <span class="kt">void</span> <span class="nf">put</span><span class="p">(</span><span class="n">PrintablePtr</span> <span class="o">&amp;&amp;</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span> <span class="n">inbox</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">message</span><span class="p">));</span> <span class="p">}</span>
+  <span class="kt">void</span> <span class="nf">operator</span><span class="p">()()</span> <span class="p">{</span>
+    <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="n">inbox</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span> <span class="p">{</span>
+      <span class="k">auto</span> <span class="n">message</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">inbox</span><span class="p">.</span><span class="n">front</span><span class="p">());</span>
+      <span class="n">inbox</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+      <span class="n">process</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">message</span><span class="p">));</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  <span class="c1">// ...</span>
+<span class="p">};</span></pre>
+<p>Here the only differences are that we defined a queue that stores <cite>unique_ptr`s to our `Printable</cite> base class and we provided a <cite>put</cite> method to receive those pointers and an <cite>operator()</cite> method to consume everything in our inbox.</p>
+<p>We choose to store <cite>unique_ptr</cite> because only our <cite>Consumer</cite> instance should have access, and we want memory to be deallocated automatically for us.</p>
+<p>The main can then be changed to:</p>
+<pre class="m-code"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+  <span class="n">Consumer</span> <span class="n">consumer</span><span class="p">;</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;hi&quot;</span><span class="p">));</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;hi again&quot;</span><span class="p">));</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Dummy</span><span class="o">&gt;</span><span class="p">());</span>
+  <span class="n">consumer</span><span class="p">();</span>
+<span class="p">}</span></pre>
+<p>and as usual we get</p>
+<pre>Message: hi
+Message: hi again
+Dummy!</pre>
+<p>But we've introduced another problem, that is the caller is responsible for providing us a <cite>unique_ptr</cite>. Furthermore, let us consider even more generic messages.</p>
+</section>
+<section id="the-leaky-interface">
+<h2><a href="#the-leaky-interface">The leaky interface</a></h2>
+<p>What if we now replaced <cite>Consumer::process</cite> such that it merely delegates to <cite>std::cout</cite>. It's a contrived example, but such contrived examples actually exists in real code, like within a task runner for example, in which case our consumer could receive <cite>functors</cite> (i.e. callables).</p>
+<p>Lets begin by highlighting what's the change for the <cite>Consumer</cite> class:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
+  <span class="p">...</span>
+  <span class="k">static</span> <span class="kt">void</span> <span class="n">process</span><span class="p">(</span><span class="n">PrintablePtr</span> <span class="n">message</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">message</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>Right away we can realize that <cite>print</cite> is now an implementation detail <em>for</em> <cite>Printable</cite> and not a strict reuirement anymore. It would also make sense for us to support <em>any</em> type which has an <cite>operator&lt;&lt;</cite> defined for <cite>std::cout</cite> that could be a valid message, such as <cite>std::string</cite> for example.</p>
+<p>To get the code to compile, we need to make a few changes to our classes as well:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Printable</span> <span class="p">{</span>
+  <span class="k">virtual</span> <span class="o">~</span><span class="n">Printable</span><span class="p">()</span> <span class="o">=</span> <span class="k">default</span><span class="p">;</span>
+  <span class="k">virtual</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">)</span> <span class="k">const</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">Printable</span> <span class="o">&amp;</span><span class="n">p</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">o</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">struct</span> <span class="nc">Message</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">value</span><span class="p">;</span>
+  <span class="k">explicit</span> <span class="nf">Message</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="o">&amp;&amp;</span><span class="n">_value</span><span class="p">)</span> <span class="o">:</span> <span class="n">value</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">_value</span><span class="p">)){};</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Message: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">value</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">struct</span> <span class="nc">Dummy</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Dummy!&quot;</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>We now provide an <cite>operator&lt;&lt;</cite> in our base class and rely on our derived classes' <cite>print</cite> method, which now receives and <cite>ostream&amp;</cite> to provide the required logic. <em>Note:</em> <cite>friend</cite> and <cite>virtual</cite> don't mix, which is why we have to do this. Cool.</p>
+<p>Wrapping up, we can keep the same <cite>main</cite> as before and run it to get the same output:</p>
+<pre>Message: hi
+Message: hi again
+Dummy!</pre>
+<p>So we've still got 2 issues to address: we can't use proper value semantics and our code can't accept types that aren't derived classes of <cite>Printable</cite> even though they might fulfill the requirements of our contract.</p>
+</section>
+<section id="aside-3-adapter-classes">
+<h2><a href="#aside-3-adapter-classes">Aside 3: adapter classes</a></h2>
+<p>We previously mentioned our current model breaks when we want to use types that
+already fulfill our contract but don't derive from our base class.</p>
+<p>The simplest solution is to provide an <cite>adapter</cite> class which delegates to whatever
+functionality that is already provided by the type.</p>
+<p>In fact, our <cite>Message</cite> struct is so simple, it's pretty much an adapter for <cite>std::string</cite>, but for completeness:
+<cite>std::string</cite>:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">StringAdapter</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">value</span><span class="p">;</span>
+  <span class="k">explicit</span> <span class="nf">StringAdapter</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="o">&amp;&amp;</span><span class="n">_value</span><span class="p">)</span> <span class="o">:</span> <span class="n">value</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">_value</span><span class="p">)){};</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="n">value</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>then <cite>StringAdapter</cite> can be used as a drop-in replacement wherever we would want to use a regular <cite>string</cite>:</p>
+<pre class="m-code"><span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">StringAdapter</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;ok&quot;</span><span class="p">));</span></pre>
+</section>
+<section id="a-better-solution-runtime-concepts">
+<h2><a href="#a-better-solution-runtime-concepts">A better solution: runtime concepts</a></h2>
+<p>Resuming from the inbox section code, lets now focus on how we can provide
+<cite>value semantics</cite> to our user. We could start by trying to somehow hide the fact
+we are heap allocating the objects, i.e. storing <cite>unique_ptrs</cite>:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
+  <span class="k">using</span> <span class="n">PrintablePtr</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Printable</span><span class="o">&gt;</span><span class="p">;</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">PrintablePtr</span><span class="o">&gt;</span> <span class="n">inbox</span><span class="p">;</span>
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">put</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">inbox</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PrintableImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">)));</span>
   <span class="p">}</span>
   <span class="kt">void</span> <span class="k">operator</span><span class="p">()()</span> <span class="p">{</span>
     <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="n">inbox</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span> <span class="p">{</span>
@@ -235,20 +299,139 @@ Dummy</pre>
       <span class="n">inbox</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
     <span class="p">}</span>
   <span class="p">}</span>
-  <span class="k">static</span> <span class="kt">void</span> <span class="n">process</span><span class="p">(</span><span class="n">PrintablePtr</span> <span class="n">message</span><span class="p">)</span> <span class="p">{</span> <span class="n">message</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">();</span> <span class="p">}</span>
+  <span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
+  <span class="k">static</span> <span class="kt">void</span> <span class="n">process</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span> <span class="n">message</span><span class="p">)</span> <span class="p">{</span> <span class="n">message</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">();</span> <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>we're now taking care of creating the <cite>unique_ptr</cite> inside the <cite>put</cite> method and
+simply <cite>perfect forward</cite> the user input. In the process, we changed <cite>process</cite> to
+be take a <cite>forwarding reference</cite> as well since it should also work if a reference
+is passed. We also introduce a <cite>PrintableImpl</cite> which is there to provide polymorphism
+and we changed <cite>Consumer::process</cite> accordingly.</p>
+<p>This is effectively the interface we were looking for, but lets see what <cite>PrintableImpl</cite>
+looks like:</p>
+<pre class="m-code"><span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="k">struct</span> <span class="nc">PrintableImpl</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
+  <span class="n">T</span> <span class="n">object</span><span class="p">;</span>
+  <span class="n">PrintableImpl</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="o">:</span> <span class="n">object</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">)){};</span>
+  <span class="kt">void</span> <span class="nf">print</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">object</span> <span class="o">&lt;&lt;</span> <span class="sc">&#39;\n&#39;</span><span class="p">;</span> <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>it's a wrapper around the user-supplied object of type <cite>T</cite> which inherits from
+<cite>Printable</cite> and delegates to the method we expect the type <cite>T</cite> to provide, all
+of that without requiring any <cite>T</cite> to know about <cite>Printable</cite>!</p>
+<p>So not only do we now have value semantics, we also do not need inheritance and
+the code will work for any type as long as they fulfill the contract:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Message</span> <span class="p">{</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">value</span><span class="p">;</span>
+  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">Message</span> <span class="o">&amp;</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Message: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">message</span><span class="p">.</span><span class="n">value</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
 <span class="p">};</span>
 
-<span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="k">struct</span> <span class="nc">Dummy</span> <span class="p">{</span>
+  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">Dummy</span> <span class="o">&amp;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Dummy!&quot;</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>and we can see it in action:</p>
+<pre class="m-code"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
   <span class="n">Consumer</span> <span class="n">consumer</span><span class="p">;</span>
-  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;hi&quot;</span><span class="p">});</span>
-  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;hi again&quot;</span><span class="p">});</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;runtime&quot;</span><span class="p">});</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;concepts&quot;</span><span class="p">});</span>
   <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Dummy</span><span class="p">());</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="s">&quot;work&quot;</span><span class="p">);</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
   <span class="n">consumer</span><span class="p">();</span>
 <span class="p">}</span></pre>
-<p>and the corresponding output:</p>
-<pre>Message: hi
-Message: hi again
-Dummy!</pre>
+<p>and we get:</p>
+<pre>Message: runtime
+Message: concepts
+Dummy!
+work
+0</pre>
+<p>to see how crazy flexible this approach is, we can even feed the <cite>Consumer</cite> to itself, provided it implements an <cite>operator&lt;&lt;</cite>:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
+  <span class="k">using</span> <span class="n">PrintablePtr</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Printable</span><span class="o">&gt;</span><span class="p">;</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">PrintablePtr</span><span class="o">&gt;</span> <span class="n">inbox</span><span class="p">;</span>
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">put</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">inbox</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PrintableImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">)));</span>
+  <span class="p">}</span>
+  <span class="kt">void</span> <span class="k">operator</span><span class="p">()()</span> <span class="p">{</span>
+    <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="n">inbox</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span> <span class="p">{</span>
+      <span class="n">process</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">inbox</span><span class="p">.</span><span class="n">front</span><span class="p">()));</span>
+      <span class="n">inbox</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="k">static</span> <span class="kt">void</span> <span class="n">process</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span> <span class="n">message</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">();</span> <span class="p">}</span>
+  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">Consumer</span> <span class="o">&amp;</span><span class="n">consumer</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Consumer with &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">consumer</span><span class="p">.</span><span class="n">inbox</span><span class="p">.</span><span class="n">size</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s">&quot; message(s)!&quot;</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>and we can tweak the <cite>main</cite>:</p>
+<pre class="m-code"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+  <span class="n">Consumer</span> <span class="n">consumer</span><span class="p">;</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">consumer</span><span class="p">);</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;runtime&quot;</span><span class="p">});</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Message</span><span class="p">{</span><span class="s">&quot;concepts&quot;</span><span class="p">});</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">Dummy</span><span class="p">());</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="s">&quot;work&quot;</span><span class="p">);</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+  <span class="n">consumer</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">consumer</span><span class="p">);</span>
+  <span class="n">consumer</span><span class="p">();</span>
+<span class="p">}</span></pre>
+<p>and get</p>
+<pre>Consumer with 7 message(s)!
+Message: runtime
+Message: concepts
+Dummy!
+work
+0
+Consumer with 1 message(s)!</pre>
+<p>at first we see <cite>7</cite> messages because at the time <cite>operator()</cite> is called, <cite>Consumer</cite> holds 7 messages. The last time it prints <cite>1</cite> because the <cite>Consumer</cite> itself is the only object within its inbox.</p>
+<p>When I first saw Sean Parent's talk this absolutely blew my mind. Louis Dionne (<cite>Dyno</cite>'s author) also has a tremendous talk about the <cite>Dyno</cite> library and further expands on some ideas from Sean's talk.</p>
+<p>One of the downsides of this approach however is that it makes it unclear what the expected API for the user-defined types is, as opposed to inheritance where it's clear which functions must be overridden.</p>
+</section>
+<section id="aside-4-hiding-the-details">
+<h2><a href="#aside-4-hiding-the-details">Aside 4: hiding the details</a></h2>
+<p>Since it's not necessary for user-defined types to know about our abstract class, a common approach is to nest those definitions inside the class which uses runtime concepts itself:</p>
+<pre class="m-code"><span class="k">struct</span> <span class="nc">Consumer</span> <span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+  <span class="k">struct</span> <span class="nc">Printable</span> <span class="p">{</span>
+    <span class="k">virtual</span> <span class="o">~</span><span class="n">Printable</span><span class="p">()</span> <span class="o">=</span> <span class="k">default</span><span class="p">;</span>
+    <span class="k">virtual</span> <span class="kt">void</span> <span class="n">print</span><span class="p">()</span> <span class="k">const</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">};</span>
+
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="k">struct</span> <span class="nc">PrintableImpl</span> <span class="o">:</span> <span class="k">public</span> <span class="n">Printable</span> <span class="p">{</span>
+    <span class="n">T</span> <span class="n">object</span><span class="p">;</span>
+    <span class="n">PrintableImpl</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="o">:</span> <span class="n">object</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">)){};</span>
+    <span class="kt">void</span> <span class="nf">print</span><span class="p">()</span> <span class="k">const</span> <span class="k">override</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">object</span> <span class="o">&lt;&lt;</span> <span class="sc">&#39;\n&#39;</span><span class="p">;</span> <span class="p">}</span>
+  <span class="p">};</span>
+
+<span class="k">public</span><span class="o">:</span>
+  <span class="k">using</span> <span class="n">PrintablePtr</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Printable</span><span class="o">&gt;</span><span class="p">;</span>
+  <span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">PrintablePtr</span><span class="o">&gt;</span> <span class="n">inbox</span><span class="p">;</span>
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">put</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">inbox</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PrintableImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">)));</span>
+  <span class="p">}</span>
+  <span class="kt">void</span> <span class="k">operator</span><span class="p">()()</span> <span class="p">{</span>
+    <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="n">inbox</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span> <span class="p">{</span>
+      <span class="n">process</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">inbox</span><span class="p">.</span><span class="n">front</span><span class="p">()));</span>
+      <span class="n">inbox</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  <span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="k">static</span> <span class="kt">void</span> <span class="n">process</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span> <span class="n">message</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">();</span> <span class="p">}</span>
+  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">Consumer</span> <span class="o">&amp;</span><span class="n">consumer</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Consumer with &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">consumer</span><span class="p">.</span><span class="n">inbox</span><span class="p">.</span><span class="n">size</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s">&quot; message(s)!&quot;</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">};</span></pre>
+<p>throughout this whole post we didn't really care about providing the right access modifiers for all our types and simply used <cite>struct</cite> s everywhere to make things easier and focus on the core logic of runtime concepts, but this would be considered a better approach.</p>
+</section>
+<section id="extra-bits-c-20-concepts">
+<h2><a href="#extra-bits-c-20-concepts">Extra bits: C++20 concepts</a></h2>
+<p>We can make use of C++20 concepts in our <cite>PrintableImpl</cite> to try to provide compile-time informations to our users as to what the contract is:</p>
+<p>TODO!</p>
 </section>
 <!-- /content -->
         </div>
