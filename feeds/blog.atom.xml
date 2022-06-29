@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>maxmcl.bitbucket.io - blog</title><link href="https://maxmcl.bitbucket.io/" rel="alternate"></link><link href="https://maxmcl.bitbucket.io/feeds/blog.atom.xml" rel="self"></link><id>https://maxmcl.bitbucket.io/</id><updated>2022-06-02T00:00:00-05:00</updated><entry><title>The runtime concept idiom in C++</title><link href="https://maxmcl.bitbucket.io/blog/runtime-concept/" rel="alternate"></link><published>2022-06-02T00:00:00-05:00</published><updated>2022-06-02T00:00:00-05:00</updated><author><name>maxmcl</name></author><id>tag:maxmcl.bitbucket.io,2022-06-02:/blog/runtime-concept/</id><summary type="html">&lt;p&gt;Exploring the runtime concept idiom&lt;/p&gt;
-</summary><content type="html">&lt;p&gt;Notes on the runtime concept idiom, aka [type erasure](&lt;a class="m-link-wrap" href="https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure"&gt;https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure&lt;/a&gt;)&lt;/p&gt;
+</summary><content type="html">&lt;p&gt;Notes on the runtime concept idiom, aka &lt;a href="https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure"&gt;type erasure&lt;/a&gt;&lt;/p&gt;
 &lt;aside class="contents" id="contents"&gt;
 &lt;h3&gt;Contents&lt;/h3&gt;
 &lt;ul&gt;
@@ -22,10 +22,10 @@
 &lt;section id="polymorphism-and-runtime-concepts"&gt;
 &lt;h2&gt;&lt;a href="#polymorphism-and-runtime-concepts"&gt;Polymorphism and runtime concepts&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;I stumbled upon this while watching
-[one of Sean Parent's amazing talks](&lt;a class="m-link-wrap" href="https://www.youtube.com/watch?v=QGcVXgEVMJg"&gt;https://www.youtube.com/watch?v=QGcVXgEVMJg&lt;/a&gt;)
+&lt;a href="https://www.youtube.com/watch?v=QGcVXgEVMJg"&gt;one of Sean Parent's amazing talks&lt;/a&gt;
 and later realized there were lots of
-[writeups](&lt;a class="m-link-wrap" href="https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html"&gt;https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html&lt;/a&gt;),
-discussions and even [libraries](&lt;a class="m-link-wrap" href="https://github.com/ldionne/dyno"&gt;https://github.com/ldionne/dyno&lt;/a&gt;) on the subject.&lt;/p&gt;
+&lt;a href="https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html"&gt;writeups&lt;/a&gt;,
+discussions and even &lt;a href="https://github.com/ldionne/dyno"&gt;libraries&lt;/a&gt; on the subject.&lt;/p&gt;
 &lt;p&gt;Essentially, &lt;strong&gt;the goal is to provide a generic interface over heterogenous types&lt;/strong&gt;.
 The most common and popular way to achieve this in C++ is to provide an &lt;cite&gt;interface&lt;/cite&gt;
 and use &lt;cite&gt;inheritance&lt;/cite&gt; to customize the behavior.&lt;/p&gt;
@@ -123,7 +123,7 @@ Dummy&lt;/pre&gt;
 &lt;pre&gt;Message: Mordor
 Dummy&lt;/pre&gt;
 &lt;p&gt;So far, we seemed to have accomplished three things: there is less code, we kept pass by value and this code is also more performant since the templated function overloads are generated at compile time.&lt;/p&gt;
-&lt;p&gt;Calling &lt;cite&gt;virtual&lt;/cite&gt; methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the [&lt;cite&gt;vtable&lt;/cite&gt;](&lt;a class="m-link-wrap" href="https://www.learncpp.com/cpp-tutorial/the-virtual-table/"&gt;https://www.learncpp.com/cpp-tutorial/the-virtual-table/&lt;/a&gt;), find the method inside it and then call it). Most virtual calls also limit the compiler's ability to &lt;cite&gt;inline&lt;/cite&gt; the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.&lt;/p&gt;
+&lt;p&gt;Calling &lt;cite&gt;virtual&lt;/cite&gt; methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the &lt;a href="https://www.learncpp.com/cpp-tutorial/the-virtual-table/"&gt;vtable&lt;/a&gt;, find the method inside it and then call it). Most virtual calls also limit the compiler's ability to &lt;cite&gt;inline&lt;/cite&gt; the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.&lt;/p&gt;
 &lt;p&gt;So, what next? Lets now assume we might want to buffer a bunch of messages before processing them, such that we want to store incoming messages of varying types in a container.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section id="adding-an-inbox"&gt;

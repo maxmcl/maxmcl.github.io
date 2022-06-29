@@ -2,7 +2,7 @@
 <html lang="en" prefix="og: http://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
-  <title>The <cite>runtime concept</cite> idiom in C++ | maxmcl.bitbucket.io</title>
+  <title>The runtime concept idiom in C++ | maxmcl.bitbucket.io</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,600i%7CSource+Code+Pro:400,400i,600" />
   <link rel="stylesheet" href="https://maxmcl.bitbucket.io/static/m-dark.compiled.css" />
   <link rel="icon" href="https://maxmcl.bitbucket.io/static/favicon.ico" type="image/x-ico" />
@@ -11,13 +11,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#22272e" />
   <meta property="og:site_name" content="maxmcl.bitbucket.io" />
-  <meta property="og:title" content="The <cite>runtime concept</cite> idiom in C++" />
-  <meta name="twitter:title" content="The <cite>runtime concept</cite> idiom in C++" />
+  <meta property="og:title" content="The runtime concept idiom in C++" />
+  <meta name="twitter:title" content="The runtime concept idiom in C++" />
   <meta property="og:url" content="https://maxmcl.bitbucket.io/blog/runtime-concept/" />
   <meta property="og:description" content="Exploring the runtime concept idiom" />
   <meta name="twitter:description" content="Exploring the runtime concept idiom" />
-  <meta property="og:image" content="https://maxmcl.bitbucket.io/static/1200.jpg" />
-  <meta name="twitter:image" content="https://maxmcl.bitbucket.io/static/1200.jpg" />
+  <meta property="og:image" content="https://maxmcl.bitbucket.io/static/5462.jpg" />
+  <meta name="twitter:image" content="https://maxmcl.bitbucket.io/static/5462.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:type" content="article" />
 </head>
@@ -42,7 +42,7 @@
 <main>
   <article id="m-jumbo">
     <header>
-      <div id="m-jumbo-image" style="background-image: url('https://maxmcl.bitbucket.io/static/1200.jpg');">
+      <div id="m-jumbo-image" style="background-image: url('https://maxmcl.bitbucket.io/static/5462.jpg');">
         <div id="m-jumbo-cover">
           <div class="m-container">
             <div class="m-row">
@@ -51,7 +51,7 @@
             </div>
             <div class="m-row">
               <div class="m-col-t-12 m-col-s-10 m-push-s-1 m-col-m-8 m-push-m-2">
-                <h1><a href="https://maxmcl.bitbucket.io/blog/runtime-concept/" rel="bookmark" title="Permalink to The <cite>runtime concept</cite> idiom in C++">The <cite>runtime concept</cite> idiom in C++</a></h1>
+                <h1><a href="https://maxmcl.bitbucket.io/blog/runtime-concept/" rel="bookmark" title="Permalink to The runtime concept idiom in C++">The runtime concept idiom in C++</a></h1>
               </div>
             </div>
           </div>
@@ -62,7 +62,7 @@
       <div class="m-row">
         <div class="m-col-m-10 m-push-m-1 m-nopady">
 <!-- content -->
-<p>Notes on the runtime concept idiom, aka [type erasure](<a class="m-link-wrap" href="https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure">https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure</a>)</p>
+<p>Notes on the runtime concept idiom, aka <a href="https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure">type erasure</a></p>
 <aside class="contents" id="contents">
 <h3>Contents</h3>
 <ul>
@@ -84,10 +84,10 @@
 <section id="polymorphism-and-runtime-concepts">
 <h2><a href="#polymorphism-and-runtime-concepts">Polymorphism and runtime concepts</a></h2>
 <p>I stumbled upon this while watching
-[one of Sean Parent's amazing talks](<a class="m-link-wrap" href="https://www.youtube.com/watch?v=QGcVXgEVMJg">https://www.youtube.com/watch?v=QGcVXgEVMJg</a>)
+<a href="https://www.youtube.com/watch?v=QGcVXgEVMJg">one of Sean Parent's amazing talks</a>
 and later realized there were lots of
-[writeups](<a class="m-link-wrap" href="https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html">https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html</a>),
-discussions and even [libraries](<a class="m-link-wrap" href="https://github.com/ldionne/dyno">https://github.com/ldionne/dyno</a>) on the subject.</p>
+<a href="https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html">writeups</a>,
+discussions and even <a href="https://github.com/ldionne/dyno">libraries</a> on the subject.</p>
 <p>Essentially, <strong>the goal is to provide a generic interface over heterogenous types</strong>.
 The most common and popular way to achieve this in C++ is to provide an <cite>interface</cite>
 and use <cite>inheritance</cite> to customize the behavior.</p>
@@ -185,7 +185,7 @@ Dummy</pre>
 <pre>Message: Mordor
 Dummy</pre>
 <p>So far, we seemed to have accomplished three things: there is less code, we kept pass by value and this code is also more performant since the templated function overloads are generated at compile time.</p>
-<p>Calling <cite>virtual</cite> methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the [<cite>vtable</cite>](<a class="m-link-wrap" href="https://www.learncpp.com/cpp-tutorial/the-virtual-table/">https://www.learncpp.com/cpp-tutorial/the-virtual-table/</a>), find the method inside it and then call it). Most virtual calls also limit the compiler's ability to <cite>inline</cite> the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.</p>
+<p>Calling <cite>virtual</cite> methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the <a href="https://www.learncpp.com/cpp-tutorial/the-virtual-table/">vtable</a>, find the method inside it and then call it). Most virtual calls also limit the compiler's ability to <cite>inline</cite> the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.</p>
 <p>So, what next? Lets now assume we might want to buffer a bunch of messages before processing them, such that we want to store incoming messages of varying types in a container.</p>
 </section>
 <section id="adding-an-inbox">
