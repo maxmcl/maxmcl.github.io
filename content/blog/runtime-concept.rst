@@ -1,12 +1,12 @@
-The `runtime concept` idiom in C++
+The runtime concept idiom in C++
 ==================================
 :date: 2022-06-02
-:cover: {static}/static/1200.jpg
+:cover: {static}/static/5462.jpg
 :summary: Exploring the runtime concept idiom
 :tags: C++, software development
 :hide_summary: True
 
-Notes on the runtime concept idiom, aka [type erasure](https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure)
+Notes on the runtime concept idiom, aka `type erasure <https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Type_Erasure>`__
 
 .. contents::
 
@@ -15,10 +15,10 @@ Notes on the runtime concept idiom, aka [type erasure](https://en.wikibooks.org/
 `Polymorphism and runtime concepts`_
 ------------------------------------
 I stumbled upon this while watching
-[one of Sean Parent's amazing talks](https://www.youtube.com/watch?v=QGcVXgEVMJg)
+`one of Sean Parent's amazing talks <https://www.youtube.com/watch?v=QGcVXgEVMJg>`__
 and later realized there were lots of 
-[writeups](https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html),
-discussions and even [libraries](https://github.com/ldionne/dyno) on the subject.
+`writeups <https://gracicot.github.io/conceptmodel/2017/09/13/concept-model-part1.html>`__,
+discussions and even `libraries <https://github.com/ldionne/dyno>`__ on the subject.
 
 Essentially, **the goal is to provide a generic interface over heterogenous types**.
 The most common and popular way to achieve this in C++ is to provide an `interface`
@@ -169,7 +169,7 @@ which gives:
 
 So far, we seemed to have accomplished three things: there is less code, we kept pass by value and this code is also more performant since the templated function overloads are generated at compile time.
 
-Calling `virtual` methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the [`vtable`](https://www.learncpp.com/cpp-tutorial/the-virtual-table/), find the method inside it and then call it). Most virtual calls also limit the compiler's ability to `inline` the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.
+Calling `virtual` methods is more costly than calling regular functions because it has extra levels of indirection (read the pointer to the `vtable <https://www.learncpp.com/cpp-tutorial/the-virtual-table/>`__, find the method inside it and then call it). Most virtual calls also limit the compiler's ability to `inline` the function, i.e. just insert the operations from the function without involving a call, pushing and popping things on the stack, etc.
 
 So, what next? Lets now assume we might want to buffer a bunch of messages before processing them, such that we want to store incoming messages of varying types in a container.
 
@@ -380,6 +380,7 @@ the code will work for any type as long as they fulfill the contract:
 and we can see it in action:
 
 .. code:: cpp
+
   int main() {
     Consumer consumer;
     consumer.put(Message{"runtime"});
@@ -389,7 +390,9 @@ and we can see it in action:
     consumer.put(0);
     consumer();
   }
+
 and we get:
+
 ::
 
   Message: runtime
