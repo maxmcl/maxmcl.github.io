@@ -3,4 +3,4 @@
 	url = git://github.com/danielfrg/pelican-ipynb.git
 [submodule "m.css"]
 	path = m.css
-	url = git://github.com/mosra/m.css
+	url = git@bitbucket.org:maxmcl/m.css.git

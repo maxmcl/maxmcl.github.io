@@ -55,7 +55,7 @@ If we compile it and run it we get
 
 Now the next thing one might want to provide is the ability for the consumer to handle various mesage types.
 
-There are two natural solutions to this problem in C++: the first is `polymorphism` through inheritance and the second is `templating`.
+There are two natural solutions to this problem in C++: the first is `polymorphism` through inheritance and the second is `templating`, or `dynamic` and `static` dispatch.
 
 `Multiple types: polymorphism approach`_
 ----------------------------------------
@@ -76,11 +76,11 @@ and provide derived implementations like so:
   struct Message : public Printable {
     std::string value;
     explicit Message(std::string &&_value) : value(std::move(_value)){};
-    void print() const { std::cout << "Message: " << value << std::endl; }
+    virtual void print() override const { std::cout << "Message: " << value << std::endl; }
   };
 
   struct Dummy : public Printable {
-    void print() const { std::cout << "Dummy" << std::endl; }
+    virtual void print() override const { std::cout << "Dummy" << std::endl; }
   };
 
 Note however that this forces us to change our Consumer API:
@@ -113,20 +113,359 @@ Cool. I mentioned templates were another approach, lets see what that would look
 `Aside 1`_
 -----------
 
-Can we implement a pass-by-value version by getting making the base class not virtual? No, an actual base class object would be constructed from the subclasses and then it would be impossible to call the subclasses methods. It only works through `references` or `pointers` to the base class.
+Why is `virtual` needed at all? What would happen if we would just make a subclass and pass-by-value? Lets update our code:
+
+.. code:: cpp
+
+  struct Printable {
+    void print() { std::cout << "Printable" << std::endl; };
+  };
+
+  struct Message : public Printable {
+    std::string value;
+    explicit Message(std::string &&_value) : value(std::move(_value)){};
+    void print() const { std::cout << "Message: " << value << std::endl; }
+  };
+
+  struct Dummy : public Printable {
+    void print() const { std::cout << "Dummy" << std::endl; }
+  };
+
+  struct Consumer {
+    void process(Printable message) const { message.print(); }
+  };
+
+  // ...
+
+
+The output:
+
+::
+
+  Printable
+  Printable
+
+It doesn't work, but it makes sense, right? The compiler construct a `Printable` from any of the derived classes, and thus the type seen is `Printable` and then `Printable::print` is invoked. This is known as `object slicing`:
+
+.. code:: cpp
+
+  #include <iostream>
+
+  struct A {
+    int a{12};
+    friend std::ostream &operator<<(std::ostream &o, const A &self) {
+      return o << "A [a: " << self.a << "]";
+    }
+  };
+
+  struct B : public A {
+    int b{13};
+    friend std::ostream &operator<<(std::ostream &o, const B &self) {
+      return o << "B [a: " << self.a << ", b: " << self.b << "]";
+    }
+  };
+
+  int main() {
+    B b;
+    A &a = b;
+    std::cout << "sizeof(a) = " << sizeof(a) << ", sizeof(b) = " << sizeof(b)
+              << '\n';
+    std::cout << b << '\n' << a << '\n';
+  }
+
+::
+
+  sizeof(a) = 4, sizeof(b) = 8
+  B [a: 12, b: 13]
+  A [a: 12]
+
+The information from `b` is just gone. So what is it about that combination of `virtual` and passing a `pointer/reference` (indirection) that causes our first iteration to work?
 
 `Aside 2`_
 -----------
 
-So why does passing a reference (or pointer) to the base class work? It's because of a mechanism known as `dynamic binding`, which allows any derived type to be used through a ref or pointer to the base class. This implies that the actual type passed to the method is not known at compile time, for example `process` expects a `Printable&` at compile time but receives a `Message` or a `Dummy` at runtime.
+First, can we take the previous example a bit further? Changing the `main`'s last line to:
 
-However, there must be a type defined at compile time such that the compiler can do it's business. This is where the base class comes in and ensures a standardized API for all runtime objects it might receive.
+.. code:: cpp
 
-`dynamic_cast` is an interesting method that allows a base class object to be casted into a derived type by performing a runtime check, i.e. if the actual object which pretends to be a `BaseClass&` is the type asked by the user. Furthermore, we could avoid safety checks completely by using a `static_cast` to force it into a derived type, but this could obviously cause a variety of errors.
+  std::cout << b << '\n' << static_cast<B &>(a) << '\n';
+
+We can now observe:
+
+::
+
+  sizeof(a) = 4, sizeof(b) = 8
+  B [a: 12, b: 13]
+  B [a: 12, b: 13]
+
+Taking it even further:
+
+.. code:: cpp
+
+   // ...as before
+
+  struct C : public A {
+    int c{14};
+    friend std::ostream &operator<<(std::ostream &o, const C &self) {
+      return o << "C [a: " << self.a << ", c: " << self.c << "]";
+    }
+  };
+
+  template <typename T> void witchcraft(A &a) {
+    std::cout << static_cast<T &>(a) << '\n';
+  }
+
+  int main() {
+    B b;
+    witchcraft<B>(b);
+    C c;
+    witchcraft<C>(c);
+  }
+
+::
+
+  B [a: 12, b: 13]
+  C [a: 12, c: 14]
+
+We've just unlocked most of the puzzle: through the use of `indirection`, we were able to store various types in their base class, allowing "polymorphic" behavior of the object `a` through proper casting. This is also fine from the point of view of the compiler because, as far as it knows, there aren't multiple types, there is only a (sized) pointer to the base class. Note that this `A &a = B{}` only works because a base class can always be constructed from a derived class.
+
+In other words, when we just take a reference/pointer, the information we really want to access is still there, it's just hidden from us. The problem though is that we had to make careful use of casts in a situation where we *knew* which type was *really* stored in `a`. What we really want is for this to happen, no matter the derived class stored in our `Base&/*`.
+
+`Aside 3`_
+----------
+
+This is precisely where `virtual` comes in. Adding it in our new example:
+
+.. code:: cpp
+
+  #include <iostream>
+
+  struct A {
+    int a{12};
+    virtual void print(std::ostream &o) const { o << "A [a: " << a << "]"; }
+    friend std::ostream &operator<<(std::ostream &o, const A &self) {
+      self.print(o);
+      return o;
+    }
+  };
+
+  struct B : public A {
+    int b{13};
+    virtual void print(std::ostream &o) const override {
+      o << "B [a: " << a << ", b: " << b << "]";
+    }
+  };
+
+  struct C : public A {
+    int c{14};
+    virtual void print(std::ostream &o) const override {
+      o << "C [a: " << a << ", c: " << c << "]";
+    }
+  };
+
+NOTE: `friend` methods cannot be `virtual`, only member methods can, hence why we have to reorganize our code a bit. First we can observe that:
+
+.. code:: cpp
+
+  // ...
+  int main() {
+    A a;
+    B b;
+    C c;
+    std::cout << "sizeof(a) = " << sizeof(a) << ", sizeof(b) = " << sizeof(b)
+              << ", sizeof(c) = " << sizeof(c) << '\n';
+  }
+
+yields
+
+::
+
+  sizeof(a) = 16, sizeof(b) = 16, sizeof(c) = 16
+
+Gone are the days where `a` had size 4 and `b` (and `c`) had size 8. We used witchcraft and were rewarded as such. Lets try to ask our friend `gdb` what the hell happened.
+
+:: 
+
+  (gdb) p a
+  $4 = {_vptr.A = 0x555555557d38 <vtable for A+16>, a = 12}
+
+and we can see that in fact, `a` didn't just eat too much ice cream. There's some `vptr` in there. Still, why is `a` so *fat*
+
+::
+
+  (gdb) x/16b &a
+  0x7fffffffdd60:	0x38	0x7d	0x55	0x55	0x55	0x55	0x00	0x00
+  0x7fffffffdd68:	0x0c	0x00	0x00	0x00	0xff	0x7f	0x00	0x00
+
+Ok, we can first see the address of the `vptr` (in big or little Endian (i can never remember) so you have to read it backwards) which occupies 8 bytes (on 64 bits platforms). And on this fascinating aside we've also discovered `padding`: because the largest data member has an alignment of `8`, the struct will be 8 bytes aligned and thus 4 extra bytes of padding are added after `12`, which is `0x0000000c`. Ok, we are now a bit more confident in the sorcery. This theory nicely correlates with our observations for `b` (or `c`):
+
+::
+
+  (gdb) x/16b &b
+  0x7fffffffdd70:	0x20	0x7d	0x55	0x55	0x55	0x55	0x00	0x00
+  0x7fffffffdd78:	0x0c	0x00	0x00	0x00	0x0d	0x00	0x00	0x00
+
+we still see a `vptr`, `A::a` and `B::b` (`0x0000000d`). Great. So finally, can we talk about this `vptr` non sense? If we print all addresses for each value, we can observe they're *all different*:
+
+::
+
+  (gdb) x/x &a
+  0x7fffffffdd60:	0x55557d38
+  (gdb) x/x &b
+  0x7fffffffdd70:	0x55557d20
+  (gdb) x/x &c
+  0x7fffffffdd80:	0x55557d08
+
+So we've discovered the pointer to the `vtable` which gets automatically generated by the compiler when a class uses `virtual` anywhere in its definition. Since each `virtual` type has its own `vptr` to its own `vtable`, at run time, no matter the `Base&/*` received, the code knows it can look up the memory location 0 of the pointed-to object to find another pointer to its `vtable` and follow it to an array of methods it can invoke for this type specifically. Note that only `virtual` functions would be in that table, as all other member functions take in a known-at-compile-time type and are stored in the `text` section of the binary. I guess there are 2(?) solutions to any problems: indirection and caching. This sounds like it might be a thing already.
+
+So to drive the point home, can we invoke this `vtable` ourselves? First, lets go back to our previous example and see if our problems are really solved:
+
+.. code:: cpp
+
+  // ...
+  int main() {
+    {
+      B b;
+      A &a = b;
+      std::cout << a << '\n';
+    }
+    {
+      C c;
+      A &a = c;
+      std::cout << a << '\n';
+    }
+  }
+
+yields
+
+::
+
+  B [a: 12, b: 13]
+  C [a: 12, c: 14]
+
+Ok, it works. Great. So now really *REALLY* driving the point home: can we manually call the `vtable`, since we know what it is and where it is. The answer is yes, but this is UB in many different ways. Keeping `A` as before but slightly modifying `B` and introducing our very own `VTable`:
+
+.. code:: cpp
+
+  struct B : public A {
+    int b{13};
+    virtual void print(std::ostream &o) const override {
+      o << "B [a: " << a << ", b: " << b << "]";
+    }
+  };
+
+  struct VTable {
+    using TestFn = void(const void *);
+    using PrintFn = void(const void *, std::ostream &);
+    TestFn *test;
+    PrintFn *print;
+  };
+
+
+I think there are many ways to get this to work, but for me this is what made the most sense as i think its likely the compiler generates something like that -- or an array of pointers, but what's the difference really? Notice that the actual type the function takes *doesn't matter*. It's neither `const A*` of `const B*` (although it could and would be better to have some kind of type safety when invoking the `VTable` functions), the reason being that at runtime the passed-in pointer is (I assume) cast back into the type that is holding the `vptr` pointing to this `VTable`. Note that we would need different `VTable` implementations if `B` defined `virtual` functions that are not defined in `A`. Lets first test with `B`:
+
+.. code:: cpp
+
+  // ...
+  int main() {
+    B b;
+    A &a = b;
+
+    auto &vtable = **reinterpret_cast<VTable **>(&a);
+    vtable.test(&a);
+    vtable.print(&a, std::cout);
+    std::cout << '\n';
+  }
+
+
+Lets break down what's happening here:
+1. we hid `b` under `&a`
+2. we know that at offset 0 of `b`, there is a pointer to B's vtable
+3. by casting the stack variable `a` as a pointer-to-a-pointer-to-a-vtable, we can dereference it twice to treat offset 0 as a pointer and dereference that pointer
+4. this gives us a reference to `B`'s vtable through our helper `VTable` struct
+5. finally, we can invoke this on `a`, which is really just pointing to a `B`
+
+and we get the output:
+
+::
+
+  test
+  B [a: 12, b: 13]
+
+
+Incredible. We can also validate some of our assumptions by testing a few extra behaviors:
+
+.. code:: cpp
+
+  int main() {
+    A a;
+    auto &vtable = **reinterpret_cast<VTable **>(&a);
+    B b;
+    vtable.test(&b);
+    vtable.print(&b, std::cout);
+    std::cout << '\n';
+  }
+
+which yields
+
+::
+  
+  test
+  A [a: 12]
+
+The point I'm making here is that despite calling methods from `a`'s vtable on `b`, we got the behavior as if we passed `a`. Of course, that is only the case because `B` derives from `A`. Bringing back our friend `C` from the abyss, we can go wilder
+
+.. code:: cpp
+
+  int main() {
+    C c;
+    auto &vtable = **reinterpret_cast<VTable **>(&c);
+    B b;
+    vtable.test(&b);
+    vtable.print(&b, std::cout);
+    std::cout << '\n';
+  }
+    
+Here we are doing truly evil things and using `C`'s vtable on `B`. What will happen (running with ASAN and UBSAN on, debug build)?
+
+::
+
+  test
+  slicing.cpp:23:38: runtime error: member access within address 0x7ffef4ec1650 which does not point to an object of type 'C'
+  0x7ffef4ec1650: note: object is of type 'B'
+   37 7f 00 00  48 4c da dc f1 55 00 00  0c 00 00 00 0d 00 00 00  40 69 42 16 37 7f 00 00  33 cd 2a 16
+                ^~~~~~~~~~~~~~~~~~~~~~~
+                vptr for 'B'
+  C [a: 12, c: 13]
+
+  =================================================================
+  ==383821==ERROR: LeakSanitizer: detected memory leaks
+
+
+Fascinating. This marvellous UB sauce is kind of working? You can see it invoking `C`'s `print` function but the value for the data member is wrong. That said, `B` and `C` have the same memory layout, which means it just took `B::b` and shoved it in there. Here's another interesting one:
+
+.. code:: cpp
+
+  int main() {
+    VTable *vtable_ptr;
+    {
+      A a;
+      vtable_ptr = *reinterpret_cast<VTable **>(&a);
+    }
+    B b;
+    vtable_ptr->test(&b);
+    vtable_ptr->print(&b, std::cout);
+    std::cout << '\n';
+  }
+
+Again, we know that the instances of classes with `virtual` functions only store pointers to vtables, but this "proves" it: our `VTable*` outlives `a` and this code works and prints the correct output we had before.
+
+
+That was a lot of asides.
 
 `Multiple types: templating approach`_
 --------------------------------------
-Going back to the code we previously had, we can make the following change to support any *conforming* type (and we could use C++20 concepts too!):
+Going back to the code we had years ago, we can make the following change to support any *conforming* type (and we could use C++20 concepts too!):
 
 .. code:: cpp
 
