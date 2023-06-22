@@ -66,26 +66,26 @@
 <aside class="contents" id="contents">
 <h3>Contents</h3>
 <ul>
-<li><a href="#memory-refresher" id="id1">Memory refresher</a></li>
-<li><a href="#item-21" id="id2">Item 21</a></li>
-<li><a href="#item-22" id="id3">Item 22</a></li>
-<li><a href="#item-23" id="id4">Item 23</a></li>
-<li><a href="#item-24" id="id5">Item 24</a></li>
-<li><a href="#item-25" id="id6">Item 25</a></li>
-<li><a href="#item-26" id="id7">Item 26</a></li>
-<li><a href="#item-27" id="id8">Item 27</a></li>
-<li><a href="#item-28" id="id9">Item 28</a></li>
-<li><a href="#item-29" id="id10">Item 29</a></li>
-<li><a href="#item-30" id="id11">Item 30</a></li>
-<li><a href="#item-31" id="id12">Item 31</a></li>
-<li><a href="#item-32" id="id13">Item 32</a></li>
-<li><a href="#item-33" id="id14">Item 33</a></li>
-<li><a href="#item-34" id="id15">Item 34</a></li>
-<li><a href="#item-35-36-37-and-38" id="id16">Item 35, 36, 37 and 38</a></li>
-<li><a href="#item-39" id="id17">Item 39</a></li>
-<li><a href="#item-40" id="id18">Item 40</a></li>
-<li><a href="#item-41" id="id19">Item 41</a></li>
-<li><a href="#item-42" id="id20">Item 42</a></li>
+<li><a href="#memory-refresher" id="toc-entry-1">Memory refresher</a></li>
+<li><a href="#item-21" id="toc-entry-2">Item 21</a></li>
+<li><a href="#item-22" id="toc-entry-3">Item 22</a></li>
+<li><a href="#item-23" id="toc-entry-4">Item 23</a></li>
+<li><a href="#item-24" id="toc-entry-5">Item 24</a></li>
+<li><a href="#item-25" id="toc-entry-6">Item 25</a></li>
+<li><a href="#item-26" id="toc-entry-7">Item 26</a></li>
+<li><a href="#item-27" id="toc-entry-8">Item 27</a></li>
+<li><a href="#item-28" id="toc-entry-9">Item 28</a></li>
+<li><a href="#item-29" id="toc-entry-10">Item 29</a></li>
+<li><a href="#item-30" id="toc-entry-11">Item 30</a></li>
+<li><a href="#item-31" id="toc-entry-12">Item 31</a></li>
+<li><a href="#item-32" id="toc-entry-13">Item 32</a></li>
+<li><a href="#item-33" id="toc-entry-14">Item 33</a></li>
+<li><a href="#item-34" id="toc-entry-15">Item 34</a></li>
+<li><a href="#item-35-36-37-and-38" id="toc-entry-16">Item 35, 36, 37 and 38</a></li>
+<li><a href="#item-39" id="toc-entry-17">Item 39</a></li>
+<li><a href="#item-40" id="toc-entry-18">Item 40</a></li>
+<li><a href="#item-41" id="toc-entry-19">Item 41</a></li>
+<li><a href="#item-42" id="toc-entry-20">Item 42</a></li>
 </ul>
 </aside>
 <p></p>
@@ -100,7 +100,7 @@
 <section id="item-21">
 <h2><a href="#item-21">Item 21</a></h2>
 <p>Using <cite>make_shared/unique&lt;T&gt;</cite> is preferred because in</p>
-<pre class="m-code"><span class="n">some_func</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">SomeType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span> <span class="n">SomeType</span><span class="p">),</span> <span class="n">another_func</span><span class="p">());</span></pre>
+<pre class="m-code"><span class="n">some_func</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">SomeType</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SomeType</span><span class="p">),</span><span class="w"> </span><span class="n">another_func</span><span class="p">());</span></pre>
 <p>the compiler is not required to generate code in the &quot;left-to-right&quot; order, i.e. it can do:</p>
 <ol>
 <li><cite>new SomeType</cite></li>
@@ -128,8 +128,8 @@ destroying an object with an incomplete type (from the <cite>unique_ptr</cite>'s
 <section id="item-23">
 <h2><a href="#item-23">Item 23</a></h2>
 <p>Reminder: parameters are always lvalues</p>
-<pre class="m-code"><span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="n">SomeT</span> <span class="n">t</span><span class="o">&amp;&amp;</span><span class="p">);</span>
-          <span class="c1">// ^--- lvalue !</span></pre>
+<pre class="m-code"><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">SomeT</span><span class="w"> </span><span class="n">t</span><span class="o">&amp;&amp;</span><span class="p">);</span>
+<span class="w">          </span><span class="c1">// ^--- lvalue !</span></pre>
 <ul>
 <li><cite>std::move</cite> doesn't move</li>
 <li><cite>std::forward</cite> doesn't forward</li>
@@ -146,11 +146,11 @@ with an rvalue</li>
 </li>
 </ul>
 <p>Sample implementation:</p>
-<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
+<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="k">decltype</span><span class="p">(</span><span class="k">auto</span><span class="p">)</span>
-<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span> <span class="n">param</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">using</span> <span class="n">ReturnType</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;&amp;</span><span class="p">;</span>
-    <span class="k">return</span> <span class="k">static_cast</span><span class="o">&lt;</span><span class="n">ReturnType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">param</span><span class="p">);</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">ReturnType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;&amp;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">ReturnType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">param</span><span class="p">);</span>
 <span class="p">}</span></pre>
 <ul>
 <li><cite>remove_reference_t&lt;T&gt;</cite> is equivalent to <cite>remove_reference&lt;T&gt;::type</cite> and
@@ -162,18 +162,18 @@ the compiler that it's elligible to be moved from</li>
 </ul>
 <p><strong>WARNING</strong>: can't move from a <cite>const</cite> object (because it usually would modify it)!
 This will silently copy! Those sneaky bugs can be prevented:</p>
-<pre class="m-code"><span class="k">struct</span> <span class="nc">C</span> <span class="p">{</span>
-  <span class="p">...</span>
-  <span class="n">C</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span> <span class="n">C</span> <span class="o">&amp;&amp;</span><span class="n">c</span><span class="p">)</span> <span class="o">=</span> <span class="k">delete</span><span class="p">;</span>
-  <span class="n">C</span><span class="p">(</span><span class="k">const</span> <span class="n">C</span> <span class="o">&amp;&amp;</span><span class="n">c</span><span class="p">)</span> <span class="o">=</span> <span class="k">delete</span><span class="p">;</span>
+<pre class="m-code"><span class="k">struct</span><span class="w"> </span><span class="nc">C</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="n">C</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">  </span><span class="n">C</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
 <span class="p">}</span></pre>
 </section>
 <section id="item-24">
 <h2><a href="#item-24">Item 24</a></h2>
-<pre class="m-code"><span class="k">auto</span><span class="o">&amp;&amp;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">func</span><span class="p">();</span>
+<pre class="m-code"><span class="k">auto</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">func</span><span class="p">();</span>
 
-<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
-<span class="kt">void</span> <span class="n">some_func</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">);</span></pre>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">some_func</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">);</span></pre>
 <p>Those are both <em>universal references</em>: either lvalue <strong>or</strong> rvalue ref (also
 called <em>forwarding references</em> because they should always have <cite>std::forward</cite>
 applied to them).</p>
@@ -185,20 +185,20 @@ rvalue =&gt; rvalue). This initialization happens at the call site.</li>
 - constness will prevent it: <cite>const T&amp;&amp;</cite> is not a universal ref
 - having a templated method doesn't guarantee it, e.g.:</li>
 </ul>
-<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
-<span class="k">class</span> <span class="nc">V</span> <span class="p">{</span>
-  <span class="kt">void</span> <span class="nf">push_back</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">);</span>
-  <span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="p">...</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">;</span>
-  <span class="kt">void</span> <span class="nf">emplace_back</span><span class="p">(</span><span class="n">Args</span><span class="p">...</span> <span class="n">args</span><span class="p">);</span>
+<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">V</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">push_back</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="p">...</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">emplace_back</span><span class="p">(</span><span class="n">Args</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
 <span class="p">}</span>
 
-  <span class="err">`</span><span class="n">push_back</span><span class="err">`&#39;</span><span class="n">s</span> <span class="n">signature</span> <span class="n">depends</span> <span class="n">on</span> <span class="err">`</span><span class="n">V</span><span class="err">`</span> <span class="n">being</span> <span class="n">instantiated</span><span class="p">,</span> <span class="n">so</span> <span class="n">its</span> <span class="n">parameters</span><span class="err">&#39;</span>
-  <span class="n">type</span> <span class="n">will</span> <span class="n">be</span> <span class="n">known</span><span class="p">,</span> <span class="n">e</span><span class="p">.</span><span class="n">g</span><span class="p">.</span></pre>
+<span class="w">  </span><span class="err">`</span><span class="n">push_back</span><span class="err">`&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">signature</span><span class="w"> </span><span class="n">depends</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="err">`</span><span class="n">V</span><span class="err">`</span><span class="w"> </span><span class="n">being</span><span class="w"> </span><span class="n">instantiated</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">its</span><span class="w"> </span><span class="n">parameters</span><span class="err">&#39;</span>
+<span class="w">  </span><span class="n">type</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">known</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">g</span><span class="p">.</span></pre>
 <pre class="m-code"><span class="n">V</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">().</span><span class="n">push_back</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 
-  <span class="err">`</span><span class="n">push_back</span><span class="err">`&#39;</span><span class="n">s</span> <span class="n">signature</span> <span class="n">would</span> <span class="n">be</span> <span class="err">`</span><span class="kt">int</span><span class="o">&amp;&amp;</span><span class="err">`</span> <span class="o">=&gt;</span> <span class="n">no</span> <span class="n">type</span> <span class="n">deduction</span><span class="p">.</span> <span class="n">However</span><span class="p">,</span>
-  <span class="err">`</span><span class="n">emplace_back</span><span class="err">`</span> <span class="n">has</span> <span class="n">a</span> <span class="n">universal</span> <span class="n">reference</span><span class="p">,</span> <span class="n">because</span> <span class="n">the</span> <span class="n">param</span> <span class="n">type</span> <span class="n">is</span> <span class="n">not</span> <span class="n">bound</span>
-  <span class="n">to</span> <span class="n">the</span> <span class="n">object</span></pre>
+<span class="w">  </span><span class="err">`</span><span class="n">push_back</span><span class="err">`&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">signature</span><span class="w"> </span><span class="n">would</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="err">`</span><span class="kt">int</span><span class="o">&amp;&amp;</span><span class="err">`</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">no</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">deduction</span><span class="p">.</span><span class="w"> </span><span class="n">However</span><span class="p">,</span>
+<span class="w">  </span><span class="err">`</span><span class="n">emplace_back</span><span class="err">`</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">universal</span><span class="w"> </span><span class="n">reference</span><span class="p">,</span><span class="w"> </span><span class="n">because</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">param</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">not</span><span class="w"> </span><span class="n">bound</span>
+<span class="w">  </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">object</span></pre>
 <p>This is just an abstraction of how it works, in reality it relies on
 <cite>reference collapsing</cite>.</p>
 </section>
@@ -229,54 +229,54 @@ functions (ctors, dtors, assignment ops) [ref item 17](TODO)</li>
 <h2><a href="#item-27">Item 27</a></h2>
 <p><strong>Problem:</strong> how to make a universal reference function parameter not be an exact match for
 any signature:</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;int&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">f</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;T&amp;&amp;&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">}</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;T&amp;&amp;&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
-<span class="kt">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span> <span class="c1">// outputs &quot;T&amp;&amp;&quot; -- expected long to be converted to int, but no</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;T&amp;&amp;&quot; -- expected long to be converted to int, but no</span>
 <span class="p">}</span></pre>
 <ol>
 <li>Make separate <cite>impl</cite> functions that provide extra parameters (tags) that are
 not universal references (<strong>tag dispatch</strong>).</li>
 </ol>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span> <span class="nf">f_impl</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="n">true_type</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;int&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f_impl</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">true_type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">f_impl</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="n">false_type</span><span class="p">)</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;T&amp;&amp;&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f_impl</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">false_type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;T&amp;&amp;&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="kt">void</span> <span class="n">f</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;f delegates to &quot;</span><span class="p">;</span>
-  <span class="n">f_impl</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="n">is_integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">());</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;f delegates to &quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">f_impl</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">());</span>
 <span class="p">}</span>
 
-<span class="kt">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span> <span class="c1">// outputs &quot;f delegates to int&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span> <span class="c1">// outputs &quot;f delegates to T&amp;&amp;&quot;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;f delegates to int&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;f delegates to T&amp;&amp;&quot;</span>
 <span class="p">}</span></pre>
 <p>2. In other cases, <cite>std::enable_if</cite> can be used to <cite>disable</cite> template instances,
 i.e. the compiler would behave like they are not there.</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;int&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="p">,</span> <span class="k">typename</span> <span class="o">=</span> <span class="k">typename</span> <span class="nc">std</span><span class="o">::</span><span class="n">enable_if_t</span><span class="o">&lt;</span>
-                          <span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">is_integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="o">&gt;&gt;</span>
-<span class="kt">void</span> <span class="n">f</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="p">)</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;T&amp;&amp;&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">enable_if_t</span><span class="o">&lt;</span>
+<span class="w">                          </span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">is_integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="o">&gt;&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;T&amp;&amp;&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="kt">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span>    <span class="c1">// outputs &quot;int&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>   <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span> <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="kt">size_t</span> <span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-  <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="c1">// outputs &quot;int&quot; -- make sure this isnt interpreted as size_t&amp;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span><span class="w">    </span><span class="c1">// outputs &quot;int&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span><span class="w">   </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;int&quot; -- make sure this isnt interpreted as size_t&amp;</span>
 <span class="p">}</span></pre>
 <ol start="3">
 <li>Fortunately this is made easier by C++ 20 <cite>concepts</cite>:</li>
@@ -285,37 +285,37 @@ i.e. the compiler would behave like they are not there.</p>
 .. code:: bash</p>
 <blockquote>
 clang++-13 -std=c++20 -stdlib=libc++ file.cpp</blockquote>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;concepts&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;concepts&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">integral</span> <span class="k">auto</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;int&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">integral</span><span class="w"> </span><span class="k">auto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="k">auto</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;T&amp;&amp;&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="k">auto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;T&amp;&amp;&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
-<span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span>    <span class="c1">// outputs &quot;int&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>   <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span> <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="kt">size_t</span> <span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-  <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="c1">// outputs &quot;int&quot;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span><span class="w">    </span><span class="c1">// outputs &quot;int&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span><span class="w">   </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;int&quot;</span>
 <span class="p">}</span></pre>
 <p>or the slightly more verbose and confusing</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;concepts&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;concepts&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;int&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 
-<span class="k">template</span> <span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
-<span class="k">requires</span> <span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">)</span> <span class="kt">void</span> <span class="n">f</span><span class="p">(</span><span class="n">T</span> <span class="o">&amp;&amp;</span><span class="p">)</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;T&amp;&amp;&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">integral</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_reference_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;T&amp;&amp;&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="kt">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span>    <span class="c1">// outputs &quot;int&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>   <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span> <span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
-  <span class="kt">size_t</span> <span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-  <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="c1">// outputs &quot;int&quot;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1l</span><span class="p">);</span><span class="w">    </span><span class="c1">// outputs &quot;int&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span><span class="w">   </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;T&amp;&amp;&quot;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">  </span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// outputs &quot;int&quot;</span>
 <span class="p">}</span></pre>
 </section>
 <section id="item-28">
@@ -328,13 +328,13 @@ might produce some and will resolve them with <strong>reference collapsing</stro
 rvalues), the result is an rvalue.</li>
 </ul>
 </blockquote>
-<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
-<span class="kt">void</span> <span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span> <span class="n">t</span><span class="p">);</span>
+<pre class="m-code"><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
 
-<span class="kt">int</span> <span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="c1">// (int)&amp;&amp; -&gt; int&amp;</span>
-<span class="n">f</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">);</span> <span class="c1">// (int&amp;)&amp;&amp; -&gt; int&amp;</span>
-<span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="c1">// (int&amp;&amp;)&amp;&amp; -&gt; int&amp;&amp;</span></pre>
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// (int)&amp;&amp; -&gt; int&amp;</span>
+<span class="n">f</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="c1">// (int&amp;)&amp;&amp; -&gt; int&amp;</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// (int&amp;&amp;)&amp;&amp; -&gt; int&amp;&amp;</span></pre>
 </section>
 <section id="item-29">
 <h2><a href="#item-29">Item 29</a></h2>
@@ -387,16 +387,16 @@ give the false impression of lambdas being insulated from changes in those stati
 <p>C++ 14 has a new capture mechanism: <cite>init captures</cite>. It can do everything the
 other capture modes do and more (namely <cite>move captures</cite>). You can define the name
 of the capture and initialize it to some expression, e.g.</p>
-<pre class="m-code"><span class="k">auto</span> <span class="n">it</span> <span class="o">=</span> <span class="p">[</span><span class="n">something</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">SomeClass</span><span class="o">&gt;</span><span class="p">(</span><span class="n">some_arg</span><span class="p">)](){</span>
-  <span class="c1">// do stuff</span>
+<pre class="m-code"><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">something</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">SomeClass</span><span class="o">&gt;</span><span class="p">(</span><span class="n">some_arg</span><span class="p">)](){</span>
+<span class="w">  </span><span class="c1">// do stuff</span>
 <span class="p">}</span></pre>
 </section>
 <section id="item-33">
 <h2><a href="#item-33">Item 33</a></h2>
 <p>To perfect forward <cite>auto</cite> type arguments (e.g. in a <cite>auto</cite>'d lambda), use</p>
-<pre class="m-code"><span class="k">auto</span> <span class="n">mylamb</span> <span class="o">=</span> <span class="p">[](</span><span class="k">auto</span><span class="o">&amp;&amp;</span><span class="p">...</span> <span class="n">params</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// 1</span>
+<pre class="m-code"><span class="k">auto</span><span class="w"> </span><span class="n">mylamb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// 1</span>
 
-  <span class="k">return</span> <span class="nf">do_work</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span><span class="n">params</span><span class="p">)...);</span>  <span class="c1">// 2</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">do_work</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span><span class="n">params</span><span class="p">)...);</span><span class="w">  </span><span class="c1">// 2</span>
 <span class="p">};</span></pre>
 <ol>
 <li>universal ref'd <cite>auto</cite> type to allow perfect forwarding later</li>
@@ -440,53 +440,53 @@ they need to access the state.</p>
 <section id="item-39">
 <h2><a href="#item-39">Item 39</a></h2>
 <p><cite>std::promise&lt;void&gt;</cite> can be used as a one-shot channel:</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;future&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;thread&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;future&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
 
-<span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">promise</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span> <span class="n">barrier</span><span class="p">;</span>
-  <span class="k">auto</span> <span class="n">future</span> <span class="o">=</span> <span class="n">barrier</span><span class="p">.</span><span class="n">get_future</span><span class="p">();</span>
-  <span class="n">std</span><span class="o">::</span><span class="kr">thread</span> <span class="n">t</span><span class="p">([</span><span class="n">barrier</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">barrier</span><span class="p">)]()</span> <span class="k">mutable</span> <span class="p">{</span>
-    <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="o">::</span><span class="n">chrono_literals</span><span class="p">;</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">1</span><span class="n">s</span><span class="p">);</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Setting barrier</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-    <span class="n">barrier</span><span class="p">.</span><span class="n">set_value</span><span class="p">();</span>
-  <span class="p">});</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-  <span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Done&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-  <span class="n">t</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">promise</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">barrier</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">barrier</span><span class="p">.</span><span class="n">get_future</span><span class="p">();</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">t</span><span class="p">([</span><span class="n">barrier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">barrier</span><span class="p">)]()</span><span class="w"> </span><span class="k">mutable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono_literals</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">1</span><span class="n">s</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Setting barrier</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">barrier</span><span class="p">.</span><span class="n">set_value</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Done&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">  </span><span class="n">t</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
 <span class="p">}</span></pre>
 <p>Outputs:</p>
 <pre>Waiting for thread
 Setting barrier
 Done</pre>
 <p>as soon as the barrier is set, the program terminates. <cite>std::promise</cite> provides a layer of abstraction on top of <cite>condvar</cite> and <cite>mutex</cite>. Using a <cite>shared_future</cite> instead, we can easily implement a <cite>notify all</cite> kind of logic:</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;future&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;thread&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;future&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
 
-<span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">promise</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span> <span class="n">barrier</span><span class="p">;</span>
-  <span class="k">auto</span> <span class="n">future</span> <span class="o">=</span> <span class="n">barrier</span><span class="p">.</span><span class="n">get_future</span><span class="p">().</span><span class="n">share</span><span class="p">();</span>
-  <span class="n">std</span><span class="o">::</span><span class="kr">thread</span> <span class="n">t</span><span class="p">([</span><span class="n">barrier</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">barrier</span><span class="p">)]()</span> <span class="k">mutable</span> <span class="p">{</span>
-    <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="o">::</span><span class="n">chrono_literals</span><span class="p">;</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">1</span><span class="n">s</span><span class="p">);</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Setting barrier</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-    <span class="n">barrier</span><span class="p">.</span><span class="n">set_value</span><span class="p">();</span>
-  <span class="p">});</span>
-  <span class="n">std</span><span class="o">::</span><span class="kr">thread</span> <span class="n">also_waits</span><span class="p">([</span><span class="o">&amp;</span><span class="n">future</span><span class="p">]()</span> <span class="p">{</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-    <span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Done</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-  <span class="p">});</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-  <span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;Done</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
-  <span class="n">also_waits</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
-  <span class="n">t</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">promise</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">barrier</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">barrier</span><span class="p">.</span><span class="n">get_future</span><span class="p">().</span><span class="n">share</span><span class="p">();</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">t</span><span class="p">([</span><span class="n">barrier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">barrier</span><span class="p">)]()</span><span class="w"> </span><span class="k">mutable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono_literals</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">1</span><span class="n">s</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Setting barrier</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">barrier</span><span class="p">.</span><span class="n">set_value</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="nf">also_waits</span><span class="p">([</span><span class="o">&amp;</span><span class="n">future</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Done</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Waiting for thread</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">future</span><span class="p">.</span><span class="n">wait</span><span class="p">();</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Done</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">also_waits</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">  </span><span class="n">t</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>which outputs:</p>
 <pre>Waiting for thread
@@ -514,12 +514,12 @@ must use the <cite>load</cite> and <cite>store</cite> functions.</p>
 <section id="item-41">
 <h2><a href="#item-41">Item 41</a></h2>
 <p>Use <cite>pass by value</cite> for parameters that are cheap to be moved or copied.</p>
-<pre class="m-code"><span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;&amp;</span> <span class="n">x</span><span class="p">);</span>
+<pre class="m-code"><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
 
-<span class="kt">void</span> <span class="nf">g</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">x</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
 
-<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span> <span class="nc">T</span><span class="o">&gt;</span>
-<span class="kt">void</span> <span class="n">h</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span> <span class="n">x</span><span class="p">);</span></pre>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">h</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">);</span></pre>
 <p>in the case of <cite>f</cite>, it can only receive an <cite>rvalue</cite>. In the case of <cite>g</cite>, a copy
 must be made no matter what is provided. If an <cite>rvalue</cite> is provided, the <cite>move</cite>
 constructor would be invoked.</p>
@@ -529,9 +529,9 @@ or assignment operator might be minimal, so <cite>f</cite> can be a good option 
 it's a pointer). For other cases, <cite>move</cite> construction/assignment can be as
 expensive as a copy operation (e.g. an <cite>std::array</cite>).</p>
 <p><cite>Pass by value</cite> suffers of the <cite>slicing problem</cite>, e.g.</p>
-<pre class="m-code"><span class="k">struct</span> <span class="nc">A</span> <span class="p">{};</span>
-<span class="k">struct</span> <span class="nc">B</span> <span class="o">:</span> <span class="n">A</span> <span class="p">{};</span>
-<span class="kt">void</span> <span class="nf">f</span><span class="p">(</span><span class="n">A</span><span class="p">);</span></pre>
+<pre class="m-code"><span class="k">struct</span><span class="w"> </span><span class="nc">A</span><span class="w"> </span><span class="p">{};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">A</span><span class="p">);</span></pre>
 <p>if an instance of <cite>B</cite> was passed to <cite>f</cite>, it would see an <cite>A</cite> object, thus &quot;slicing&quot;
 the properties and methods defined in <cite>B</cite>.</p>
 </section>

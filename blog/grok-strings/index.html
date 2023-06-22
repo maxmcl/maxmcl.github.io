@@ -67,9 +67,9 @@ are compiled with <cite>gcc 9.4.0</cite>, which is the default version on Ubuntu
 <aside class="contents" id="contents">
 <h3>Contents</h3>
 <ul>
-<li><a href="#a-detour-on-strings" id="id1">A detour on strings</a></li>
-<li><a href="#first-inspection-in-gdb" id="id2">First inspection in gdb</a></li>
-<li><a href="#examining-std-string" id="id3">Examining `std::string`</a></li>
+<li><a href="#a-detour-on-strings" id="toc-entry-1">A detour on strings</a></li>
+<li><a href="#first-inspection-in-gdb" id="toc-entry-2">First inspection in gdb</a></li>
+<li><a href="#examining-std-string" id="toc-entry-3">Examining `std::string`</a></li>
 </ul>
 </aside>
 <p></p>
@@ -86,75 +86,75 @@ allocated. It seems logical to assume <cite>string</cite> s would behave like <c
 that is they would allocate a contiguous chunk of memory on the heap and
 maintain a pointer to it and its length.</p>
 <p>This represents our mental model so far</p>
-<pre class="m-code"><span class="k">struct</span> <span class="nc">String</span> <span class="p">{</span>
-  <span class="kt">size_t</span> <span class="n">length</span><span class="p">;</span>
-  <span class="kt">char</span> <span class="o">*</span><span class="n">buffer</span><span class="p">;</span>
+<pre class="m-code"><span class="k">struct</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>and this could be a potential very simplified and not production ready implementation:</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;cstring&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="k">struct</span> <span class="nc">String</span> <span class="p">{</span>
-  <span class="kt">size_t</span> <span class="n">length</span><span class="p">;</span>
-  <span class="kt">char</span> <span class="o">*</span><span class="n">buffer</span><span class="p">;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">;</span>
 
-  <span class="n">String</span><span class="p">(</span><span class="kt">size_t</span> <span class="n">_length</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">value</span> <span class="o">=</span> <span class="k">nullptr</span><span class="p">)</span>
-      <span class="o">:</span> <span class="n">length</span><span class="p">(</span><span class="n">_length</span><span class="p">),</span> <span class="n">buffer</span><span class="p">(</span><span class="k">new</span> <span class="kt">char</span><span class="p">[</span><span class="n">length</span><span class="p">])</span> <span class="p">{</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="p">{</span>
-      <span class="c1">// The user is responsible to make sure value&#39;s size is &lt;= length</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">length</span><span class="p">);</span>
-    <span class="p">}</span>
-  <span class="p">};</span>
-  <span class="o">~</span><span class="n">String</span><span class="p">()</span> <span class="p">{</span> <span class="k">delete</span><span class="p">[]</span> <span class="n">buffer</span><span class="p">;</span> <span class="p">};</span>
-  <span class="n">String</span><span class="p">(</span><span class="k">const</span> <span class="n">String</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="o">:</span> <span class="n">length</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">),</span> <span class="n">buffer</span><span class="p">(</span><span class="k">new</span> <span class="kt">char</span><span class="p">[</span><span class="n">length</span><span class="p">])</span> <span class="p">{</span>
-    <span class="o">*</span><span class="n">buffer</span> <span class="o">=</span> <span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">;</span>
-  <span class="p">};</span>
-  <span class="n">String</span> <span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span> <span class="n">String</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">length</span> <span class="o">=</span> <span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
-    <span class="o">*</span><span class="n">buffer</span> <span class="o">=</span> <span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">;</span>
-    <span class="k">return</span> <span class="o">*</span><span class="k">this</span><span class="p">;</span>
-  <span class="p">}</span>
-  <span class="c1">// We take ownership of other, but we had nothing to free yet</span>
-  <span class="n">String</span><span class="p">(</span><span class="n">String</span> <span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span> <span class="o">:</span> <span class="n">length</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">),</span> <span class="n">buffer</span><span class="p">(</span><span class="k">nullptr</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">);</span>
-  <span class="p">}</span>
-  <span class="c1">// We take ownership of other, but we want it to free our memory</span>
-  <span class="n">String</span> <span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">String</span> <span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">length</span> <span class="o">=</span> <span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">);</span>
-    <span class="k">return</span> <span class="o">*</span><span class="k">this</span><span class="p">;</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="n">String</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">_length</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span>
+<span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">_length</span><span class="p">),</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">char</span><span class="p">[</span><span class="n">length</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// The user is responsible to make sure value&#39;s size is &lt;= length</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="o">~</span><span class="n">String</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">buffer</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="n">String</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">),</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">char</span><span class="p">[</span><span class="n">length</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">*</span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// We take ownership of other, but we had nothing to free yet</span>
+<span class="w">  </span><span class="n">String</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">),</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// We take ownership of other, but we want it to free our memory</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">buffer</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
 
-  <span class="k">friend</span> <span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span> <span class="o">&amp;</span><span class="n">o</span><span class="p">,</span> <span class="k">const</span> <span class="n">String</span> <span class="o">&amp;</span><span class="n">value</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">o</span> <span class="o">&lt;&lt;</span> <span class="s">&quot;String: &quot;</span><span class="p">;</span>
-    <span class="n">o</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">value</span><span class="p">.</span><span class="n">buffer</span><span class="p">,</span> <span class="n">value</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
-    <span class="k">return</span> <span class="n">o</span><span class="p">;</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="k">friend</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">o</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;String: &quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">value</span><span class="p">.</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">o</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
 
-  <span class="kt">void</span> <span class="n">emplace</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">value</span><span class="p">)</span> <span class="p">{</span> <span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">length</span><span class="p">);</span> <span class="p">}</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">emplace</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="p">};</span></pre>
 <p>Designing a remotely good string implementation was not the point of this experiment,
 so lets just confirm this works by adding a simple program that tests all the
 functionalities:</p>
-<pre class="m-code"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="n">String</span> <span class="n">s</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s">&quot;abcde&quot;</span><span class="p">);</span> <span class="c1">// length == 5</span>
-  <span class="n">String</span> <span class="n">ss</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
-  <span class="n">ss</span><span class="p">.</span><span class="n">emplace</span><span class="p">(</span><span class="s">&quot;Very long sentence&quot;</span><span class="p">);</span> <span class="c1">// length &gt;= 10</span>
-  <span class="n">String</span> <span class="n">sss</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">ss</span><span class="p">);</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">s</span> <span class="o">&lt;&lt;</span> <span class="sc">&#39;\n&#39;</span><span class="p">;</span>
-  <span class="n">s</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">sss</span><span class="p">);</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">s</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<pre class="m-code"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;abcde&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// length == 5</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">ss</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ss</span><span class="p">.</span><span class="n">emplace</span><span class="p">(</span><span class="s">&quot;Very long sentence&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// length &gt;= 10</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">sss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">ss</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">sss</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>We can compile it with sanitizers on to make sure we are not doing anything wrong
 with our memory allocations and manipulations:</p>
-<pre class="m-code">g++ -fsanitize<span class="o">=</span>address,undefined string.cpp</pre>
+<pre class="m-code">g++<span class="w"> </span>-fsanitize<span class="o">=</span>address,undefined<span class="w"> </span>string.cpp</pre>
 <p>This outputs</p>
 <pre>String: abcde
 String: Very long</pre>
 <p>which is what we expected.</p>
 <p>Finally, lets print the size in bytes that one of our strings occupies in memory.
 We can change the last line of our <cite>main</cite> to:</p>
-<pre class="m-code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">s</span> <span class="o">&lt;&lt;</span> <span class="sc">&#39;\n&#39;</span> <span class="o">&lt;&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></pre>
+<pre class="m-code"><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span></pre>
 <p>and we get the new output:</p>
 <pre>16</pre>
 <p>which makes sense since both a pointer and <cite>size_t</cite> occupy 8 bytes each.</p>
@@ -164,7 +164,7 @@ We can change the last line of our <cite>main</cite> to:</p>
 <p>Let's recompile our program with debug symbols and look at the memory layout of
 one of our objects in <cite>gdb</cite> . For this, I will also remove the sanitizers and
 put the lowest level of compiler optimizations.</p>
-<pre class="m-code">g++ -g -O0 string.cpp</pre>
+<pre class="m-code">g++<span class="w"> </span>-g<span class="w"> </span>-O0<span class="w"> </span>string.cpp</pre>
 <p>We can break on line 49 (before the <cite>move</cite> call) such that <cite>s</cite> and <cite>ss</cite> contain
 values and print them both:</p>
 <pre class="m-code">(gdb) p s
@@ -230,14 +230,14 @@ since they all null-terminated anyways:</p>
 obviously just look at the C++ standard lib source code, but where's the fun in
 that? Maybe we'll save it for the end.</p>
 <p>Lets begin by making a simple program that prints the size of various strings:</p>
-<pre class="m-code"><span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
-<span class="cp">#include</span> <span class="cpf">&lt;string&gt;</span><span class="cp"></span>
+<pre class="m-code"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
 
-<span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-  <span class="k">auto</span> <span class="n">x</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">{</span><span class="s">&quot;ABCD&quot;</span><span class="p">};</span>
-  <span class="k">auto</span> <span class="n">y</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="sc">&#39;A&#39;</span><span class="p">);</span>
-  <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">{})</span> <span class="o">&lt;&lt;</span> <span class="s">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-            <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">{</span><span class="s">&quot;ABCD&quot;</span><span class="p">};</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">{})</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span></pre>
 <p>We can again compile it in debug mode and without optimizations to get the
 following output:</p>
@@ -259,19 +259,19 @@ $4 = (std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::all
 <p>Now instead of seeing the helpful output we had, we can only see the string's value.
 I presume this has to do with the <cite>libstdc++</cite> our program is linking against
 not being a debug build.</p>
-<pre class="m-code">ldd a.out
-    linux-vdso.so.1 <span class="o">(</span>0x00007ffdb09e2000<span class="o">)</span>
-    libstdc++.so.6 <span class="o">=</span>&gt; /lib/x86_64-linux-gnu/libstdc++.so.6 <span class="o">(</span>0x00007fa8d06b5000<span class="o">)</span>
-    libgcc_s.so.1 <span class="o">=</span>&gt; /lib/x86_64-linux-gnu/libgcc_s.so.1 <span class="o">(</span>0x00007fa8d069a000<span class="o">)</span>
-    libc.so.6 <span class="o">=</span>&gt; /lib/x86_64-linux-gnu/libc.so.6 <span class="o">(</span>0x00007fa8d04a8000<span class="o">)</span>
-    libm.so.6 <span class="o">=</span>&gt; /lib/x86_64-linux-gnu/libm.so.6 <span class="o">(</span>0x00007fa8d0359000<span class="o">)</span>
-    /lib64/ld-linux-x86-64.so.2 <span class="o">(</span>0x00007fa8d08b2000<span class="o">)</span>
+<pre class="m-code">ldd<span class="w"> </span>a.out
+<span class="w">    </span>linux-vdso.so.1<span class="w"> </span><span class="o">(</span>0x00007ffdb09e2000<span class="o">)</span>
+<span class="w">    </span>libstdc++.so.6<span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>/lib/x86_64-linux-gnu/libstdc++.so.6<span class="w"> </span><span class="o">(</span>0x00007fa8d06b5000<span class="o">)</span>
+<span class="w">    </span>libgcc_s.so.1<span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>/lib/x86_64-linux-gnu/libgcc_s.so.1<span class="w"> </span><span class="o">(</span>0x00007fa8d069a000<span class="o">)</span>
+<span class="w">    </span>libc.so.6<span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>/lib/x86_64-linux-gnu/libc.so.6<span class="w"> </span><span class="o">(</span>0x00007fa8d04a8000<span class="o">)</span>
+<span class="w">    </span>libm.so.6<span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>/lib/x86_64-linux-gnu/libm.so.6<span class="w"> </span><span class="o">(</span>0x00007fa8d0359000<span class="o">)</span>
+<span class="w">    </span>/lib64/ld-linux-x86-64.so.2<span class="w"> </span><span class="o">(</span>0x00007fa8d08b2000<span class="o">)</span>
 
-file /lib/x86_64-linux-gnu/libstdc++.so.6
-/lib/x86_64-linux-gnu/libstdc++.so.6: symbolic link to libstdc++.so.6.0.28
+file<span class="w"> </span>/lib/x86_64-linux-gnu/libstdc++.so.6
+/lib/x86_64-linux-gnu/libstdc++.so.6:<span class="w"> </span>symbolic<span class="w"> </span>link<span class="w"> </span>to<span class="w"> </span>libstdc++.so.6.0.28
 
-file /lib/x86_64-linux-gnu/libstdc++.so.6.0.28
-/lib/x86_64-linux-gnu/libstdc++.so.6.0.28: ELF <span class="m">64</span>-bit LSB shared object, x86-64, version <span class="m">1</span> <span class="o">(</span>GNU/Linux<span class="o">)</span>, dynamically linked, BuildID<span class="o">[</span>sha1<span class="o">]=</span>c90e6603c7cdf84713cd445700a575d3ea446d9b, stripped</pre>
+file<span class="w"> </span>/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+/lib/x86_64-linux-gnu/libstdc++.so.6.0.28:<span class="w"> </span>ELF<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>LSB<span class="w"> </span>shared<span class="w"> </span>object,<span class="w"> </span>x86-64,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>GNU/Linux<span class="o">)</span>,<span class="w"> </span>dynamically<span class="w"> </span>linked,<span class="w"> </span>BuildID<span class="o">[</span>sha1<span class="o">]=</span>c90e6603c7cdf84713cd445700a575d3ea446d9b,<span class="w"> </span>stripped</pre>
 <p>after following the symbolic link to the actual shared lib we can see that it is
 in fact stripped. Oh well. So back to our addresses, we can examine the stack
 as we did before, this time reading 32 bytes or <cite>4g</cite> s:</p>
